@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projekte von innen – und warum sie scheitern | Projektmanagement-Erlebniswelt</title>
+  <meta name="description" content="Prototyp der Projektmanagement-Erlebniswelt (Eröffnung 2027): reale Projektverläufe, Fehlschlag-Labor und Angebote für Projektmanager.">
+
+  <!-- Schriften: Fraunces (Überschriften, Serif) und Inter (Fließtext). Fallbacks stehen in den CSS-Variablen. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Markiert die Seite sofort als "JS aktiv", damit Einblend-Animationen ohne Flackern starten. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN-TOKENS  (Farben, Schriften, Abstände – hier zentral ändern)
+       ===================================================================== */
+    :root {
+      /* Farben laut Vorgabe */
+      --gruen: #2F4F3A;          /* Hauptfarbe Waldgrün */
+      --gruen-dunkel: #1F3A2A;   /* dunklere Variante */
+      --beige: #F3EDE2;          /* Flächen und Hintergründe */
+      --weiss: #FFFFFF;
+      --braun: #8B5E3C;          /* NUR Akzente: Hover, Linien, Icons, Zahlen */
+
+      /* abgeleitete Töne (Text, Linien) */
+      --text: #26302A;
+      --text-leise: #5A665E;
+      --linie: rgba(31, 58, 42, .14);
+      --gruen-hell: #6F8F78;     /* nur für kleine Markierungen (ICB-Punkte) */
+
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+      --radius: 14px;
+      --schatten: 0 1px 2px rgba(31, 58, 42, .06), 0 10px 28px rgba(31, 58, 42, .08);
+      --nav-h: 68px;
+      --breite: 1120px;
+    }
+
+    /* =====================================================================
+       2. BASIS
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--weiss);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: var(--serif); color: var(--gruen-dunkel); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+    h1 { font-size: clamp(2.5rem, 5.6vw, 4.3rem); }
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.05rem; font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
+    p { margin: 0 0 1em; }
+    ul, ol { margin: 0; padding: 0; }
+    a { color: inherit; }
+    img, svg { max-width: 100%; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    :focus-visible { outline: 3px solid var(--braun); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: min(var(--breite), 100% - 2.5rem); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--gruen-dunkel); color: #fff; padding: .6rem 1rem; border-radius: 8px; z-index: 200; }
+    .skip-link:focus { top: 1rem; }
+
+    /* Abschnitte: viel Weißraum, abwechselnde Hintergründe */
+    section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+    .bg-beige { background: var(--beige); }
+    .bg-gruen { background: var(--gruen-dunkel); color: var(--beige); }
+    .bg-gruen h2, .bg-gruen h3 { color: #fff; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--braun); margin-bottom: 1rem; }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--braun); }
+    .bg-gruen .eyebrow { color: var(--beige); }
+    .bg-gruen .eyebrow::before { background: var(--beige); opacity: .7; }
+
+    .abschnitt-kopf { max-width: 760px; margin-bottom: clamp(2.2rem, 4vw, 3.5rem); }
+    .abschnitt-kopf h2 { margin-bottom: 1.1rem; }
+    .abschnitt-kopf p { color: var(--text-leise); font-size: 1.1rem; margin: 0; }
+    .bg-gruen .abschnitt-kopf p { color: rgba(243, 237, 226, .82); }
+
+    /* Hinweiszeilen (Quellen, Platzhalter-Hinweise) */
+    .hinweis { font-size: .85rem; color: var(--text-leise); }
+
+    /* Platzhalter-Text: für das Team gut sichtbar, bevor echte Angaben ergänzt werden */
+    .platzhalter { background: rgba(139, 94, 60, .09); border-bottom: 1px dashed var(--braun); padding: 0 .25em; border-radius: 3px; white-space: nowrap; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.7rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid var(--gruen); transition: background .25s, color .25s, border-color .25s, transform .25s; }
+    .btn-primaer { background: var(--gruen); color: #fff; }
+    .btn-primaer:hover { background: var(--braun); border-color: var(--braun); }
+    .btn-sekundaer { background: transparent; color: var(--gruen-dunkel); }
+    .btn-sekundaer:hover { border-color: var(--braun); color: var(--braun); }
+    .btn:active { transform: translateY(1px); }
+    .btn-klein { padding: .55rem 1.1rem; font-size: .92rem; }
+
+    /* Platzhalter-Bildflächen (statt Fotos) */
+    .bild {
+      position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden;
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 14px, transparent 14px 28px),
+        linear-gradient(145deg, var(--gruen), var(--gruen-dunkel));
+    }
+    .bild.beige {
+      background:
+        repeating-linear-gradient(135deg, rgba(47,79,58,.06) 0 14px, transparent 14px 28px),
+        linear-gradient(145deg, #E9E0CF, var(--beige));
+    }
+    .bild-label { position: absolute; left: .9rem; bottom: .9rem; background: rgba(255,255,255,.92); color: var(--gruen-dunkel); font-size: .8rem; font-weight: 500; padding: .3rem .7rem; border-radius: 999px; }
+
+    /* Einblend-Animation beim Scrollen */
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; transition-delay: var(--d, 0s); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* =====================================================================
+       3. NAVIGATION (fest am oberen Rand)
+       ===================================================================== */
+    .nav { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h); background: rgba(255,255,255,.93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); }
+    .nav-innen { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .marke { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--gruen-dunkel); line-height: 1.1; }
+    .marke-zeichen { display: grid; gap: 3px; width: 26px; }
+    .marke-zeichen i { display: block; height: 5px; border-radius: 2px; background: var(--gruen); }
+    .marke-zeichen i:nth-child(1) { width: 60%; }
+    .marke-zeichen i:nth-child(2) { width: 100%; margin-left: 20%; background: var(--braun); }
+    .marke-zeichen i:nth-child(3) { width: 75%; margin-left: 10%; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+    .nav-links a:not(.btn) { text-decoration: none; font-size: .95rem; font-weight: 500; color: var(--text); padding: .4rem 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
+    .nav-links a:not(.btn):hover, .nav-links a.aktiv { color: var(--gruen-dunkel); border-color: var(--braun); }
+    .nav-toggle { display: none; background: none; border: 0; padding: .6rem; margin-right: -.6rem; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--gruen-dunkel); margin: 5px 0; transition: transform .25s, opacity .25s; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 980px) {
+      .nav-toggle { display: block; }
+      .nav-links { position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--linie); padding: .5rem 1.25rem 1.25rem; max-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+      .nav-links.offen { max-height: none; visibility: visible; opacity: 1; }
+      .nav-links li { border-bottom: 1px solid var(--linie); }
+      .nav-links li:last-child { border: 0; padding-top: 1rem; }
+      .nav-links a:not(.btn) { display: block; padding: .9rem 0; border: 0; }
+    }
+
+    /* =====================================================================
+       4. HERO
+       ===================================================================== */
+    .hero { background: var(--beige); padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem)); padding-bottom: clamp(4rem, 8vw, 7rem); }
+    .hero-raster { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .hero h1 { margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: italic; color: var(--gruen); }
+    .hero-text { font-size: 1.2rem; color: var(--text-leise); max-width: 34em; margin-bottom: 2.2rem; }
+    .hero-knoepfe { display: flex; flex-wrap: wrap; gap: .9rem; }
+    .hero-meta { margin-top: 2.2rem; font-size: .9rem; color: var(--text-leise); }
+
+    /* Dekorative "Termin-Verzug"-Grafik im Hero-Platzhalter */
+    .hero-bild { aspect-ratio: 4 / 4.4; }
+    .gantt { position: absolute; inset: 12% 10% 22% 10%; display: grid; align-content: center; gap: 12px; }
+    .gantt i { display: block; height: 14px; border-radius: 7px; background: rgba(243,237,226,.85); }
+    .gantt i:nth-child(1) { width: 38%; }
+    .gantt i:nth-child(2) { width: 52%; margin-left: 20%; }
+    .gantt i:nth-child(3) { width: 40%; margin-left: 42%; }
+    .gantt i:nth-child(4) { width: 46%; margin-left: 30%; background: var(--beige); opacity: .5; }
+    .gantt i:nth-child(5) { width: 30%; margin-left: 70%; background: var(--braun); opacity: .9; }
+    .gantt::after { content: ""; position: absolute; top: -8%; bottom: -8%; left: 66%; border-left: 2px dashed rgba(243,237,226,.7); }
+
+    @media (max-width: 860px) {
+      .hero-raster { grid-template-columns: 1fr; }
+      .hero-bild { aspect-ratio: 16 / 9; }
+    }
+
+    /* =====================================================================
+       5. KENNZAHLEN-LEISTE
+       ===================================================================== */
+    .kennzahlen { background: var(--gruen); color: var(--beige); padding-block: clamp(3rem, 6vw, 4.5rem); }
+    .kz-liste { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .kz { padding: .5rem 1.6rem; border-left: 1px solid rgba(243,237,226,.22); }
+    .kz:first-child { border-left: 0; padding-left: 0; }
+    .kz-zahl { font-family: var(--serif); font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.05; color: #fff; margin: 0 0 .5rem; font-variant-numeric: tabular-nums; }
+    .kz-einheit { font-size: .5em; letter-spacing: .01em; margin-left: .12em; white-space: nowrap; }
+    .kz-zahl > span { white-space: nowrap; }
+    .kz-label { font-size: .95rem; line-height: 1.45; margin: 0; color: rgba(243,237,226,.9); }
+    .kz-hinweis { font-size: .78rem; margin: .4rem 0 0; color: rgba(243,237,226,.6); }
+    .kennzahlen .hinweis { color: rgba(243,237,226,.6); margin: 2rem 0 0; }
+    @media (max-width: 900px) {
+      .kz-liste { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+      .kz:nth-child(odd) { border-left: 0; padding-left: 0; }
+    }
+    @media (max-width: 480px) { .kz { padding-inline: 1rem; } .kz:nth-child(even) { padding-right: 0; } }
+
+    /* =====================================================================
+       6. PROJEKTVERLÄUFE: interaktive Zeitleiste
+       ===================================================================== */
+    .verlauf-auswahl { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+    .verlauf-auswahl button { padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; font-weight: 500; font-size: .95rem; }
+    .verlauf-auswahl button[aria-pressed="true"] { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+
+    .timeline { --dot: 20px; display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 2.5rem; }
+    .tl-item { position: relative; background: none; border: 0; padding: 0 .5rem 1rem; text-align: center; }
+    /* Verbindungslinie je Phase; erste/letzte Phase beginnen/enden in der Mitte */
+    .tl-item::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.7rem + .6rem + var(--dot) / 2 - 1px); height: 2px; background: var(--linie); transition: background .4s; }
+    .tl-item:first-child::before { left: 50%; }
+    .tl-item:last-child::before { right: 50%; }
+    .tl-item.erledigt::before { background: var(--gruen); }                 /* Phasen vor der gewählten */
+    .tl-item[aria-selected="true"]::before { background: linear-gradient(90deg, var(--gruen) 50%, var(--linie) 50%); }
+    .tl-jahr { display: block; height: 1.7rem; line-height: 1.7rem; margin-bottom: .6rem; font-size: .9rem; font-weight: 600; color: var(--text-leise); letter-spacing: .02em; }
+    .tl-punkt { position: relative; z-index: 1; display: block; width: var(--dot); height: var(--dot); margin: 0 auto .8rem; border-radius: 50%; background: #fff; border: 3px solid var(--gruen); transition: background .25s, box-shadow .25s, transform .25s; }
+    .tl-item[data-krise="true"] .tl-punkt { border-color: var(--braun); }
+    .tl-item.erledigt .tl-punkt { background: var(--gruen); }
+    .tl-item[data-krise="true"].erledigt .tl-punkt { background: var(--braun); }
+    .tl-item:hover .tl-punkt { transform: scale(1.15); }
+    .tl-item[aria-selected="true"] .tl-punkt { background: var(--gruen); box-shadow: 0 0 0 6px rgba(47,79,58,.18); transform: scale(1.15); }
+    .tl-item[data-krise="true"][aria-selected="true"] .tl-punkt { background: var(--braun); box-shadow: 0 0 0 6px rgba(139,94,60,.2); }
+    .tl-titel { display: block; font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; color: var(--gruen-dunkel); }
+    .tl-item[aria-selected="true"] .tl-titel { font-weight: 600; }
+
+    .phase-panel { background: var(--beige); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 3rem); }
+    .phase-panel.ein { animation: einblenden .45s ease; }
+    @keyframes einblenden { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .phase-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; margin-bottom: 1.8rem; }
+    .phase-nr { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--braun); }
+    .phase-zeit { margin: 0; color: var(--text-leise); }
+    .phase-inhalt { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+    .phase-text h4 { margin-bottom: .4rem; }
+    .phase-text > div + div { margin-top: 1.4rem; }
+    .phase-text p { margin: 0; }
+    .phase-zahlen { list-style: none; display: grid; gap: .8rem; align-content: start; }
+    .phase-zahlen li { background: #fff; border-radius: 10px; padding: 1rem 1.2rem; }
+    .pz-wert { display: block; font-family: var(--serif); font-size: 1.55rem; color: var(--braun); line-height: 1.2; }
+    .pz-label { display: block; font-size: .88rem; color: var(--text-leise); margin-top: .15rem; }
+    .pz-platzhalter { border: 1px dashed var(--braun); background: transparent; }
+    .badge { display: inline-block; margin-top: .45rem; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .15rem .55rem; border-radius: 999px; background: rgba(139,94,60,.12); color: var(--braun); }
+
+    @media (max-width: 760px) {
+      /* Mobil: Zeitleiste senkrecht */
+      .timeline { grid-template-columns: 1fr; margin-bottom: 1.8rem; }
+      .tl-item { display: grid; grid-template-columns: var(--dot) 1fr; column-gap: 1rem; text-align: left; padding: 0 0 1.4rem; }
+      .tl-item::before, .tl-item:first-child::before, .tl-item:last-child::before { left: calc(var(--dot) / 2 - 1px); right: auto; width: 2px; height: auto; top: 0; bottom: 0; }
+      .tl-item:first-child::before { top: 10px; }
+      .tl-item:last-child::before { bottom: auto; height: 10px; }
+      .tl-item[aria-selected="true"]::before { background: linear-gradient(180deg, var(--gruen) 12px, var(--linie) 12px); }
+      .tl-item[aria-selected="true"]:first-child::before { background: linear-gradient(180deg, var(--linie), var(--linie)); }
+      .tl-punkt { grid-column: 1; grid-row: 1 / span 2; margin: 2px 0 0; }
+      .tl-jahr { grid-column: 2; height: auto; line-height: 1.3; margin: 0; }
+      .tl-titel { grid-column: 2; }
+      .phase-inhalt { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       7. FEHLSCHLAG-LABOR: aufklappbare Fallkarten
+       ===================================================================== */
+    .faelle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; align-items: start; }
+    .fall { background: #fff; border-radius: var(--radius); box-shadow: var(--schatten); overflow: hidden; }
+    .fall-kopf { padding: 1rem 1rem 0; }
+    .fall-koerper { padding: 1.5rem 1.6rem 1.7rem; }
+    .fall-meta { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-leise); margin: 0 0 .5rem; }
+    .fall h3 { margin-bottom: .8rem; }
+    .fall-teaser { color: var(--text-leise); font-size: 1rem; }
+    .fall-fakten { list-style: none; display: grid; gap: .5rem; margin: 1.2rem 0 1.4rem; padding: 1rem 0; border-block: 1px solid var(--linie); }
+    .fall-fakten li { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+    .fall-fakten span:first-child { color: var(--text-leise); }
+    .fall-fakten span:last-child { font-weight: 600; color: var(--gruen-dunkel); text-align: right; }
+    .fall-toggle { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--beige); border: 0; border-radius: 10px; padding: .85rem 1.1rem; font-weight: 600; color: var(--gruen-dunkel); transition: background .25s, color .25s; }
+    .fall-toggle:hover { background: var(--gruen); color: #fff; }
+    .fall-toggle svg { flex: none; transition: transform .35s; }
+    .fall.offen .fall-toggle svg { transform: rotate(180deg); }
+
+    /* sanftes Auf-/Zuklappen: Grid-Zeile animiert von 0fr auf 1fr */
+    .fall-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
+    .fall.offen .fall-detail { grid-template-rows: 1fr; }
+    .fall-detail-innen { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .5s; }
+    .fall.offen .fall-detail-innen { visibility: visible; transition-delay: 0s; }
+    .fall-detail-inhalt { padding-top: 1.6rem; }
+    .fall-detail h4 { margin: 1.4rem 0 .6rem; color: var(--gruen-dunkel); }
+    .fall-detail h4:first-child { margin-top: 0; }
+    .ursachen { list-style: none; display: grid; gap: .9rem; }
+    .ursachen li { font-size: .95rem; line-height: 1.5; }
+    .ursachen .icb { margin-top: .4rem; }
+    .liste-punkte { list-style: none; display: grid; gap: .55rem; font-size: .95rem; line-height: 1.5; }
+    .liste-punkte li { position: relative; padding-left: 1.2rem; }
+    .liste-punkte li::before { content: ""; position: absolute; left: 0; top: .65em; width: 7px; height: 2px; background: var(--braun); }
+    .lessons { list-style: none; counter-reset: lesson; display: grid; gap: .7rem; font-size: .95rem; line-height: 1.5; }
+    .lessons li { counter-increment: lesson; position: relative; padding-left: 2rem; }
+    .lessons li::before { content: counter(lesson); position: absolute; left: 0; top: -.05em; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; color: var(--braun); }
+    .fall-quelle { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linie); font-size: .8rem; color: var(--text-leise); }
+
+    /* ICB-4-Label */
+    .icb { display: inline-flex; align-items: center; gap: .45rem; font-size: .76rem; font-weight: 600; line-height: 1; padding: .38rem .7rem; border-radius: 999px; background: var(--beige); color: var(--gruen-dunkel); border: 1px solid var(--linie); }
+    .icb::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--punkt, var(--gruen)); flex: none; }
+    .icb[data-bereich="Perspektive"] { --punkt: var(--braun); }
+    .icb[data-bereich="Menschen"] { --punkt: var(--gruen-hell); }
+    .icb[data-bereich="Praxis"] { --punkt: var(--gruen); }
+    .icb-legende { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 2.2rem; font-size: .85rem; color: var(--text-leise); }
+    .icb-legende .icb { background: #fff; }
+
+    @media (max-width: 1020px) { .faelle { grid-template-columns: 1fr; max-width: 640px; } }
+
+    /* =====================================================================
+       8. QUIZ „Was hättest du entschieden?“
+       ===================================================================== */
+    .quiz-karte { background: var(--beige); color: var(--text); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 3rem); max-width: 860px; }
+    .quiz-fortschritt { display: flex; align-items: center; gap: .8rem; font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--braun); margin-bottom: 1.2rem; }
+    .quiz-punkte { display: flex; gap: .35rem; }
+    .quiz-punkte i { width: 26px; height: 4px; border-radius: 2px; background: var(--linie); }
+    .quiz-punkte i.fertig { background: var(--gruen); }
+    .quiz-karte h3 { color: var(--gruen-dunkel); margin-bottom: .3rem; }
+    .quiz-stand { font-size: .85rem; color: var(--text-leise); margin-bottom: 1.2rem; }
+    .quiz-situation { margin-bottom: 1.2rem; }
+    .quiz-frage { font-family: var(--serif); font-size: 1.35rem; color: var(--gruen-dunkel); margin: 1.6rem 0 1rem; }
+    .quiz-optionen { display: grid; gap: .8rem; }
+    .quiz-option { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; align-items: start; text-align: left; background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 1rem 1.2rem; transition: border-color .2s, transform .2s, background .2s; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--braun); transform: translateX(3px); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-buchstabe { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--beige); font-family: var(--serif); font-weight: 600; color: var(--gruen-dunkel); }
+    .quiz-option.gewaehlt { border-color: var(--gruen); }
+    .quiz-option.gewaehlt .quiz-buchstabe { background: var(--gruen); color: #fff; }
+    .quiz-option.nicht { opacity: .7; }
+    .quiz-kommentar { grid-column: 2; margin: .5rem 0 0; font-size: .92rem; color: var(--text-leise); }
+    .quiz-marke { display: inline-block; margin: 0 0 .35rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .6rem; border-radius: 999px; background: var(--gruen); color: #fff; }
+    .quiz-aufloesung { margin-top: 1.8rem; padding-top: 1.6rem; border-top: 2px solid var(--braun); animation: einblenden .5s ease; }
+    .quiz-aufloesung h4 { margin: 0 0 .5rem; }
+    .quiz-aufloesung .icb-reihe { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.4rem; }
+    .quiz-aufloesung .icb { background: #fff; }
+    .quiz-aktion { margin-top: 1.4rem; }
+
+    /* =====================================================================
+       9. FÜR PROFIS UND UNTERNEHMEN
+       ===================================================================== */
+    .angebote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .angebot { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--linie); border-radius: var(--radius); padding: 2rem 1.8rem; transition: box-shadow .3s, transform .3s, border-color .3s; }
+    .angebot:hover { box-shadow: var(--schatten); transform: translateY(-3px); border-color: transparent; }
+    .angebot-icon { width: 44px; height: 44px; margin-bottom: 1.3rem; color: var(--braun); }
+    .angebot h3 { font-size: 1.35rem; margin-bottom: .7rem; }
+    .angebot p { color: var(--text-leise); font-size: .98rem; }
+    .angebot-format { margin-top: auto; padding-top: .8rem; font-size: .85rem; color: var(--text-leise); }
+    .angebot-link { display: inline-block; margin-top: 1rem; font-weight: 600; font-size: .95rem; color: var(--gruen-dunkel); text-decoration: none; border-bottom: 2px solid var(--braun); align-self: flex-start; padding-bottom: 1px; }
+    .angebot-link:hover { color: var(--braun); }
+    .angebot.hervor { grid-column: span 2; background: var(--gruen); color: var(--beige); border-color: var(--gruen); }
+    .angebot.hervor h3 { color: #fff; }
+    .angebot.hervor p, .angebot.hervor .angebot-format { color: rgba(243,237,226,.88); }
+    .angebot.hervor .angebot-icon { color: var(--beige); }
+    .angebot.hervor .angebot-link { color: #fff; border-color: var(--beige); }
+    .angebot.hervor .angebot-link:hover { color: var(--beige); }
+    @media (max-width: 980px) { .angebote { grid-template-columns: 1fr 1fr; } .angebot.hervor { grid-column: span 2; } }
+    @media (max-width: 640px) { .angebote { grid-template-columns: 1fr; } .angebot.hervor { grid-column: auto; } }
+
+    /* =====================================================================
+       10. BESUCH UND SHOP
+       ===================================================================== */
+    .besuch-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+    .info-karte { background: #fff; border-radius: var(--radius); padding: 2rem 1.8rem; box-shadow: var(--schatten); }
+    .info-karte h3 { font-size: 1.4rem; margin-bottom: 1.2rem; }
+    .info-tabelle { width: 100%; border-collapse: collapse; font-size: .98rem; }
+    .info-tabelle th, .info-tabelle td { text-align: left; padding: .75rem 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+    .info-tabelle th { font-weight: 500; padding-right: 1rem; }
+    .info-tabelle td { text-align: right; }
+    .info-tabelle tr:last-child th, .info-tabelle tr:last-child td { border-bottom: 0; }
+    .info-karte .hinweis { margin: 1rem 0 0; }
+
+    .shop-titel { font-size: 1.7rem; margin-bottom: .6rem; }
+    .shop-text { color: var(--text-leise); margin-bottom: 1.8rem; max-width: 40em; }
+    .shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .artikel { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--schatten); }
+    .artikel-text { padding: 1.4rem 1.5rem 1.6rem; }
+    .artikel h4 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin-bottom: .4rem; }
+    .artikel p { font-size: .95rem; color: var(--text-leise); margin-bottom: .8rem; }
+    .artikel-preis { font-weight: 600; color: var(--gruen-dunkel); }
+    @media (max-width: 900px) { .besuch-raster { grid-template-columns: 1fr; } .shop { grid-template-columns: 1fr; max-width: 520px; } }
+
+    /* =====================================================================
+       11. FOOTER
+       ===================================================================== */
+    .footer { background: var(--gruen-dunkel); color: rgba(243,237,226,.85); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; font-size: .95rem; }
+    .footer-raster { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; }
+    .footer h3 { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; }
+    .footer .marke { color: #fff; margin-bottom: .8rem; }
+    .footer .marke-zeichen i { background: var(--beige); }
+    .footer .marke-zeichen i:nth-child(2) { background: #B98A62; }
+    .footer ul { list-style: none; display: grid; gap: .55rem; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--braun); text-underline-offset: 4px; }
+    .newsletter { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .newsletter input { flex: 1 1 220px; min-width: 0; padding: .85rem 1.1rem; border-radius: 999px; border: 1px solid rgba(243,237,226,.35); background: rgba(255,255,255,.07); color: #fff; font: inherit; }
+    .newsletter input::placeholder { color: rgba(243,237,226,.6); }
+    .newsletter .btn { background: var(--beige); color: var(--gruen-dunkel); border-color: var(--beige); }
+    .newsletter .btn:hover { background: var(--braun); border-color: var(--braun); color: #fff; }
+    .newsletter-status { min-height: 1.4em; margin: .7rem 0 0; font-size: .85rem; color: var(--beige); }
+    .footer-unten { border-top: 1px solid rgba(243,237,226,.2); padding-top: 1.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; font-size: .88rem; color: rgba(243,237,226,.7); }
+    .footer .platzhalter { background: rgba(255,255,255,.08); border-color: rgba(243,237,226,.5); }
+    @media (max-width: 860px) { .footer-raster { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* Reduzierte Bewegung respektieren */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav">
+    <div class="wrap nav-innen">
+      <a class="marke" href="#start" aria-label="Projektmanagement-Erlebniswelt – zum Seitenanfang">
+        <span class="marke-zeichen" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>PM-Erlebniswelt</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+      <!-- Neue Menüpunkte: einfach <li> ergänzen; href muss zur id des Abschnitts passen. -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#verlaeufe">Projektverläufe</a></li>
+        <li><a href="#labor">Fehlschlag-Labor</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#profis">Für Profis</a></li>
+        <li><a href="#besuch">Besuch &amp; Shop</a></li>
+        <li><a class="btn btn-primaer btn-klein" href="#besuch">Besuch planen</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero" id="start">
+      <div class="wrap hero-raster">
+        <div class="reveal">
+          <p class="eyebrow">Ausstellung · Eröffnung 2027</p>
+          <h1>Projekte von innen – <em>und warum sie scheitern</em></h1>
+          <p class="hero-text">Die Projektmanagement-Erlebniswelt zeigt reale Projektverläufe und wertet Fehlschläge systematisch aus – für Projektmanagerinnen und Projektmanager, die aus fremden Projekten lernen wollen, bevor es im eigenen teuer wird.</p>
+          <div class="hero-knoepfe">
+            <a class="btn btn-primaer" href="#besuch">Besuch planen</a>
+            <a class="btn btn-sekundaer" href="#labor">Fehlschlag-Labor entdecken</a>
+          </div>
+          <p class="hero-meta">Ein Konzept für Fachleute aus Unternehmen und Konzernen – branchenübergreifend.</p>
+        </div>
+        <div class="reveal" style="--d:.15s">
+          <div class="bild hero-bild" role="img" aria-label="Platzhalter für ein Bild der Ausstellung">
+            <div class="gantt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="bild-label">Bild: Ausstellungsraum (Visualisierung folgt)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. KENNZAHLEN ===================== -->
+    <!-- Die Zahlen stehen im Skript im Array KENNZAHLEN. -->
+    <section class="kennzahlen" aria-label="Kennzahlen">
+      <div class="wrap">
+        <ul class="kz-liste" id="kennzahlen-liste"></ul>
+        <p class="hinweis">Zahlen aus öffentlich dokumentierten Fällen; Quellenangaben werden vor der Veröffentlichung ergänzt.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. PROJEKTVERLÄUFE ===================== -->
+    <!-- Inhalte: Skript-Array VERLAEUFE. -->
+    <section id="verlaeufe">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Ein Blick ins Projekt</p>
+          <h2>Projektverläufe – Entscheidung für Entscheidung nachvollzogen</h2>
+          <p>Klicken Sie sich durch die Phasen eines realen Projekts. Jede Station zeigt, was passiert ist, welche Entscheidung getroffen wurde und welche Zahlen dahinterstehen. In der Ausstellung ist dafür pro Fall ein begehbarer Zeitstrahl vorgesehen.</p>
+        </div>
+        <div class="reveal" id="verlauf-bereich"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. FEHLSCHLAG-LABOR ===================== -->
+    <!-- Inhalte: Skript-Array FAELLE. Kompetenzelemente: Objekt ICB. -->
+    <section class="bg-beige" id="labor">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Fehlschlag-Labor</p>
+          <h2>Warum Projekte scheitern – systematisch ausgewertet</h2>
+          <p>Drei dokumentierte Fälle, jeweils mit Ursachen, Folgen und Lessons Learned. Jede Ursache ist einem Kompetenzelement der IPMA Individual Competence Baseline (ICB 4) zugeordnet. So lassen sich Muster über Branchen hinweg erkennen.</p>
+        </div>
+        <div class="faelle" id="faelle-liste"></div>
+        <div class="icb-legende reveal">
+          <span>Kompetenzbereiche nach IPMA ICB 4:</span>
+          <span class="icb" data-bereich="Perspektive">Perspektive</span>
+          <span class="icb" data-bereich="Menschen">Menschen</span>
+          <span class="icb" data-bereich="Praxis">Praxis</span>
+        </div>
+        <p class="hinweis" style="margin-top:1rem;max-width:56em">Die Zuordnung ist eine redaktionelle Auswertung der Projektgruppe auf Basis öffentlich zugänglicher Berichte und keine abschließende Bewertung der Beteiligten.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. QUIZ ===================== -->
+    <!-- Inhalte: Skript-Array QUIZ. -->
+    <section class="bg-gruen" id="quiz">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Interaktiv</p>
+          <h2>Was hättest du entschieden?</h2>
+          <p>Echte Entscheidungssituationen aus Projekten. Wählen Sie eine Option und vergleichen Sie sie anschließend mit dem, was tatsächlich geschah – samt Einordnung.</p>
+        </div>
+        <div class="reveal" id="quiz-bereich"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. FÜR PROFIS UND UNTERNEHMEN ===================== -->
+    <!-- Inhalte: Skript-Array ANGEBOTE. -->
+    <section id="profis">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Für Profis und Unternehmen</p>
+          <h2>Vom Ausstellungsbesuch in den eigenen Projektalltag</h2>
+          <p>Neben dem Besuch bietet die Erlebniswelt Formate, in denen Teams und Fachleute das Gelernte auf ihre eigenen Projekte übertragen. Alle Angebote sind Planungsstand.</p>
+        </div>
+        <div class="angebote" id="angebote-liste"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. BESUCH UND SHOP ===================== -->
+    <!-- Platzhalter (gestrichelt unterlegt) durch echte Angaben ersetzen. -->
+    <section class="bg-beige" id="besuch">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Besuch &amp; Shop</p>
+          <h2>Ihr Besuch in der Erlebniswelt</h2>
+          <p>Eröffnung ist für 2027 geplant. Öffnungszeiten, Preise und Standort stehen noch nicht fest; die Angaben unten sind Platzhalter.</p>
+        </div>
+
+        <div class="besuch-raster">
+          <div class="info-karte reveal">
+            <h3>Öffnungszeiten</h3>
+            <table class="info-tabelle">
+              <tbody>
+                <tr><th scope="row">Dienstag – Freitag</th><td><span class="platzhalter">[00:00 – 00:00 Uhr]</span></td></tr>
+                <tr><th scope="row">Samstag, Sonntag</th><td><span class="platzhalter">[00:00 – 00:00 Uhr]</span></td></tr>
+                <tr><th scope="row">Montag</th><td><span class="platzhalter">[Ruhetag?]</span></td></tr>
+                <tr><th scope="row">Fachgruppen und Firmenführungen</th><td><span class="platzhalter">[nach Vereinbarung]</span></td></tr>
+              </tbody>
+            </table>
+            <p class="hinweis">Standort: <span class="platzhalter">[Straße, Ort]</span></p>
+          </div>
+          <div class="info-karte reveal" style="--d:.1s">
+            <h3>Ticketpreise</h3>
+            <table class="info-tabelle">
+              <tbody>
+                <tr><th scope="row">Einzelticket</th><td><span class="platzhalter">[xx,xx €]</span></td></tr>
+                <tr><th scope="row">Ermäßigt (Studierende, Auszubildende)</th><td><span class="platzhalter">[xx,xx €]</span></td></tr>
+                <tr><th scope="row">Teamticket (ab <span class="platzhalter">[x]</span> Personen)</th><td><span class="platzhalter">[xx,xx € p. P.]</span></td></tr>
+                <tr><th scope="row">Firmenführung inkl. Workshop</th><td><span class="platzhalter">[auf Anfrage]</span></td></tr>
+              </tbody>
+            </table>
+            <p class="hinweis">Vorverkauf: <span class="platzhalter">[Start offen]</span></p>
+          </div>
+        </div>
+
+        <!-- Shop: Inhalte im Skript-Array SHOP -->
+        <div class="reveal">
+          <h3 class="shop-titel">Aus dem Shop</h3>
+          <p class="shop-text">Drei Give-aways, die das Gelernte in den Arbeitsalltag mitnehmen. Gestaltung und Preise sind noch offen.</p>
+        </div>
+        <div class="shop" id="shop-liste"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== 8. FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-raster">
+        <div>
+          <a class="marke" href="#start">
+            <span class="marke-zeichen" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>PM-Erlebniswelt</span>
+          </a>
+          <p>Projekte von innen – und warum sie scheitern. Eine Ausstellung zu realen Projektverläufen und der Auswertung von Fehlschlägen. Eröffnung 2027.</p>
+        </div>
+        <div>
+          <h3 id="newsletter-titel">Newsletter</h3>
+          <p>Neuigkeiten zur Ausstellung und zu neuen Fällen.</p>
+          <!-- Ohne Funktion: das Formular sendet nichts (siehe Skript, Abschnitt "Newsletter"). -->
+          <form class="newsletter" id="newsletter" novalidate aria-labelledby="newsletter-titel">
+            <label class="sr-only" for="newsletter-mail">E-Mail-Adresse</label>
+            <input type="email" id="newsletter-mail" name="email" placeholder="ihre.adresse@firma.de" autocomplete="email">
+            <button class="btn btn-klein" type="submit">Anmelden</button>
+          </form>
+          <p class="newsletter-status" id="newsletter-status" role="status"></p>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
+          <ul>
+            <li>Impressum: <span class="platzhalter">[Platzhalter]</span></li>
+            <li>Datenschutz: <span class="platzhalter">[Platzhalter]</span></li>
+            <li>Kontakt: <span class="platzhalter">[Platzhalter]</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-unten">
+        <span>Studentisches Projekt der Hochschule Offenburg</span>
+        <span>Prototyp – alle Angaben zu Terminen, Preisen und Angeboten sind Planungsstand.</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <p style="padding:1rem;text-align:center;background:#F3EDE2">Für die interaktiven Inhalte (Zeitleiste, Fälle, Quiz) wird JavaScript benötigt.</p>
+  </noscript>
+
+  <script>
+  'use strict';
+
+  /* =======================================================================
+     TEIL 1 – INHALTE
+     Alle Texte und Zahlen der interaktiven Bereiche stehen in den Arrays
+     unten. Neue Fälle, Phasen, Quizfragen usw. lassen sich ergänzen, indem
+     ein vorhandener Eintrag kopiert und angepasst wird. Es ist keine
+     Programmierung nötig – nur auf Anführungszeichen "…", Kommas und
+     geschweifte Klammern { } achten.
+
+     Regeln für Inhalte (laut Projektvorgabe):
+       • Nur belastbare Zahlen eintragen. Unsichere Zahlen mit  pruefen: true
+         (zeigt „Richtwert“) oder  platzhalter: true  (zeigt „Platzhalter“)
+         kennzeichnen.
+       • Keine erfundenen Zitate.
+       • Vor Veröffentlichung alle Angaben gegen Primärquellen prüfen.
+     ======================================================================= */
+
+  /* -----------------------------------------------------------------------
+     A) KOMPETENZELEMENTE NACH IPMA ICB 4
+     Schlüssel (z. B. "stakeholder") wird in den Fällen unter  icb:  genutzt.
+     Hinweis: Bezeichnungen sinngemäß – vor Veröffentlichung mit der
+     offiziellen deutschen ICB-4-Ausgabe abgleichen.
+     ----------------------------------------------------------------------- */
+  const ICB = {
+    /* Perspektive (5) */
+    strategie:        { name: 'Strategie', bereich: 'Perspektive' },
+    governance:       { name: 'Governance, Strukturen und Prozesse', bereich: 'Perspektive' },
+    compliance:       { name: 'Compliance, Standards und Vorschriften', bereich: 'Perspektive' },
+    macht:            { name: 'Macht und Interessen', bereich: 'Perspektive' },
+    kultur:           { name: 'Kultur und Werte', bereich: 'Perspektive' },
+    /* Menschen (10) */
+    selbstreflexion:  { name: 'Selbstreflexion und Selbststeuerung', bereich: 'Menschen' },
+    integritaet:      { name: 'Persönliche Integrität und Verlässlichkeit', bereich: 'Menschen' },
+    kommunikation:    { name: 'Persönliche Kommunikation', bereich: 'Menschen' },
+    beziehungen:      { name: 'Beziehungen und Engagement', bereich: 'Menschen' },
+    fuehrung:         { name: 'Führung', bereich: 'Menschen' },
+    teamarbeit:       { name: 'Teamarbeit', bereich: 'Menschen' },
+    konflikte:        { name: 'Konflikte und Krisen', bereich: 'Menschen' },
+    vielseitigkeit:   { name: 'Vielseitigkeit', bereich: 'Menschen' },
+    verhandlungen:    { name: 'Verhandlungen', bereich: 'Menschen' },
+    ergebnis:         { name: 'Ergebnisorientierung', bereich: 'Menschen' },
+    /* Praxis (14) */
+    projektdesign:    { name: 'Projektdesign', bereich: 'Praxis' },
+    anforderungen:    { name: 'Anforderungen und Ziele', bereich: 'Praxis' },
+    leistungsumfang:  { name: 'Leistungsumfang und Lieferobjekte', bereich: 'Praxis' },
+    ablauf:           { name: 'Ablauf und Termine', bereich: 'Praxis' },
+    organisation:     { name: 'Organisation, Information und Dokumentation', bereich: 'Praxis' },
+    qualitaet:        { name: 'Qualität', bereich: 'Praxis' },
+    kosten:           { name: 'Kosten und Finanzen', bereich: 'Praxis' },
+    ressourcen:       { name: 'Ressourcen', bereich: 'Praxis' },
+    beschaffung:      { name: 'Beschaffung und Partnerschaften', bereich: 'Praxis' },
+    planung:          { name: 'Planung und Steuerung', bereich: 'Praxis' },
+    risiken:          { name: 'Chancen und Risiken', bereich: 'Praxis' },
+    stakeholder:      { name: 'Stakeholder', bereich: 'Praxis' },
+    change:           { name: 'Change und Transformation', bereich: 'Praxis' },
+    auswahl:          { name: 'Auswahl und Abgleich', bereich: 'Praxis' }
+  };
+
+  /* -----------------------------------------------------------------------
+     B) KENNZAHLEN-LEISTE (animierte Zahlen)
+       wert     Endwert (Zahl, ohne Einheit)
+       dezimal  Nachkommastellen (optional)
+       praefix  Text vor der Zahl, z. B. "+" (optional)
+       suffix   Einheit nach der Zahl, z. B. " Mio. €" (optional)
+       label    Erklärung unter der Zahl
+       hinweis  kleine Zusatzzeile (optional)
+       auto     "anzahlFaelle" = Wert wird automatisch aus FAELLE berechnet
+     ----------------------------------------------------------------------- */
+  const KENNZAHLEN = [
+    { auto: 'anzahlFaelle', wert: 0, label: 'dokumentierte Fälle im Fehlschlag-Labor (Prototyp)' },
+    { wert: 9, suffix: ' Jahre', label: 'Verzug des Flughafens BER gegenüber dem Eröffnungstermin Oktober 2011', hinweis: 'Eröffnung 31.10.2020' },
+    { wert: 712, praefix: '+', suffix: ' Mio. €', label: 'Anstieg der öffentlichen Mittel bei der Elbphilharmonie', hinweis: 'von 77 auf 789 Mio. €' },
+    { wert: 327.6, dezimal: 1, suffix: ' Mio. USD', label: 'Missionskosten des verlorenen Mars Climate Orbiter' }
+  ];
+
+  /* -----------------------------------------------------------------------
+     C) PROJEKTVERLÄUFE (interaktive Zeitleiste)
+     Ein Eintrag = ein Projekt. Bei mehr als einem Eintrag erscheint
+     automatisch eine Auswahl. Jede Phase:
+       zeit          Zeitraum für die Anzeige
+       titel         Name der Phase (kurz halten, in der Leiste sichtbar)
+       krise         true = Phase wird braun markiert (Problemphase)
+       was           Was ist passiert?
+       entscheidung  Welche Entscheidung wurde getroffen?
+       zahlen        Liste aus { label, wert, pruefen?, platzhalter? }
+     ----------------------------------------------------------------------- */
+  const VERLAEUFE = [
+    {
+      id: 'ber',
+      name: 'Flughafen BER',
+      titel: 'Flughafen Berlin Brandenburg (BER)',
+      phasen: [
+        {
+          zeit: '1996 – 2005', titel: 'Planung', krise: false,
+          was: '1996 einigten sich Bund, Berlin und Brandenburg auf Schönefeld als Standort eines gemeinsamen Hauptstadtflughafens. Der Versuch, Bau und Betrieb an private Investoren zu vergeben, scheiterte in den Jahren 2003 bis 2005. 2004 lag der Planfeststellungsbeschluss vor.',
+          entscheidung: 'Nach dem Scheitern der Privatisierung übernahmen die öffentlichen Gesellschafter (Bund, Berlin, Brandenburg) Bau und Betrieb selbst. Der Bau wurde überwiegend in Einzelvergaben organisiert statt über einen Generalunternehmer.',
+          zahlen: [
+            { label: 'Standortbeschluss Schönefeld', wert: '1996' },
+            { label: 'Planfeststellungsbeschluss', wert: '2004' },
+            { label: 'Frühe Kostenplanung (Größenordnung)', wert: 'ca. 2 Mrd. €', pruefen: true }
+          ]
+        },
+        {
+          zeit: '2006', titel: 'Baubeginn', krise: false,
+          was: 'Das Bundesverwaltungsgericht bestätigte den Planfeststellungsbeschluss 2006 weitgehend. Am 5. September 2006 fand der erste Spatenstich statt. Während der Bauzeit kamen zahlreiche Änderungswünsche und Anpassungen hinzu.',
+          entscheidung: 'Planung und Ausführung liefen teilweise parallel; Änderungen wurden laufend in die bestehende Planung eingearbeitet.',
+          zahlen: [
+            { label: 'Spatenstich', wert: '5. Sept. 2006' },
+            { label: 'Anzahl der Planänderungen während der Bauzeit', wert: '[Platzhalter]', platzhalter: true }
+          ]
+        },
+        {
+          zeit: '2010 – 2011', titel: 'Geplante Eröffnung 2011', krise: false,
+          was: 'Als Eröffnungstermin war der 30. Oktober 2011 vorgesehen. 2010 wurde der Termin auf den 3. Juni 2012 verschoben. Fluggesellschaften, Dienstleister und Behörden richteten ihre Planungen auf den neuen Termin aus.',
+          entscheidung: 'Die Gesellschafter hielten am Eröffnungsziel fest und verschoben ausschließlich den Termin – um rund sieben Monate.',
+          zahlen: [
+            { label: 'Ursprünglicher Termin', wert: '30.10.2011' },
+            { label: 'Verschobener Termin', wert: '3.6.2012' },
+            { label: 'Verschiebung', wert: 'ca. 7 Monate' }
+          ]
+        },
+        {
+          zeit: '2012 – 2017', titel: 'Absagen', krise: true,
+          was: 'Am 8. Mai 2012 wurde die Eröffnung rund vier Wochen vor dem Termin abgesagt, weil die Brandschutz- bzw. Entrauchungsanlage nicht abnahmefähig war. Es folgten weitere Terminverschiebungen sowie Wechsel in Geschäftsführung und Aufsichtsgremium. Eine umfassende Bestandsaufnahme machte weitere Defizite in Planung und Ausführung sichtbar.',
+          entscheidung: 'Der Termin wurde abgesagt, weil ohne Abnahme der Brandschutzanlage keine Betriebsfreigabe möglich war. Anschließend wurden Projektsteuerung, Planung und Verantwortlichkeiten neu aufgestellt.',
+          zahlen: [
+            { label: 'Absage des Termins', wert: '8. Mai 2012' },
+            { label: 'Vorlauf der Absage', wert: 'ca. 4 Wochen' },
+            { label: 'Laufende Zusatzkosten pro Monat', wert: '[Platzhalter]', platzhalter: true }
+          ]
+        },
+        {
+          zeit: '2020', titel: 'Eröffnung 2020', krise: false,
+          was: 'Am 31. Oktober 2020 ging der Flughafen Berlin Brandenburg „Willy Brandt“ in Betrieb; der Flughafen Tegel stellte Anfang November 2020 seinen Betrieb ein. Die Eröffnung fiel in die Corona-Pandemie, das Passagieraufkommen lag deutlich unter früheren Prognosen.',
+          entscheidung: 'Nachdem die erforderlichen Freigaben vorlagen, wurde der Betrieb aufgenommen – ohne die ursprünglich geplante große Eröffnungsfeier.',
+          zahlen: [
+            { label: 'Verzug gegenüber dem Termin Oktober 2011', wert: 'ca. 9 Jahre' },
+            { label: 'Gesamtkosten (je nach Abgrenzung unterschiedlich angegeben)', wert: 'ca. 6–7 Mrd. €', pruefen: true },
+            { label: 'Inbetriebnahme', wert: '31.10.2020' }
+          ]
+        }
+      ]
+    }
+    /* Weiteren Verlauf ergänzen: Komma nach der schließenden Klammer } setzen und
+       einen neuen Block { id, name, titel, phasen: [ … ] } einfügen. */
+  ];
+
+  /* -----------------------------------------------------------------------
+     D) FEHLSCHLAG-LABOR (Fallkarten)
+       titel, meta      Name und Kurzzeile (Branche · Ort · Zeitraum)
+       bild             Beschriftung der Platzhalterfläche
+       bildTon          "gruen" oder "beige"
+       teaser           ein bis zwei Sätze
+       fakten           Liste aus { label, wert }
+       ursachen         Liste aus { text, icb }   (icb = Schlüssel aus ICB)
+       folgen           Liste von Sätzen
+       lessons          Liste von Sätzen (Lessons Learned)
+       quelle           Quellenhinweis (Platzhalter bis Quellen geprüft)
+     ----------------------------------------------------------------------- */
+  const FAELLE = [
+    {
+      id: 'ber',
+      titel: 'Flughafen BER',
+      meta: 'Infrastruktur · Berlin/Brandenburg · 2006–2020',
+      bild: 'Bild: BER Terminal', bildTon: 'gruen',
+      teaser: 'Ein Großflughafen, der neun Jahre nach dem ursprünglich geplanten Termin eröffnet wurde – nach mehreren abgesagten Eröffnungsterminen.',
+      fakten: [
+        { label: 'Geplante Eröffnung', wert: '30.10.2011' },
+        { label: 'Tatsächliche Eröffnung', wert: '31.10.2020' },
+        { label: 'Gesamtkosten', wert: 'ca. 6–7 Mrd. € *' }
+      ],
+      ursachen: [
+        { text: 'Die Gebäudetechnik, insbesondere Brandschutz und Entrauchung, war komplexer als geplant; ihre Abnahmefähigkeit wurde zu spät überprüft.', icb: 'qualitaet' },
+        { text: 'Zahlreiche Änderungen während der Bauphase trafen auf eine nicht ausreichend stabilisierte Planung.', icb: 'anforderungen' },
+        { text: 'Steuerung und Kontrolle durch Gesellschafter, Aufsichtsgremium und Geschäftsführung waren nicht ausreichend wirksam; Zuständigkeiten waren unklar.', icb: 'governance' },
+        { text: 'Eröffnungstermine wurden öffentlich zugesagt, ohne den tatsächlichen Fertigstellungsgrad belastbar nachzuweisen.', icb: 'planung' }
+      ],
+      folgen: [
+        'Eröffnung rund neun Jahre nach dem ursprünglichen Termin.',
+        'Deutlich höhere Gesamtkosten als in der frühen Planung (Größenordnung siehe Hinweis).',
+        'Kurzfristige Absage 2012 mit Folgen für Fluggesellschaften, Dienstleister und Beschäftigte, die sich auf den Umzug vorbereitet hatten.',
+        'Wechsel in der Führung und politische Aufarbeitung; erheblicher Vertrauensverlust in der Öffentlichkeit.'
+      ],
+      lessons: [
+        'Fertigstellungsgrad über unabhängige Reifegradprüfungen belegen, bevor Termine kommuniziert werden.',
+        'Änderungen nur über ein verbindliches Änderungsverfahren mit klaren Freigaben zulassen.',
+        'Genehmigungs- und sicherheitsrelevante Gewerke früh integrieren und abnehmen.',
+        'Entscheidungsrechte und unabhängige Kontrolle eindeutig regeln.'
+      ],
+      quelle: '* Kostenangaben schwanken je nach Abgrenzung (z. B. mit/ohne Finanzierungskosten). Quellen: [Platzhalter – z. B. Berichte der Untersuchungsausschüsse, Rechnungshöfe]'
+    },
+    {
+      id: 'elphi',
+      titel: 'Elbphilharmonie Hamburg',
+      meta: 'Hochbau · Hamburg · 2007–2017',
+      bild: 'Bild: Elbphilharmonie, Hamburg', bildTon: 'beige',
+      teaser: 'Ein Konzerthaus auf dem Kaiserspeicher A im Hafen, bei dem der Anteil der öffentlichen Mittel von 77 auf 789 Millionen Euro stieg.',
+      fakten: [
+        { label: 'Geplante Fertigstellung', wert: '2010' },
+        { label: 'Eröffnung', wert: 'Januar 2017' },
+        { label: 'Öffentliche Mittel', wert: '77 → 789 Mio. €' }
+      ],
+      ursachen: [
+        { text: 'Planung und Bau liefen parallel; bei Baubeginn war die Planung nicht ausreichend ausgereift.', icb: 'projektdesign' },
+        { text: 'Die frühe Kostenschätzung der Stadt (77 Mio. € öffentlicher Anteil) war nicht belastbar und enthielt keine ausreichenden Puffer.', icb: 'kosten' },
+        { text: 'Verträge und Schnittstellen zwischen Stadt, Projektgesellschaft, Generalunternehmer und Architekten regelten Verantwortung und Risiken nicht eindeutig.', icb: 'beschaffung' },
+        { text: 'Der Streit über Mehrkosten und Planungsverantwortung eskalierte; die Bauarbeiten kamen zeitweise weitgehend zum Erliegen.', icb: 'konflikte' }
+      ],
+      folgen: [
+        'Eröffnung rund sieben Jahre nach dem ursprünglich geplanten Termin.',
+        'Der Beitrag der öffentlichen Hand stieg auf rund das Zehnfache der ersten Schätzung.',
+        'Parlamentarische Aufarbeitung durch einen Untersuchungsausschuss der Hamburgischen Bürgerschaft.',
+        'Das Gebäude ist heute ein viel besuchtes Konzerthaus – der Projektverlauf bleibt ein Lehrbeispiel.'
+      ],
+      lessons: [
+        'Verträge erst abschließen, wenn Planungsreife und Leistungsumfang belastbar definiert sind.',
+        'Kostenschätzungen als Bandbreite mit dokumentierten Annahmen und Risikopuffern ausweisen.',
+        'Schnittstellen und Risikoverteilung zwischen allen Beteiligten vertraglich eindeutig regeln.',
+        'Eskalationswege vorab festlegen, bevor Konflikte den Baufortschritt blockieren.'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des Untersuchungsausschusses der Hamburgischen Bürgerschaft, Rechnungshof Hamburg]'
+    },
+    {
+      id: 'mco',
+      titel: 'Mars Climate Orbiter',
+      meta: 'Raumfahrt · NASA · 1998–1999',
+      bild: 'Bild: Mars Climate Orbiter (Illustration)', bildTon: 'gruen',
+      teaser: 'Eine Marssonde geht verloren, weil zwei Teams an einer Schnittstelle mit unterschiedlichen Maßeinheiten rechnen.',
+      fakten: [
+        { label: 'Start', wert: '11.12.1998' },
+        { label: 'Verlust', wert: '23.9.1999' },
+        { label: 'Missionskosten', wert: '327,6 Mio. USD' }
+      ],
+      ursachen: [
+        { text: 'Bodensoftware lieferte Triebwerksdaten in Pfund-Kraft-Sekunden, während die Navigation Newton-Sekunden erwartete. Die Schnittstellenspezifikation wurde nicht eingehalten und nicht durchgängig geprüft.', icb: 'qualitaet' },
+        { text: 'Hinweise auf Abweichungen der Flugbahn wurden nicht konsequent als Risiko verfolgt und eskaliert.', icb: 'risiken' },
+        { text: 'Information und Abstimmung zwischen den beteiligten Organisationen und Teams waren unzureichend.', icb: 'organisation' },
+        { text: 'Das Navigationsteam war knapp besetzt und mit der Mission nur begrenzt vertraut.', icb: 'ressourcen' }
+      ],
+      folgen: [
+        'Verlust der Sonde beim Eintritt in die Marsumlaufbahn nach rund neun Monaten Flugzeit.',
+        'Die Sonde näherte sich dem Mars bis auf etwa 57 km – deutlich unter der tragbaren Mindesthöhe von rund 80 km.',
+        'Verlust der geplanten Beobachtungen; die Sonde sollte zudem als Funkrelais für eine weitere Marsmission dienen.',
+        'Eine Untersuchungskommission veröffentlichte Ursachen und Empfehlungen für künftige Missionen.'
+      ],
+      lessons: [
+        'Schnittstellen eindeutig spezifizieren – einschließlich Maßeinheiten – und Ende-zu-Ende testen.',
+        'Auffälligkeiten formal erfassen, bewerten und eskalieren, statt sie informell zu klären.',
+        'Kommunikation über Organisationsgrenzen hinweg planen und regelmäßig überprüfen.',
+        'Teams ausreichend besetzen und in die Mission einarbeiten.'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Phase-I-Bericht der NASA Mishap Investigation Board, 1999]'
+    }
+    /* Neuen Fall ergänzen: Komma setzen, Block kopieren, Texte ändern. */
+  ];
+
+  /* -----------------------------------------------------------------------
+     E) QUIZ „Was hättest du entschieden?“
+     Jede Situation:
+       fall, stand   Projekt und Zeitpunkt (Hinweis auf Vereinfachung)
+       situation     Beschreibung der Lage
+       frage         die Entscheidungsfrage
+       optionen      2–3 Antworten { text, kommentar, tatsaechlich? }
+                     tatsaechlich: true = so wurde real entschieden (genau eine)
+       aufloesung    Was geschah danach?
+       lehre         Einordnung / Lesson Learned
+       icb           Liste von ICB-Schlüsseln
+     ----------------------------------------------------------------------- */
+  const QUIZ = [
+    {
+      fall: 'Flughafen BER',
+      stand: 'Mai 2012 · für das Quiz vereinfacht dargestellt',
+      situation: 'In rund vier Wochen, am 3. Juni 2012, soll der Flughafen eröffnen. Einladungen sind verschickt, Fluggesellschaften und Dienstleister bereiten den Umzug vor. Die Brandschutz- und Entrauchungsanlage ist jedoch noch nicht abnahmefähig; die behördliche Freigabe fehlt.',
+      frage: 'Wie entscheiden Sie?',
+      optionen: [
+        {
+          text: 'Den Termin halten, eröffnen und die offenen Punkte im laufenden Betrieb abarbeiten.',
+          kommentar: 'Sicherheitsrelevante Anlagen lassen sich nicht nachträglich „nachreichen“: Ohne Freigabe der Bauaufsicht darf ein Gebäude dieser Art nicht in Betrieb gehen. Die Option stand faktisch nicht zur Verfügung.'
+        },
+        {
+          text: 'Die Eröffnung absagen und einen neuen Termin nennen, der wenige Monate später liegt.',
+          kommentar: 'Der Verschiebung folgte rasch ein neuer Termin. Er beruhte nicht auf einem belastbar nachgewiesenen Ist-Stand und wurde in den Folgemonaten mehrfach verfehlt.',
+          tatsaechlich: true
+        },
+        {
+          text: 'Die Eröffnung absagen, zunächst keinen neuen Termin nennen und den Ist-Stand unabhängig prüfen lassen.',
+          kommentar: 'Aufwendiger und politisch unbequem, aber es hätte die Grundlage für belastbare Zusagen geschaffen. Ob dies den Verlauf verkürzt hätte, lässt sich im Nachhinein nicht belegen.'
+        }
+      ],
+      aufloesung: 'Die Eröffnung wurde am 8. Mai 2012 abgesagt und auf einen neuen Termin verlegt. Es folgten weitere Verschiebungen; belastbare Termine gab es erst Jahre später. Eröffnet wurde der Flughafen am 31. Oktober 2020.',
+      lehre: 'Nicht die Absage war der Kernfehler, sondern dass der tatsächliche Projektstand erst so spät sichtbar wurde. Ein neuer Termin ist nur so belastbar wie der Nachweis des Ist-Stands. Freigaben sind harte Kriterien, kein Verhandlungsgegenstand.',
+      icb: ['risiken', 'planung', 'qualitaet']
+    },
+    {
+      fall: 'Elbphilharmonie Hamburg',
+      stand: 'Ende 2012 · für das Quiz vereinfacht dargestellt',
+      situation: 'Der Bau ist faktisch zum Stillstand gekommen. Stadt und Generalunternehmer streiten über Planungsverantwortung und Mehrkosten. Ein Ende ist nicht absehbar, die öffentlichen Kosten sind bereits mehrfach gestiegen.',
+      frage: 'Wie entscheiden Sie?',
+      optionen: [
+        {
+          text: 'Den Vertrag kündigen und den Weiterbau neu ausschreiben.',
+          kommentar: 'Schafft Klarheit in der Zuständigkeit, riskiert aber Rechtsstreit, Einarbeitungszeit eines neuen Unternehmens und weitere Verzögerungen bei einem teilweise fertigen Gebäude.'
+        },
+        {
+          text: 'Den Streit gerichtlich klären lassen und bis zum Urteil abwarten.',
+          kommentar: 'Würde die Schuldfrage klären, aber kaum das Projekt voranbringen. Der Stillstand würde andauern.'
+        },
+        {
+          text: 'Den Vertrag neu verhandeln: Festpreis, verbindlicher Fertigstellungstermin und Gesamtverantwortung beim Generalunternehmer.',
+          kommentar: 'Verlagert Planungs- und Ausführungsrisiko an einen Partner, kostet aber zusätzliches Geld und setzt Vertrauen in die Zusage voraus.',
+          tatsaechlich: true
+        }
+      ],
+      aufloesung: 'Hamburg entschied sich im Kern für die Neuordnung der Zusammenarbeit mit dem bisherigen Generalunternehmer. Der Bau wurde fortgesetzt, das Konzerthaus im Januar 2017 eröffnet. Der Beitrag der öffentlichen Hand stieg dabei nochmals.',
+      lehre: 'Ob Kündigung oder Gerichtsverfahren günstiger gewesen wären, lässt sich nicht belegen. Entscheidend war die Abwägung von Zeit, Rechtsrisiko und Kosten – und dass die Ausgangslage, nämlich Bau ohne ausgereifte Planung und unklare Risikoverteilung, bereits Jahre früher angelegt wurde.',
+      icb: ['beschaffung', 'konflikte', 'kosten']
+    }
+    /* Weitere Situation: Komma setzen und Block kopieren. */
+  ];
+
+  /* -----------------------------------------------------------------------
+     F) ANGEBOTE FÜR PROFIS UND UNTERNEHMEN
+       icon      Schlüssel aus ICONS (workshop, austausch, abend, buch, partner)
+       hervor    true = breite, grüne Karte
+     ----------------------------------------------------------------------- */
+  const ANGEBOTE = [
+    {
+      icon: 'workshop', titel: 'Team-Workshops',
+      text: 'Ihr Projektteam analysiert gemeinsam einen dokumentierten Fall aus der Ausstellung und überträgt die erkannten Muster auf eigene Vorhaben.',
+      format: 'Format: halbtägig bis ganztägig [Platzhalter]'
+    },
+    {
+      icon: 'austausch', titel: 'Lessons-Learned-Austausch',
+      text: 'Moderierter, vertraulicher Austausch zwischen Projektmanagern verschiedener Unternehmen und Branchen – nach dem Prinzip „Chatham House Rule“.',
+      format: 'Format: regelmäßige Runden [Platzhalter]'
+    },
+    {
+      icon: 'abend', titel: 'Fuckup-Nights für Projektmanager',
+      text: 'Offene Abende, an denen Fachleute eigene gescheiterte Projekte vorstellen – strukturiert nach Ursache, Wirkung und Erkenntnis, ohne Schuldzuweisung.',
+      format: 'Format: Abendveranstaltung [Platzhalter]'
+    },
+    {
+      icon: 'buch', titel: 'Fachbibliothek',
+      text: 'Handapparat mit Fachliteratur, Fallstudien und öffentlichen Untersuchungsberichten zu den ausgestellten Projekten. Der Bestand befindet sich im Aufbau.',
+      format: 'Zugang: im Ticket enthalten [Platzhalter]'
+    },
+    {
+      icon: 'partner', titel: 'Partnerschaft für Firmen', hervor: true,
+      text: 'Unternehmen können die Erlebniswelt als Kooperationspartner unterstützen, anonymisierte Lernfälle aus eigenen Projekten beisteuern und exklusive Termine für ihre Teams buchen. Ziel ist ein branchenübergreifender Lernraum, in dem auch Misserfolge offen besprochen werden können.',
+      format: 'Konditionen: auf Anfrage [Platzhalter]'
+    }
+  ];
+
+  /* -----------------------------------------------------------------------
+     G) SHOP (Give-aways)
+     ----------------------------------------------------------------------- */
+  const SHOP = [
+    {
+      titel: 'Kartenset „Projektfehler“', bild: 'Bild: Kartenset', bildTon: 'gruen',
+      text: 'Kartenset mit Fallbeispielen und Reflexionsfragen für Teamrunden und Retrospektiven.',
+      preis: '[xx,xx €]'
+    },
+    {
+      titel: 'Notizbuch „Lessons Learned“', bild: 'Bild: Notizbuch', bildTon: 'beige',
+      text: 'Notizbuch mit vorstrukturierten Seiten für Entscheidungen, Annahmen und Erkenntnisse im Projekt.',
+      preis: '[xx,xx €]'
+    },
+    {
+      titel: 'Poster „ICB-4-Kompetenzen“', bild: 'Bild: Poster', bildTon: 'gruen',
+      text: 'Die 29 Kompetenzelemente der IPMA ICB 4 auf einen Blick – für das Büro oder den Projektraum.',
+      preis: '[xx,xx €]'
+    }
+  ];
+
+  /* Inline-Icons für die Angebotskarten (24×24, Strichgrafik in Akzentfarbe) */
+  const ICONS = {
+    workshop:  '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 4-4"/>',
+    austausch: '<path d="M4 5h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M19 9h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3-3h-4"/>',
+    abend:     '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>',
+    buch:      '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M9 8h7"/>',
+    partner:   '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'
+  };
+
+
+  /* =======================================================================
+     TEIL 2 – PROGRAMMLOGIK
+     Ab hier muss für neue Inhalte nichts geändert werden.
+     ======================================================================= */
+
+  /* ---------- Hilfsfunktionen ---------- */
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  /* HTML-Zeichen escapen, damit Inhalte aus den Arrays nie Markup einschleusen */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduzierteBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const formatZahl = (n, dez = 0) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: dez, maximumFractionDigits: dez }).format(n);
+
+  /* ICB-Label als kleines Pill */
+  function icbLabel(schluessel) {
+    const k = ICB[schluessel];
+    if (!k) { console.warn('Unbekanntes ICB-Element:', schluessel); return `<span class="icb">${esc(schluessel)}</span>`; }
+    return `<span class="icb" data-bereich="${esc(k.bereich)}" title="IPMA ICB 4 · Kompetenzbereich: ${esc(k.bereich)}">${esc(k.name)}</span>`;
+  }
+
+  /* ---------- Kennzahlen ---------- */
+  function renderKennzahlen() {
+    $('#kennzahlen-liste').innerHTML = KENNZAHLEN.map((k, i) => {
+      const wert = k.auto === 'anzahlFaelle' ? FAELLE.length : k.wert;
+      const dez = k.dezimal || 0;
+      const endText = formatZahl(wert, dez);
+      const start = reduzierteBewegung ? endText : formatZahl(0, dez);
+      return `
+        <li class="kz reveal" style="--d:${(i * 0.1).toFixed(1)}s">
+          <p class="kz-zahl">
+            <span aria-hidden="true">${esc(k.praefix || '')}<span class="zaehler" data-ziel="${wert}" data-dez="${dez}">${start}</span>${k.suffix ? `<span class="kz-einheit">${esc(k.suffix.trim())}</span>` : ''}</span>
+            <span class="sr-only">${esc(k.praefix || '')}${endText}${esc(k.suffix || '')}</span>
+          </p>
+          <p class="kz-label">${esc(k.label)}</p>
+          ${k.hinweis ? `<p class="kz-hinweis">${esc(k.hinweis)}</p>` : ''}
+        </li>`;
+    }).join('');
+  }
+
+  /* Zahl hochzählen (easeOutCubic) */
+  function zaehlerAnimieren(el) {
+    const ziel = Number(el.dataset.ziel), dez = Number(el.dataset.dez);
+    if (reduzierteBewegung) { el.textContent = formatZahl(ziel, dez); return; }
+    const dauer = 1800, t0 = performance.now();
+    const schritt = t => {
+      const p = Math.min((t - t0) / dauer, 1);
+      el.textContent = formatZahl(ziel * (1 - Math.pow(1 - p, 3)), dez);
+      if (p < 1) requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  }
+
+  /* ---------- Projektverläufe / Zeitleiste ---------- */
+  let verlaufIndex = 0;   // welches Projekt ist gewählt
+  let phaseIndex = 0;     // welche Phase ist gewählt
+
+  function renderVerlauf() {
+    const v = VERLAEUFE[verlaufIndex];
+    const auswahl = VERLAEUFE.length > 1
+      ? `<div class="verlauf-auswahl" role="group" aria-label="Projekt wählen">${VERLAEUFE.map((x, i) =>
+          `<button type="button" data-verlauf="${i}" aria-pressed="${i === verlaufIndex}">${esc(x.name)}</button>`).join('')}</div>`
+      : '';
+
+    $('#verlauf-bereich').innerHTML = `
+      ${auswahl}
+      <h3 style="margin-bottom:2rem">${esc(v.titel)}</h3>
+      <div class="timeline" role="tablist" aria-label="Phasen: ${esc(v.titel)}">
+        ${v.phasen.map((p, i) => `
+          <button type="button" class="tl-item" role="tab" id="tab-${i}" aria-controls="phase-panel"
+                  aria-selected="false" tabindex="-1" data-index="${i}" data-krise="${p.krise ? 'true' : 'false'}">
+            <span class="tl-jahr">${esc(p.zeit)}</span>
+            <span class="tl-punkt" aria-hidden="true"></span>
+            <span class="tl-titel">${esc(p.titel)}</span>
+          </button>`).join('')}
+      </div>
+      <div class="phase-panel" id="phase-panel" role="tabpanel" tabindex="0"></div>`;
+
+    zeigePhase(Math.min(phaseIndex, v.phasen.length - 1), false);
+  }
+
+  /* Phase anzeigen; fokus = true verschiebt den Tastaturfokus auf den Tab */
+  function zeigePhase(i, fokus) {
+    const v = VERLAEUFE[verlaufIndex];
+    const p = v.phasen[i];
+    phaseIndex = i;
+
+    $$('.tl-item').forEach((t, n) => {
+      const aktiv = n === i;
+      t.setAttribute('aria-selected', aktiv);
+      t.tabIndex = aktiv ? 0 : -1;
+      t.classList.toggle('erledigt', n < i);    // bisheriger Verlauf wird eingefärbt
+    });
+    if (fokus) $(`#tab-${i}`).focus();
+
+    const zahlen = (p.zahlen || []).map(z => `
+      <li class="${z.platzhalter ? 'pz-platzhalter' : ''}">
+        <span class="pz-wert">${esc(z.wert)}</span>
+        <span class="pz-label">${esc(z.label)}</span>
+        ${z.pruefen ? '<span class="badge">Richtwert – Quelle ergänzen</span>' : ''}
+        ${z.platzhalter ? '<span class="badge">Platzhalter</span>' : ''}
+      </li>`).join('');
+
+    const panel = $('#phase-panel');
+    panel.setAttribute('aria-labelledby', `tab-${i}`);
+    panel.innerHTML = `
+      <div class="phase-kopf">
+        <span class="phase-nr">Phase ${i + 1} von ${v.phasen.length}</span>
+        <h3>${esc(p.titel)}</h3>
+        <p class="phase-zeit">${esc(p.zeit)}</p>
+      </div>
+      <div class="phase-inhalt">
+        <div class="phase-text">
+          <div><h4>Was ist passiert?</h4><p>${esc(p.was)}</p></div>
+          <div><h4>Welche Entscheidung wurde getroffen?</h4><p>${esc(p.entscheidung)}</p></div>
+        </div>
+        <ul class="phase-zahlen" aria-label="Zahlen zur Phase">${zahlen}</ul>
+      </div>`;
+
+    // kurze Einblend-Animation bei jedem Wechsel
+    panel.classList.remove('ein'); void panel.offsetWidth; panel.classList.add('ein');
+  }
+
+  function initVerlaufEvents() {
+    const bereich = $('#verlauf-bereich');
+
+    bereich.addEventListener('click', e => {
+      const tab = e.target.closest('.tl-item');
+      const proj = e.target.closest('[data-verlauf]');
+      if (tab) {
+        zeigePhase(Number(tab.dataset.index), false);
+        // Auf kleinen Bildschirmen liegt das Panel unter der Leiste: bei Bedarf in Sicht rollen
+        const r = $('#phase-panel').getBoundingClientRect();
+        if (window.innerWidth <= 760 && (r.top > window.innerHeight * 0.75 || r.top < 0)) {
+          $('#phase-panel').scrollIntoView({ behavior: reduzierteBewegung ? 'auto' : 'smooth', block: 'start' });
+        }
+      } else if (proj) {
+        verlaufIndex = Number(proj.dataset.verlauf); phaseIndex = 0; renderVerlauf();
+      }
+    });
+
+    // Tastatursteuerung (Pfeile, Pos1, Ende) laut WAI-ARIA-Tabs-Muster
+    bereich.addEventListener('keydown', e => {
+      if (!e.target.closest('.tl-item')) return;
+      const n = VERLAEUFE[verlaufIndex].phasen.length;
+      let i = phaseIndex;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i = (i - 1 + n) % n;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = n - 1;
+      else return;
+      e.preventDefault();
+      zeigePhase(i, true);
+    });
+  }
+
+  /* ---------- Fehlschlag-Labor ---------- */
+  function renderFaelle() {
+    $('#faelle-liste').innerHTML = FAELLE.map((f, i) => `
+      <article class="fall reveal" style="--d:${(i * 0.1).toFixed(1)}s" id="fall-${esc(f.id)}">
+        <div class="fall-kopf">
+          <div class="bild ${f.bildTon === 'beige' ? 'beige' : ''}" role="img" aria-label="${esc(f.bild)}">
+            <span class="bild-label">${esc(f.bild)}</span>
+          </div>
+        </div>
+        <div class="fall-koerper">
+          <p class="fall-meta">${esc(f.meta)}</p>
+          <h3>${esc(f.titel)}</h3>
+          <p class="fall-teaser">${esc(f.teaser)}</p>
+          <ul class="fall-fakten">
+            ${f.fakten.map(x => `<li><span>${esc(x.label)}</span><span>${esc(x.wert)}</span></li>`).join('')}
+          </ul>
+          <button type="button" class="fall-toggle" aria-expanded="false" aria-controls="detail-${esc(f.id)}">
+            <span>Ursachen &amp; Lessons Learned</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fall-detail" id="detail-${esc(f.id)}">
+            <div class="fall-detail-innen">
+              <div class="fall-detail-inhalt">
+                <h4>Ursachen</h4>
+                <ul class="ursachen">
+                  ${f.ursachen.map(u => `<li>${esc(u.text)}<br>${icbLabel(u.icb)}</li>`).join('')}
+                </ul>
+                <h4>Folgen</h4>
+                <ul class="liste-punkte">${f.folgen.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                <h4>Lessons Learned</h4>
+                <ol class="lessons">${f.lessons.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+                <p class="fall-quelle">${esc(f.quelle)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>`).join('');
+
+    // Auf-/Zuklappen per Event-Delegation
+    $('#faelle-liste').addEventListener('click', e => {
+      const btn = e.target.closest('.fall-toggle');
+      if (!btn) return;
+      const karte = btn.closest('.fall');
+      const offen = karte.classList.toggle('offen');
+      btn.setAttribute('aria-expanded', offen);
+    });
+  }
+
+  /* ---------- Quiz ---------- */
+  let quizIndex = 0;
+  let quizAntwort = null;  // Index der gewählten Option oder null
+
+  function renderQuiz() {
+    const q = QUIZ[quizIndex];
+    const beantwortet = quizAntwort !== null;
+    const letzte = quizIndex === QUIZ.length - 1;
+
+    const optionen = q.optionen.map((o, i) => {
+      const klassen = ['quiz-option'];
+      if (beantwortet) klassen.push(i === quizAntwort ? 'gewaehlt' : 'nicht');
+      return `
+        <button type="button" class="${klassen.join(' ')}" data-option="${i}" ${beantwortet ? 'disabled' : ''}>
+          <span class="quiz-buchstabe" aria-hidden="true">${'ABC'[i]}</span>
+          <span>
+            ${beantwortet && o.tatsaechlich ? '<span class="quiz-marke">So wurde tatsächlich entschieden</span><br>' : ''}
+            ${beantwortet && i === quizAntwort ? '<span class="sr-only">Ihre Wahl: </span>' : ''}
+            ${esc(o.text)}
+          </span>
+          ${beantwortet ? `<p class="quiz-kommentar">${esc(o.kommentar)}</p>` : ''}
+        </button>`;
+    }).join('');
+
+    const aufloesung = beantwortet ? `
+      <div class="quiz-aufloesung" role="region" aria-label="Auflösung" aria-live="polite">
+        <h4>Was geschah?</h4>
+        <p>${esc(q.aufloesung)}</p>
+        <h4>Einordnung</h4>
+        <p>${esc(q.lehre)}</p>
+        <div class="icb-reihe">${(q.icb || []).map(icbLabel).join('')}</div>
+        <div class="quiz-aktion">
+          ${letzte
+            ? '<button type="button" class="btn btn-primaer" data-quiz="neu">Von vorn beginnen</button>'
+            : '<button type="button" class="btn btn-primaer" data-quiz="weiter">Nächste Situation →</button>'}
+        </div>
+      </div>` : '';
+
+    $('#quiz-bereich').innerHTML = `
+      <div class="quiz-karte">
+        <div class="quiz-fortschritt">
+          <span>Situation ${quizIndex + 1} von ${QUIZ.length}</span>
+          <span class="quiz-punkte" aria-hidden="true">${QUIZ.map((_, i) => `<i class="${i <= quizIndex ? 'fertig' : ''}"></i>`).join('')}</span>
+        </div>
+        <h3>${esc(q.fall)}</h3>
+        <p class="quiz-stand">${esc(q.stand)}</p>
+        <p class="quiz-situation">${esc(q.situation)}</p>
+        <p class="quiz-frage">${esc(q.frage)}</p>
+        <div class="quiz-optionen">${optionen}</div>
+        ${aufloesung}
+      </div>`;
+  }
+
+  function initQuizEvents() {
+    $('#quiz-bereich').addEventListener('click', e => {
+      const opt = e.target.closest('[data-option]');
+      const akt = e.target.closest('[data-quiz]');
+      if (opt && quizAntwort === null) {
+        quizAntwort = Number(opt.dataset.option);
+        renderQuiz();
+        // Auflösung sanft in den sichtbaren Bereich holen
+        const a = $('.quiz-aufloesung');
+        if (a) a.scrollIntoView({ behavior: reduzierteBewegung ? 'auto' : 'smooth', block: 'nearest' });
+      } else if (akt) {
+        quizIndex = akt.dataset.quiz === 'weiter' ? quizIndex + 1 : 0;
+        quizAntwort = null;
+        renderQuiz();
+      }
+    });
+  }
+
+  /* ---------- Angebote ---------- */
+  function renderAngebote() {
+    $('#angebote-liste').innerHTML = ANGEBOTE.map((a, i) => `
+      <article class="angebot reveal ${a.hervor ? 'hervor' : ''}" style="--d:${((i % 3) * 0.1).toFixed(1)}s">
+        <svg class="angebot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.icon] || ''}</svg>
+        <h3>${esc(a.titel)}</h3>
+        <p>${esc(a.text)}</p>
+        <p class="angebot-format">${esc(a.format)}</p>
+        <a class="angebot-link" href="#newsletter-titel">Interesse melden</a>
+      </article>`).join('');
+  }
+
+  /* ---------- Shop ---------- */
+  function renderShop() {
+    $('#shop-liste').innerHTML = SHOP.map((s, i) => `
+      <article class="artikel reveal" style="--d:${(i * 0.1).toFixed(1)}s">
+        <div class="bild ${s.bildTon === 'beige' ? 'beige' : ''}" style="border-radius:0" role="img" aria-label="${esc(s.bild)}">
+          <span class="bild-label">${esc(s.bild)}</span>
+        </div>
+        <div class="artikel-text">
+          <h4>${esc(s.titel)}</h4>
+          <p>${esc(s.text)}</p>
+          <span class="artikel-preis"><span class="platzhalter">${esc(s.preis)}</span></span>
+        </div>
+      </article>`).join('');
+  }
+
+  /* ---------- Einblend-Animationen & Zähler (IntersectionObserver) ---------- */
+  function initScrollEffekte() {
+    const elemente = $$('.reveal');
+    const zaehler = $$('.zaehler');
+
+    // Ohne IntersectionObserver (sehr alte Browser): alles sofort anzeigen
+    if (!('IntersectionObserver' in window)) {
+      elemente.forEach(el => el.classList.add('is-visible'));
+      zaehler.forEach(el => { el.textContent = formatZahl(Number(el.dataset.ziel), Number(el.dataset.dez)); });
+      return;
+    }
+
+    const revealBeobachter = new IntersectionObserver((eintraege, beob) => {
+      eintraege.forEach(eintrag => {
+        if (!eintrag.isIntersecting) return;
+        eintrag.target.classList.add('is-visible');
+        beob.unobserve(eintrag.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    elemente.forEach(el => revealBeobachter.observe(el));
+
+    // Zähler starten erst, wenn die Kennzahlen-Leiste sichtbar wird
+    const zaehlerBeobachter = new IntersectionObserver((eintraege, beob) => {
+      eintraege.forEach(eintrag => {
+        if (!eintrag.isIntersecting) return;
+        zaehlerAnimieren(eintrag.target);
+        beob.unobserve(eintrag.target);
+      });
+    }, { threshold: 0.6 });
+    zaehler.forEach(el => zaehlerBeobachter.observe(el));
+  }
+
+  /* ---------- Navigation: mobiles Menü + aktiver Menüpunkt ---------- */
+  function initNavigation() {
+    const toggle = $('#nav-toggle'), menue = $('#nav-links');
+    const schliessen = () => { menue.classList.remove('offen'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Menü öffnen'); };
+
+    toggle.addEventListener('click', () => {
+      const offen = menue.classList.toggle('offen');
+      toggle.setAttribute('aria-expanded', offen);
+      toggle.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+    });
+    menue.addEventListener('click', e => { if (e.target.closest('a')) schliessen(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') schliessen(); });
+
+    // aktiven Abschnitt im Menü hervorheben
+    if (!('IntersectionObserver' in window)) return;
+    const links = $$('.nav-links a:not(.btn)');
+    const beobachter = new IntersectionObserver(eintraege => {
+      eintraege.forEach(eintrag => {
+        if (!eintrag.isIntersecting) return;
+        links.forEach(l => l.classList.toggle('aktiv', l.getAttribute('href') === '#' + eintrag.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(l => { const s = $(l.getAttribute('href')); if (s) beobachter.observe(s); });
+  }
+
+  /* ---------- Newsletter (ohne Funktion) ---------- */
+  function initNewsletter() {
+    $('#newsletter').addEventListener('submit', e => {
+      e.preventDefault();   // es wird bewusst nichts gesendet oder gespeichert
+      const status = $('#newsletter-status');
+      const mail = $('#newsletter-mail');
+      status.textContent = mail.validity.valid && mail.value
+        ? 'Prototyp: Die Anmeldung ist ohne Funktion, es wurden keine Daten gespeichert.'
+        : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+    });
+  }
+
+  /* ---------- Start ---------- */
+  renderKennzahlen();
+  renderVerlauf();
+  initVerlaufEvents();
+  renderFaelle();
+  renderQuiz();
+  initQuizEvents();
+  renderAngebote();
+  renderShop();
+  initNavigation();
+  initNewsletter();
+  initScrollEffekte();   // zuletzt: erst nach dem Rendern können alle Elemente beobachtet werden
+  </script>
+</body>
+</html>
