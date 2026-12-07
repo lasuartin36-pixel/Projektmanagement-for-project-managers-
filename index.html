@@ -354,22 +354,7 @@
     @media (max-width: 640px) { .angebote { grid-template-columns: 1fr; } .angebot.hervor { grid-column: auto; } }
 
     /* =====================================================================
-       10. BESUCH
-       ===================================================================== */
-    .besuch-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
-    .info-karte { background: #fff; border-radius: var(--radius); padding: 2rem 1.8rem; box-shadow: var(--schatten); }
-    .info-karte h3 { font-size: 1.4rem; margin-bottom: 1.2rem; }
-    .info-tabelle { width: 100%; border-collapse: collapse; font-size: .98rem; }
-    .info-tabelle th, .info-tabelle td { text-align: left; padding: .75rem 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
-    .info-tabelle th { font-weight: 500; padding-right: 1rem; }
-    .info-tabelle td { text-align: right; }
-    .info-tabelle tr:last-child th, .info-tabelle tr:last-child td { border-bottom: 0; }
-    .info-karte .hinweis { margin: 1rem 0 0; }
-
-    @media (max-width: 900px) { .besuch-raster { grid-template-columns: 1fr; } }
-
-    /* =====================================================================
-       11. FOOTER
+       10. FOOTER
        ===================================================================== */
     .footer { background: var(--gruen-dunkel); color: rgba(243,237,226,.85); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; font-size: .95rem; }
     .footer-raster { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; }
@@ -418,8 +403,7 @@
         <li><a href="#labor">Fehlschlag-Labor</a></li>
         <li><a href="#quiz">Quiz</a></li>
         <li><a href="#profis">Für Profis</a></li>
-        <li><a href="#besuch">Besuch</a></li>
-        <li><a class="btn btn-primaer btn-klein" href="#besuch">Besuch planen</a></li>
+        <li><a class="btn btn-primaer btn-klein" href="#newsletter-titel">Newsletter</a></li>
       </ul>
     </div>
   </header>
@@ -434,7 +418,7 @@
           <h1>Projekte von innen – <em>und warum sie scheitern</em></h1>
           <p class="hero-text">Die Projektmanagement-Erlebniswelt zeigt reale Projektverläufe und wertet Fehlschläge systematisch aus – für Projektmanagerinnen und Projektmanager, die aus fremden Projekten lernen wollen, bevor es im eigenen teuer wird.</p>
           <div class="hero-knoepfe">
-            <a class="btn btn-primaer" href="#besuch">Besuch planen</a>
+            <a class="btn btn-primaer" href="#profis">Angebote für Profis</a>
             <a class="btn btn-sekundaer" href="#labor">Fehlschlag-Labor entdecken</a>
           </div>
           <p class="hero-meta">Ein Konzept für Fachleute aus Unternehmen und Konzernen – branchenübergreifend.</p>
@@ -509,48 +493,10 @@
       <div class="wrap">
         <div class="abschnitt-kopf reveal">
           <p class="eyebrow">Für Profis und Unternehmen</p>
-          <h2>Vom Ausstellungsbesuch in den eigenen Projektalltag</h2>
-          <p>Neben dem Besuch bietet die Erlebniswelt Formate, in denen Teams und Fachleute das Gelernte auf ihre eigenen Projekte übertragen. Alle Angebote sind Planungsstand.</p>
+          <h2>Vom Fall in den eigenen Projektalltag</h2>
+          <p>Neben den ausgestellten Fällen bietet die Erlebniswelt Formate, in denen Teams und Fachleute das Gelernte auf ihre eigenen Projekte übertragen. Alle Angebote sind Planungsstand.</p>
         </div>
         <div class="angebote" id="angebote-liste"></div>
-      </div>
-    </section>
-
-    <!-- ===================== 7. BESUCH ===================== -->
-    <!-- Platzhalter (gestrichelt unterlegt) durch echte Angaben ersetzen. -->
-    <section class="bg-beige" id="besuch">
-      <div class="wrap">
-        <div class="abschnitt-kopf reveal">
-          <p class="eyebrow">Besuch</p>
-          <h2>Ihr Besuch in der Erlebniswelt</h2>
-          <p>Eröffnung ist für 2027 geplant. Öffnungszeiten und Standort stehen noch nicht fest; die Angaben unten sind Platzhalter.</p>
-        </div>
-
-        <div class="besuch-raster">
-          <div class="info-karte reveal">
-            <h3>Öffnungszeiten</h3>
-            <table class="info-tabelle">
-              <tbody>
-                <tr><th scope="row">Dienstag – Freitag</th><td><span class="platzhalter">[00:00 – 00:00 Uhr]</span></td></tr>
-                <tr><th scope="row">Samstag, Sonntag</th><td><span class="platzhalter">[00:00 – 00:00 Uhr]</span></td></tr>
-                <tr><th scope="row">Montag</th><td><span class="platzhalter">[Ruhetag?]</span></td></tr>
-              </tbody>
-            </table>
-            <p class="hinweis">Standort: <span class="platzhalter">[Straße, Ort]</span></p>
-          </div>
-          <div class="info-karte reveal" style="--d:.1s">
-            <h3>Führungen und Gruppen</h3>
-            <table class="info-tabelle">
-              <tbody>
-                <tr><th scope="row">Fachgruppen und Teams</th><td><span class="platzhalter">[nach Vereinbarung]</span></td></tr>
-                <tr><th scope="row">Firmenführung inkl. Workshop</th><td><span class="platzhalter">[auf Anfrage]</span></td></tr>
-              </tbody>
-            </table>
-            <p class="hinweis">Anfragen: <span class="platzhalter">[Kontakt folgt]</span></p>
-          </div>
-        </div>
-
-        
       </div>
     </section>
 
