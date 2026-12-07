@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projekte von innen – und warum sie scheitern | Projektmanagement-Erlebniswelt</title>
-  <meta name="description" content="Prototyp der Projektmanagement-Erlebniswelt (Eröffnung 2027): reale Projektverläufe, Fehlschlag-Labor und Angebote für Projektmanager.">
+  <title>Projekte von innen – und warum sie scheitern</title>
+  <meta name="description" content="Projektmanagement verloren? Fallstudien, Fehlschläge und Übungen für Projektmanager, die aus fremden Projekten lernen und ihre Rolle neu für sich definieren wollen.">
 
   <!-- Schriften: Fraunces (Überschriften, Serif) und Inter (Fließtext). Fallbacks stehen in den CSS-Variablen. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
+
     /* =====================================================================
        1. DESIGN-TOKENS  (Farben, Schriften, Abstände – hier zentral ändern)
        ===================================================================== */
@@ -56,7 +57,7 @@
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, h4 { font-family: var(--serif); color: var(--gruen-dunkel); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
-    h1 { font-size: clamp(2.5rem, 5.6vw, 4.3rem); }
+    h1 { font-size: clamp(2.3rem, 4.9vw, 3.8rem); }
     h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
     h3 { font-size: 1.5rem; }
     h4 { font-size: 1.05rem; font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
@@ -133,7 +134,7 @@
     .marke-zeichen i:nth-child(1) { width: 60%; }
     .marke-zeichen i:nth-child(2) { width: 100%; margin-left: 20%; background: var(--braun); }
     .marke-zeichen i:nth-child(3) { width: 75%; margin-left: 10%; }
-    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: 1.4rem; list-style: none; }
     .nav-links a:not(.btn) { text-decoration: none; font-size: .95rem; font-weight: 500; color: var(--text); padding: .4rem 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
     .nav-links a:not(.btn):hover, .nav-links a.aktiv { color: var(--gruen-dunkel); border-color: var(--braun); }
     .nav-toggle { display: none; background: none; border: 0; padding: .6rem; margin-right: -.6rem; }
@@ -142,7 +143,7 @@
     .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1100px) {
       .nav-toggle { display: block; }
       .nav-links { position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--linie); padding: .5rem 1.25rem 1.25rem; max-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
       .nav-links.offen { max-height: none; visibility: visible; opacity: 1; }
@@ -204,7 +205,7 @@
     .verlauf-auswahl button { padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; font-weight: 500; font-size: .95rem; }
     .verlauf-auswahl button[aria-pressed="true"] { background: var(--gruen); color: #fff; border-color: var(--gruen); }
 
-    .timeline { --dot: 20px; display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 2.5rem; }
+    .timeline { --dot: 20px; display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); margin-bottom: 2.5rem; }
     .tl-item { position: relative; background: none; border: 0; padding: 0 .5rem 1rem; text-align: center; }
     /* Verbindungslinie je Phase; erste/letzte Phase beginnen/enden in der Mitte */
     .tl-item::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.7rem + .6rem + var(--dot) / 2 - 1px); height: 2px; background: var(--linie); transition: background .4s; }
@@ -381,6 +382,141 @@
       .js .reveal { opacity: 1; transform: none; transition: none; }
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
+
+    /* =====================================================================
+       NEU (Konzept „Lust auf den Beruf zurückholen“)
+       ===================================================================== */
+
+    /* ---- Hero: drei Nutzenversprechen ---- */
+    .nutzen { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: clamp(3rem, 6vw, 4.5rem); padding: 0; }
+    .nutzen-karte { background: #fff; border-radius: var(--radius); padding: 1.8rem 1.7rem; box-shadow: var(--schatten); }
+    .nutzen-nr { display: block; font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--braun); margin-bottom: .9rem; }
+    .nutzen-karte h3 { font-size: 1.3rem; margin-bottom: .6rem; }
+    .nutzen-karte p { margin: 0; color: var(--text-leise); font-size: .98rem; }
+    @media (max-width: 860px) { .nutzen { grid-template-columns: 1fr; } }
+
+    /* ---- „Kennst du das?“ ---- */
+    .schmerz-liste { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; padding: 0; }
+    .schmerz { display: flex; flex-direction: column; border-top: 2px solid var(--braun); padding-top: 1.1rem; }
+    .schmerz h3 { font-size: 1.25rem; margin-bottom: .6rem; }
+    .schmerz p { font-size: .96rem; color: var(--text-leise); margin-bottom: .8rem; }
+    .schmerz a { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: .92rem; color: var(--gruen-dunkel); text-decoration: none; border-bottom: 2px solid var(--braun); padding-bottom: 1px; }
+    .schmerz a:hover { color: var(--braun); }
+
+    /* ---- Blick ins Projekt: Alltags-Kasten und Interview-Platzhalter ---- */
+    .alltag-box { margin-top: 1.4rem; background: var(--gruen); color: var(--beige); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem); }
+    .alltag-box h4 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: #fff; margin-bottom: .4rem; }
+    .alltag-box > p { margin: 0 0 1.2rem; color: rgba(243,237,226,.8); font-size: .95rem; }
+    .alltag-box ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 2rem; }
+    .alltag-box li { position: relative; padding-left: 1.3rem; font-size: .98rem; line-height: 1.5; }
+    .alltag-box li::before { content: "?"; position: absolute; left: 0; top: 0; font-family: var(--serif); font-weight: 600; color: var(--beige); opacity: .75; }
+    .alltag-box .hinweis { margin: 1.4rem 0 0; color: rgba(243,237,226,.65); }
+    @media (max-width: 760px) { .alltag-box ul { grid-template-columns: 1fr; } }
+
+    .interview { margin-top: clamp(2.5rem, 5vw, 4rem); border: 1px dashed var(--braun); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); }
+    .interview h3 { margin: .4rem 0 .8rem; }
+    .interview p { color: var(--text-leise); }
+    .interview ul { list-style: none; display: grid; gap: .6rem; }
+    .interview li { padding-left: 1.2rem; position: relative; font-size: .98rem; }
+    .interview li::before { content: ""; position: absolute; left: 0; top: .7em; width: 7px; height: 2px; background: var(--braun); }
+    .interview h4 { margin-bottom: .8rem; }
+    @media (max-width: 860px) { .interview { grid-template-columns: 1fr; } }
+
+    /* ---- Fallkarten: Hinweisnotiz (Entlastung bzw. Ernst) ---- */
+    .fall-note { margin: 0 0 1.2rem; padding: .8rem 1rem; border-radius: 8px; font-size: .9rem; line-height: 1.5; background: var(--beige); border-left: 3px solid var(--gruen); }
+    .fall-note.ernst { background: rgba(139, 94, 60, .09); border-left-color: var(--braun); }
+    .fall-note strong { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .2rem; color: var(--gruen-dunkel); }
+    .fall-note.ernst strong { color: var(--braun); }
+
+    /* ---- Muster-Übersicht (Matrix) ---- */
+    .matrix-wrap { position: relative; overflow-x: auto; border: 1px solid var(--linie); border-radius: var(--radius); background: #fff; }
+    .matrix { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .9rem; }
+    .matrix caption { text-align: left; padding: 1rem 1.2rem; font-size: .9rem; color: var(--text-leise); }
+    .matrix th, .matrix td { padding: .7rem .8rem; border-top: 1px solid var(--linie); text-align: center; }
+    .matrix thead th { font-weight: 600; font-size: .78rem; color: var(--gruen-dunkel); line-height: 1.25; vertical-align: bottom; }
+    .matrix th:first-child, .matrix td:first-child { text-align: left; padding-left: 1.2rem; }
+    .matrix tr.wiederkehrend { background: rgba(139, 94, 60, .07); }
+    .matrix .punkt { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--gruen); }
+    .matrix .anzahl { font-family: var(--serif); font-size: 1.15rem; color: var(--braun); font-weight: 600; }
+    .muster-fazit { margin: 1.4rem 0 0; font-size: 1.08rem; max-width: 52em; }
+    .muster-fazit strong { color: var(--braun); }
+    .muster-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .muster-spalten h3 { font-size: 1.45rem; margin-bottom: 1rem; }
+    .muster-spalten ul { list-style: none; display: grid; gap: .9rem; }
+    .muster-spalten li { position: relative; padding-left: 1.3rem; line-height: 1.55; }
+    .muster-spalten li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--braun); }
+    .muster-spalten li b { color: var(--gruen-dunkel); }
+    @media (max-width: 860px) { .muster-spalten { grid-template-columns: 1fr; } }
+
+    /* ---- Warum Projektmanager im Konzern? ---- */
+    .argumente { display: grid; gap: 1rem; }
+    .argument { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 1.6rem; background: #fff; border-radius: var(--radius); padding: 1.7rem 1.8rem; box-shadow: var(--schatten); }
+    .argument h3 { font-size: 1.45rem; align-self: start; }
+    .argument h4 { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .45rem; color: var(--text-leise); }
+    .argument .schatten h4 { color: var(--braun); }
+    .argument p { margin: 0; font-size: .96rem; line-height: 1.55; }
+    @media (max-width: 1000px) { .argument { grid-template-columns: 1fr 1fr 1fr; } .argument h3 { grid-column: 1 / -1; } }
+    @media (max-width: 720px) { .argument { grid-template-columns: 1fr; gap: 1.1rem; } }
+
+    /* ---- Selbsttest / Reflexion ---- */
+    .test-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+    .test-tabs button { padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; font-weight: 500; font-size: .96rem; }
+    .test-tabs button:hover { border-color: var(--braun); }
+    .test-tabs button[aria-selected="true"] { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+    .test-panel { max-width: 860px; }
+    .test-panel[hidden] { display: none; }
+    .test-einleitung { font-size: 1.08rem; margin-bottom: 1.6rem; }
+    .test-form fieldset { border: 0; padding: 0; margin: 0 0 1.8rem; }
+    .test-form legend { font-weight: 600; margin-bottom: .9rem; color: var(--gruen-dunkel); }
+    .check-liste { display: grid; gap: .6rem; }
+    .check { display: flex; align-items: flex-start; gap: .85rem; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: .85rem 1rem; cursor: pointer; transition: border-color .2s, background .2s; }
+    .check:hover { border-color: var(--braun); }
+    .check:has(input:checked) { border-color: var(--gruen); background: var(--beige); }
+    .check input { flex: none; width: 18px; height: 18px; margin-top: .25rem; accent-color: var(--gruen); }
+    .check-text { font-size: .98rem; line-height: 1.5; }
+    .check-text small { display: block; margin-top: .15rem; font-size: .8rem; color: var(--braun); }
+    .feld { margin-bottom: 1.1rem; }
+    .feld label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .35rem; color: var(--gruen-dunkel); }
+    .feld input, .feld textarea, .feld select { width: 100%; font: inherit; color: var(--text); background: #fff; border: 1px solid rgba(31, 58, 42, .28); border-radius: 10px; padding: .75rem 1rem; }
+    .feld textarea { min-height: 96px; resize: vertical; }
+    .feld input:focus, .feld textarea:focus, .feld select:focus { outline: 3px solid var(--braun); outline-offset: 1px; }
+    .feld-check { display: flex; gap: .7rem; align-items: flex-start; font-size: .92rem; margin-bottom: 1rem; color: var(--text-leise); }
+    .feld-check input { margin-top: .3rem; accent-color: var(--gruen); }
+    .test-status { margin: .8rem 0 0; font-size: .9rem; color: var(--braun); min-height: 1.3em; }
+
+    .ergebnis { margin-top: 2rem; background: var(--beige); border-left: 4px solid var(--braun); border-radius: 0 var(--radius) var(--radius) 0; padding: clamp(1.4rem, 3vw, 2.2rem); animation: einblenden .5s ease; }
+    .ergebnis h3 { font-size: 1.5rem; margin-bottom: 1.1rem; }
+    .ergebnis h4 { margin: 1.1rem 0 .4rem; }
+    .ergebnis ul { list-style: none; display: grid; gap: .35rem; }
+    .ergebnis li { position: relative; padding-left: 1.1rem; font-size: .97rem; }
+    .ergebnis li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 2px; background: var(--braun); }
+    .ergebnis p { margin: 0 0 .5rem; white-space: pre-line; }
+    .ergebnis .icb-reihe { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0; }
+    .ergebnis .icb { background: #fff; }
+    .ergebnis-aktionen { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+    .ergebnis-aktionen .btn { padding: .6rem 1.2rem; font-size: .92rem; }
+    .ergebnis-hinweis { margin: 1rem 0 0; font-size: .82rem; color: var(--text-leise); }
+
+    /* ---- Community / Kontakt ---- */
+    .community-teil + .community-teil { margin-top: clamp(3rem, 6vw, 5rem); }
+    .community-teil > h3 { font-size: 1.7rem; margin-bottom: .6rem; }
+    .community-teil > p { color: var(--text-leise); max-width: 46em; margin-bottom: 1.8rem; }
+    .form-karten { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 1.4rem; align-items: start; }
+    .form-karte { background: #fff; border-radius: var(--radius); padding: 1.9rem 1.7rem; box-shadow: var(--schatten); }
+    .form-karte h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+    .form-karte > p { font-size: .93rem; color: var(--text-leise); margin-bottom: 1.2rem; }
+    .form-karte .btn { width: 100%; }
+    .form-status:not(.newsletter-status) { min-height: 1.4em; margin: .8rem 0 0; font-size: .85rem; color: var(--braun); }
+    @media (max-width: 980px) { .form-karten { grid-template-columns: 1fr; max-width: 640px; } }
+
+    /* ---- Drucken: nur das gewählte Ergebnis ---- */
+    @media print {
+      body.drucke-ergebnis * { visibility: hidden !important; }
+      body.drucke-ergebnis .ergebnis.druckziel, body.drucke-ergebnis .ergebnis.druckziel * { visibility: visible !important; }
+      body.drucke-ergebnis .ergebnis.druckziel { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+      body.drucke-ergebnis .ergebnis-aktionen, body.drucke-ergebnis .ergebnis-hinweis { display: none !important; }
+    }
+
   </style>
 </head>
 
@@ -390,49 +526,64 @@
   <!-- ===================== NAVIGATION ===================== -->
   <header class="nav">
     <div class="wrap nav-innen">
-      <a class="marke" href="#start" aria-label="Projektmanagement-Erlebniswelt – zum Seitenanfang">
+      <a class="marke" href="#start" aria-label="Projekte von innen – zum Seitenanfang">
         <span class="marke-zeichen" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>PM-Erlebniswelt</span>
+        <span>Projekte von innen</span>
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
       <!-- Neue Menüpunkte: einfach <li> ergänzen; href muss zur id des Abschnitts passen. -->
       <ul class="nav-links" id="nav-links">
-        <li><a href="#verlaeufe">Projektverläufe</a></li>
-        <li><a href="#labor">Fehlschlag-Labor</a></li>
+        <li><a href="#verlaeufe">Blick ins Projekt</a></li>
+        <li><a href="#labor">Scheitern &amp; Auswerten</a></li>
         <li><a href="#quiz">Quiz</a></li>
-        <li><a href="#profis">Für Profis</a></li>
-        <li><a class="btn btn-primaer btn-klein" href="#newsletter-titel">Newsletter</a></li>
+        <li><a href="#konzern">Im Konzern</a></li>
+        <li><a href="#selbsttest">Selbsttest</a></li>
+        <li><a class="btn btn-primaer btn-klein" href="#community">Mitmachen</a></li>
       </ul>
     </div>
   </header>
 
   <main id="inhalt">
 
-    <!-- ===================== 1. HERO ===================== -->
+    <!-- ===================== 1. STARTSEITE ===================== -->
     <section class="hero" id="start">
       <div class="wrap hero-raster">
         <div class="reveal">
-          <p class="eyebrow">Ausstellung · Eröffnung 2027</p>
-          <h1>Projekte von innen – <em>und warum sie scheitern</em></h1>
-          <p class="hero-text">Die Projektmanagement-Erlebniswelt zeigt reale Projektverläufe und wertet Fehlschläge systematisch aus – für Projektmanagerinnen und Projektmanager, die aus fremden Projekten lernen wollen, bevor es im eigenen teuer wird.</p>
+          <p class="eyebrow">Projekte von innen – und warum sie scheitern</p>
+          <h1>Projektmanagement verloren? <em>Zeit für einen Blick über den Zaun.</em></h1>
+          <p class="hero-text">Du bist nicht der Einzige, dem es so geht. Große Projekte scheitern und gelingen nach erkennbaren Mustern. Wer sie kennt, kann daraus lernen – und die eigene Rolle neu für sich definieren.</p>
           <div class="hero-knoepfe">
-            <a class="btn btn-primaer" href="#profis">Angebote für Profis</a>
-            <a class="btn btn-sekundaer" href="#labor">Fehlschlag-Labor entdecken</a>
+            <a class="btn btn-primaer" href="#verlaeufe">Zu den Fallstudien</a>
+            <a class="btn btn-sekundaer" href="#selbsttest">Eigenes Projekt prüfen</a>
           </div>
-          <p class="hero-meta">Ein Konzept für Fachleute aus Unternehmen und Konzernen – branchenübergreifend.</p>
         </div>
         <div class="reveal" style="--d:.15s">
-          <div class="bild hero-bild" role="img" aria-label="Platzhalter für ein Bild der Ausstellung">
+          <div class="bild hero-bild" role="img" aria-label="Platzhalter für ein Bild einer Teamrunde">
             <div class="gantt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <span class="bild-label">Bild: Ausstellungsraum (Visualisierung folgt)</span>
+            <span class="bild-label">Bild: Teamrunde (Platzhalter)</span>
           </div>
         </div>
       </div>
+      <!-- Nutzenversprechen: Skript-Array NUTZEN -->
+      <ul class="wrap nutzen" id="nutzen-liste" aria-label="Das bekommst du hier"></ul>
     </section>
 
-    <!-- ===================== 2. KENNZAHLEN ===================== -->
+    <!-- ===================== 2. KENNST DU DAS? ===================== -->
+    <!-- Skript-Array PAINPOINTS -->
+    <section id="kennst-du-das">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Kennst du das?</p>
+          <h2>Reporting-Frust, Konzernpolitik, Termindruck – und das Gefühl, nichts zu bewirken</h2>
+          <p>Das sind keine persönlichen Schwächen, sondern bekannte Belastungen des Berufs. Hier siehst du, was die Fallstudien dazu zeigen.</p>
+        </div>
+        <ul class="schmerz-liste" id="schmerz-liste"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== KENNZAHLEN ===================== -->
     <!-- Die Zahlen stehen im Skript im Array KENNZAHLEN. -->
     <section class="kennzahlen" aria-label="Kennzahlen">
       <div class="wrap">
@@ -441,27 +592,28 @@
       </div>
     </section>
 
-    <!-- ===================== 3. PROJEKTVERLÄUFE ===================== -->
-    <!-- Inhalte: Skript-Array VERLAEUFE. -->
+    <!-- ===================== 3. BLICK INS PROJEKT (Schwerpunkt B) ===================== -->
+    <!-- Inhalte: Skript-Array VERLAEUFE (Zeitstrahl + Alltags-Kasten) und INTERVIEW. -->
     <section id="verlaeufe">
       <div class="wrap">
         <div class="abschnitt-kopf reveal">
-          <p class="eyebrow">Ein Blick ins Projekt</p>
-          <h2>Projektverläufe – Entscheidung für Entscheidung nachvollzogen</h2>
-          <p>Klicken Sie sich durch die Phasen eines realen Projekts. Jede Station zeigt, was passiert ist, welche Entscheidung getroffen wurde und welche Zahlen dahinterstehen. In der Ausstellung ist dafür pro Fall ein begehbarer Zeitstrahl vorgesehen.</p>
+          <p class="eyebrow">Blick ins Projekt</p>
+          <h2>Fallstudien: Wie Projekte wirklich verlaufen</h2>
+          <p>Drei Projekte aus verschiedenen Branchen als Zeitstrahl – mit Ausgangslage, Wendepunkten, Entscheidungen und Ergebnis. Klick dich durch die Phasen. Unter jedem Fall steht, was du für deinen Alltag mitnehmen kannst.</p>
         </div>
         <div class="reveal" id="verlauf-bereich"></div>
+        <div class="interview reveal" id="interview-bereich"></div>
       </div>
     </section>
 
-    <!-- ===================== 4. FEHLSCHLAG-LABOR ===================== -->
+    <!-- ===================== 4. SCHEITERN UND AUSWERTEN (Schwerpunkt D) ===================== -->
     <!-- Inhalte: Skript-Array FAELLE. Kompetenzelemente: Objekt ICB. -->
     <section class="bg-beige" id="labor">
       <div class="wrap">
         <div class="abschnitt-kopf reveal">
-          <p class="eyebrow">Fehlschlag-Labor</p>
-          <h2>Warum Projekte scheitern – systematisch ausgewertet</h2>
-          <p>Drei dokumentierte Fälle, jeweils mit Ursachen, Folgen und Lessons Learned. Jede Ursache ist einem Kompetenzelement der IPMA Individual Competence Baseline (ICB 4) zugeordnet. So lassen sich Muster über Branchen hinweg erkennen.</p>
+          <p class="eyebrow">Scheitern und Auswerten</p>
+          <h2>Auch Profis scheitern – und genau deshalb kannst du daraus lernen</h2>
+          <p>Große Budgets, erfahrene Teams, trotzdem verfehlte Ziele. Das entlastet, denn es liegt selten an einer einzelnen Person. Und es lehrt, weil dieselben Muster wiederkehren. Jede Ursache ist einem Kompetenzelement der IPMA Individual Competence Baseline (ICB 4) zugeordnet.</p>
         </div>
         <div class="faelle" id="faelle-liste"></div>
         <div class="icb-legende reveal">
@@ -474,55 +626,222 @@
       </div>
     </section>
 
-    <!-- ===================== 5. QUIZ ===================== -->
+    <!-- ===================== MUSTER: WARUM FOLGENLOS? ===================== -->
+    <section id="muster">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Muster erkennen</p>
+          <h2>Warum bleiben Lessons Learned oft folgenlos?</h2>
+          <p>Wenn Fehler so gut dokumentiert sind, warum wiederholen sie sich? Die Übersicht zeigt, welche Kompetenzelemente in den Fällen oben immer wieder auftauchen.</p>
+        </div>
+        <div class="matrix-wrap reveal" id="muster-bereich"></div>
+        <p class="muster-fazit reveal" id="muster-fazit"></p>
+        <p class="hinweis reveal" style="margin-top:.8rem">Die Auswahl der Fälle ist nicht repräsentativ. Die Übersicht dient der Anschauung, nicht der Statistik.</p>
+        <div class="muster-spalten">
+          <div class="reveal">
+            <h3>Typische Gründe, warum nichts passiert</h3>
+            <ul id="muster-gruende"></ul>
+          </div>
+          <div class="reveal" style="--d:.1s">
+            <h3>Was dagegen hilft</h3>
+            <ul id="muster-hilft"></ul>
+          </div>
+        </div>
+        <p class="hinweis reveal" style="margin-top:1.6rem">Die Gründe und Gegenmaßnahmen sind eine Einschätzung der Projektgruppe, keine empirische Studie.</p>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
     <!-- Inhalte: Skript-Array QUIZ. -->
     <section class="bg-gruen" id="quiz">
       <div class="wrap">
         <div class="abschnitt-kopf reveal">
           <p class="eyebrow">Interaktiv</p>
           <h2>Was hättest du entschieden?</h2>
-          <p>Echte Entscheidungssituationen aus Projekten. Wählen Sie eine Option und vergleichen Sie sie anschließend mit dem, was tatsächlich geschah – samt Einordnung.</p>
+          <p>Echte Entscheidungssituationen aus Projekten. Wähle eine Option und vergleiche sie anschließend mit dem, was tatsächlich geschah – samt Einordnung.</p>
         </div>
         <div class="reveal" id="quiz-bereich"></div>
       </div>
     </section>
 
-    <!-- ===================== 6. FÜR PROFIS UND UNTERNEHMEN ===================== -->
-    <!-- Inhalte: Skript-Array ANGEBOTE. -->
-    <section id="profis">
+    <!-- ===================== 5. WARUM PROJEKTMANAGER IM KONZERN? ===================== -->
+    <!-- Inhalte: Skript-Array ARGUMENTE. -->
+    <section class="bg-beige" id="konzern">
       <div class="wrap">
         <div class="abschnitt-kopf reveal">
-          <p class="eyebrow">Für Profis und Unternehmen</p>
-          <h2>Vom Fall in den eigenen Projektalltag</h2>
-          <p>Neben den ausgestellten Fällen bietet die Erlebniswelt Formate, in denen Teams und Fachleute das Gelernte auf ihre eigenen Projekte übertragen. Alle Angebote sind Planungsstand.</p>
+          <p class="eyebrow">Warum Projektmanager im Konzern?</p>
+          <h2>Gute Gründe – und die Schattenseiten, ehrlich benannt</h2>
+          <p>Der Beruf ist nicht an jedem Tag schön und für viele trotzdem sinnvoll. Hier steht, was dafür spricht, was dagegen spricht und wie du damit umgehen kannst. Die Einschätzungen stammen von der Projektgruppe, nicht aus einer Studie.</p>
         </div>
-        <div class="angebote" id="angebote-liste"></div>
+        <div class="argumente" id="argumente-liste"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. SELBSTTEST / REFLEXION ===================== -->
+    <!-- Inhalte: Skript-Arrays PREMORTEM und SPASS. Es wird nichts gespeichert oder gesendet. -->
+    <section id="selbsttest">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Selbsttest und Reflexion</p>
+          <h2>Dein Projekt, dein Beruf – zwei kurze Übungen</h2>
+          <p>Beide Übungen laufen nur in deinem Browser. Es wird nichts gespeichert oder gesendet. Das Ergebnis kannst du kopieren oder drucken.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="test-tabs" role="tablist" aria-label="Übung wählen">
+            <button type="button" role="tab" id="test-tab-0" aria-selected="true" aria-controls="test-panel-0">Pre-Mortem für mein Projekt</button>
+            <button type="button" role="tab" id="test-tab-1" aria-selected="false" aria-controls="test-panel-1" tabindex="-1">Was hat mir früher Spaß gemacht?</button>
+          </div>
+
+          <!-- Übung 1: Pre-Mortem -->
+          <div class="test-panel" id="test-panel-0" role="tabpanel" aria-labelledby="test-tab-0">
+            <p class="test-einleitung">Stell dir vor, es ist in zwölf Monaten und dein Projekt ist gescheitert. Woran ist es gelegen? Wer das <em>vorher</em> durchspielt, findet Risiken, die im normalen Projektalltag untergehen. Die Hinweise unter den Aussagen zeigen, bei welchen Fällen oben das Muster vorkam.</p>
+            <form class="test-form" id="premortem-form">
+              <fieldset>
+                <legend>Was könnte bei deinem Projekt schiefgelaufen sein? (Mehrfachauswahl)</legend>
+                <div class="check-liste" id="premortem-liste"></div>
+              </fieldset>
+              <div class="feld">
+                <label for="pm-grund">Der wahrscheinlichste Grund, in meinen eigenen Worten</label>
+                <textarea id="pm-grund" name="grund" placeholder="z. B. Der Fachbereich ändert die Anforderungen kurz vor dem Test."></textarea>
+              </div>
+              <div class="feld">
+                <label for="pm-signal">Dieses Warnsignal würde ich früh bemerken</label>
+                <textarea id="pm-signal" name="signal"></textarea>
+              </div>
+              <div class="feld">
+                <label for="pm-schritt">Das tue ich in den nächsten sieben Tagen dagegen</label>
+                <textarea id="pm-schritt" name="schritt"></textarea>
+              </div>
+              <button class="btn btn-primaer" type="submit">Auswertung erstellen</button>
+              <p class="test-status" id="premortem-status" role="status"></p>
+            </form>
+            <div id="premortem-ergebnis" aria-live="polite"></div>
+          </div>
+
+          <!-- Übung 2: Was hat mir früher Spaß gemacht? -->
+          <div class="test-panel" id="test-panel-1" role="tabpanel" aria-labelledby="test-tab-1" hidden>
+            <p class="test-einleitung">Am Anfang war da oft mehr als Reporting und Termine. Wähle, was dir früher am Job Spaß gemacht hat – und schau, wie viel davon heute noch in deinem Alltag steckt. Das ist eine Reflexionsübung, kein psychologischer Test.</p>
+            <form class="test-form" id="spass-form">
+              <fieldset>
+                <legend>Das hat mir (früher) Spaß gemacht: (Mehrfachauswahl)</legend>
+                <div class="check-liste" id="spass-liste"></div>
+              </fieldset>
+              <div class="feld">
+                <label for="sp-heute">Wo steckt davon heute noch etwas in meinem Alltag – und wo gar nicht?</label>
+                <textarea id="sp-heute" name="heute"></textarea>
+              </div>
+              <div class="feld">
+                <label for="sp-schritt">Ein kleiner Schritt, um davon wieder mehr einzubauen</label>
+                <textarea id="sp-schritt" name="schritt"></textarea>
+              </div>
+              <button class="btn btn-primaer" type="submit">Auswertung erstellen</button>
+              <p class="test-status" id="spass-status" role="status"></p>
+            </form>
+            <div id="spass-ergebnis" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. COMMUNITY / KONTAKT ===================== -->
+    <!-- Alle Formulare sind Mockups ohne Funktion (Klasse "mock-form"). Angebote: Skript-Array ANGEBOTE. -->
+    <section class="bg-beige" id="community">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Community und Kontakt</p>
+          <h2>Du bist nicht allein – tausch dich aus</h2>
+          <p>Lerne von anderen Projektmanagern über Firmen- und Branchengrenzen hinweg. Teile deine Erfahrung oder nimm an Formaten teil. Alle Angebote sind Planungsstand.</p>
+        </div>
+
+        <div class="community-teil">
+          <div class="angebote" id="angebote-liste"></div>
+        </div>
+
+        <div class="community-teil" id="mitmachen">
+          <h3 class="reveal">Mitmachen</h3>
+          <p class="reveal">Die Formulare sind in diesem Prototyp ohne Funktion: Es werden keine Daten gesendet oder gespeichert.</p>
+          <div class="form-karten">
+
+            <form class="form-karte mock-form reveal" aria-labelledby="f-news-titel">
+              <h3 id="f-news-titel">Newsletter</h3>
+              <p>Neue Fälle und Übungen, selten und ohne Werbung.</p>
+              <div class="feld">
+                <label for="news-mail">E-Mail-Adresse</label>
+                <input type="email" id="news-mail" name="email" required autocomplete="email" placeholder="deine.adresse@firma.de">
+              </div>
+              <button class="btn btn-primaer" type="submit">Anmelden</button>
+              <p class="form-status" role="status"></p>
+            </form>
+
+            <form class="form-karte mock-form reveal" style="--d:.1s" aria-labelledby="f-bericht-titel" id="erfahrungsbericht">
+              <h3 id="f-bericht-titel">Erfahrungsbericht einreichen</h3>
+              <p>Ein Projekt, das gelungen oder gekippt ist? Erzähl es uns – gern anonymisiert. Bitte keine vertraulichen Firmeninformationen.</p>
+              <div class="feld">
+                <label for="eb-titel">Titel</label>
+                <input type="text" id="eb-titel" name="titel" required>
+              </div>
+              <div class="feld">
+                <label for="eb-branche">Branche</label>
+                <input type="text" id="eb-branche" name="branche" placeholder="z. B. Automobil, Energie, Bau">
+              </div>
+              <div class="feld">
+                <label for="eb-text">Was ist passiert, und was hast du daraus gelernt?</label>
+                <textarea id="eb-text" name="text" required></textarea>
+              </div>
+              <label class="feld-check"><input type="checkbox" name="anonym" checked> Nur anonymisiert veröffentlichen</label>
+              <label class="feld-check"><input type="checkbox" name="vertraulich" required> Ich habe keine vertraulichen Firmeninformationen genannt.</label>
+              <button class="btn btn-primaer" type="submit">Einreichen</button>
+              <p class="form-status" role="status"></p>
+            </form>
+
+            <form class="form-karte mock-form reveal" style="--d:.2s" aria-labelledby="f-kontakt-titel" id="kontakt">
+              <h3 id="f-kontakt-titel">Kontakt</h3>
+              <p>Fragen, Ideen oder Interesse an einem der Formate?</p>
+              <div class="feld">
+                <label for="ko-name">Name</label>
+                <input type="text" id="ko-name" name="name" required autocomplete="name">
+              </div>
+              <div class="feld">
+                <label for="ko-mail">E-Mail-Adresse</label>
+                <input type="email" id="ko-mail" name="email" required autocomplete="email">
+              </div>
+              <div class="feld">
+                <label for="ko-text">Nachricht</label>
+                <textarea id="ko-text" name="nachricht" required></textarea>
+              </div>
+              <button class="btn btn-primaer" type="submit">Senden</button>
+              <p class="form-status" role="status"></p>
+            </form>
+
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ===================== 8. FOOTER ===================== -->
+  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <div class="wrap">
       <div class="footer-raster">
         <div>
           <a class="marke" href="#start">
             <span class="marke-zeichen" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>PM-Erlebniswelt</span>
+            <span>Projekte von innen</span>
           </a>
-          <p>Projekte von innen – und warum sie scheitern. Eine Ausstellung zu realen Projektverläufen und der Auswertung von Fehlschlägen. Eröffnung 2027.</p>
+          <p>Projekte von innen – und warum sie scheitern. Eine Website zum Lernen aus fremden Projekten, begleitend zur geplanten Ausstellung „Projektmanagement-Erlebniswelt“ (Eröffnung 2027).</p>
         </div>
         <div>
           <h3 id="newsletter-titel">Newsletter</h3>
-          <p>Neuigkeiten zur Ausstellung und zu neuen Fällen.</p>
-          <!-- Ohne Funktion: das Formular sendet nichts (siehe Skript, Abschnitt "Newsletter"). -->
-          <form class="newsletter" id="newsletter" novalidate aria-labelledby="newsletter-titel">
+          <p>Neuigkeiten zu neuen Fällen und Übungen.</p>
+          <!-- Ohne Funktion: das Formular sendet nichts (Klasse "mock-form"). -->
+          <form class="newsletter mock-form" aria-labelledby="newsletter-titel">
             <label class="sr-only" for="newsletter-mail">E-Mail-Adresse</label>
-            <input type="email" id="newsletter-mail" name="email" placeholder="ihre.adresse@firma.de" autocomplete="email">
+            <input type="email" id="newsletter-mail" name="email" required placeholder="deine.adresse@firma.de" autocomplete="email">
             <button class="btn btn-klein" type="submit">Anmelden</button>
+            <p class="form-status newsletter-status" role="status" style="flex-basis:100%"></p>
           </form>
-          <p class="newsletter-status" id="newsletter-status" role="status"></p>
         </div>
         <div>
           <h3>Rechtliches</h3>
@@ -541,7 +860,7 @@
   </footer>
 
   <noscript>
-    <p style="padding:1rem;text-align:center;background:#F3EDE2">Für die interaktiven Inhalte (Zeitleiste, Fälle, Quiz) wird JavaScript benötigt.</p>
+    <p style="padding:1rem;text-align:center;background:#F3EDE2">Für die interaktiven Inhalte (Zeitleiste, Fälle, Quiz, Übungen) wird JavaScript benötigt.</p>
   </noscript>
 
   <script>
@@ -552,15 +871,16 @@
      Alle Texte und Zahlen der interaktiven Bereiche stehen in den Arrays
      unten. Neue Fälle, Phasen, Quizfragen usw. lassen sich ergänzen, indem
      ein vorhandener Eintrag kopiert und angepasst wird. Es ist keine
-     Programmierung nötig – nur auf Anführungszeichen "…", Kommas und
+     Programmierung nötig – nur auf Anführungszeichen '…', Kommas und
      geschweifte Klammern { } achten.
 
      Regeln für Inhalte (laut Projektvorgabe):
        • Nur belastbare Zahlen eintragen. Unsichere Zahlen mit  pruefen: true
          (zeigt „Richtwert“) oder  platzhalter: true  (zeigt „Platzhalter“)
          kennzeichnen.
-       • Keine erfundenen Zitate.
+       • Keine erfundenen Zitate und keine erfundenen Interviews.
        • Vor Veröffentlichung alle Angaben gegen Primärquellen prüfen.
+       • Ansprache durchgehend „du“.
      ======================================================================= */
 
   /* -----------------------------------------------------------------------
@@ -605,7 +925,28 @@
   };
 
   /* -----------------------------------------------------------------------
-     B) KENNZAHLEN-LEISTE (animierte Zahlen)
+     B) STARTSEITE: drei Nutzenversprechen
+     ----------------------------------------------------------------------- */
+  const NUTZEN = [
+    { titel: 'Erkenne die Muster', text: 'Ob Flughafen, Konzerthaus oder Software: Dieselben Ursachen tauchen in ganz verschiedenen Projekten auf. Du lernst sie zu erkennen, bevor sie dein Projekt treffen.' },
+    { titel: 'Lerne ohne eigenen Schaden', text: 'Fremde Fehler sind die günstigste Weiterbildung. Jeder Fall endet mit einer Frage an deinen eigenen Alltag.' },
+    { titel: 'Definiere deine Rolle neu', text: 'Ehrliche Argumente für und gegen den Beruf – und Übungen, mit denen du herausfindest, was dir daran (wieder) wichtig ist.' }
+  ];
+
+  /* -----------------------------------------------------------------------
+     C) „KENNST DU DAS?“ – Belastungen aus dem Berufsalltag
+       link / linkText   Sprung zu dem Abschnitt, der das Thema aufgreift
+     ----------------------------------------------------------------------- */
+  const PAINPOINTS = [
+    { titel: 'Reporting-Frust', text: 'Statusberichte, die niemand liest oder die den Stand schönen. Beim BER war der tatsächliche Fertigstellungsgrad lange nicht belastbar sichtbar.', link: '#labor', linkText: 'Fall BER ansehen' },
+    { titel: 'Konzernpolitik', text: 'Entscheidungen fallen nicht immer nach Faktenlage. Die Fälle zeigen, wie unklare Zuständigkeiten und Interessen Projekte belasten.', link: '#muster', linkText: 'Muster ansehen' },
+    { titel: 'Termindruck', text: 'Ein Starttermin, an dem nicht gerüttelt werden darf. Healthcare.gov und Toll Collect zeigen, was dann mit Tests und Qualität passiert.', link: '#labor', linkText: 'Fälle ansehen' },
+    { titel: 'Wiederholung', text: 'Immer dieselben Abläufe, immer dieselben Fehler. Das ist ein Befund: Lessons Learned bleiben oft folgenlos.', link: '#muster', linkText: 'Warum das so ist' },
+    { titel: 'Nichts zu bewirken', text: 'Das Ergebnis geht im Konzern unter. Der Gotthard-Basistunnel zeigt, wie sichtbar Wirkung sein kann, wenn Rahmen und Verantwortung stimmen.', link: '#verlaeufe', linkText: 'Fall Gotthard ansehen' }
+  ];
+
+  /* -----------------------------------------------------------------------
+     D) KENNZAHLEN-LEISTE (animierte Zahlen)
        wert     Endwert (Zahl, ohne Einheit)
        dezimal  Nachkommastellen (optional)
        praefix  Text vor der Zahl, z. B. "+" (optional)
@@ -615,28 +956,32 @@
        auto     "anzahlFaelle" = Wert wird automatisch aus FAELLE berechnet
      ----------------------------------------------------------------------- */
   const KENNZAHLEN = [
-    { auto: 'anzahlFaelle', wert: 0, label: 'dokumentierte Fälle im Fehlschlag-Labor (Prototyp)' },
+    { auto: 'anzahlFaelle', wert: 0, label: 'ausgewertete Fälle im Bereich „Scheitern und Auswerten“' },
     { wert: 9, suffix: ' Jahre', label: 'Verzug des Flughafens BER gegenüber dem Eröffnungstermin Oktober 2011', hinweis: 'Eröffnung 31.10.2020' },
     { wert: 712, praefix: '+', suffix: ' Mio. €', label: 'Anstieg der öffentlichen Mittel bei der Elbphilharmonie', hinweis: 'von 77 auf 789 Mio. €' },
     { wert: 327.6, dezimal: 1, suffix: ' Mio. USD', label: 'Missionskosten des verlorenen Mars Climate Orbiter' }
   ];
 
   /* -----------------------------------------------------------------------
-     C) PROJEKTVERLÄUFE (interaktive Zeitleiste)
+     E) BLICK INS PROJEKT: Fallstudien als Zeitstrahl
      Ein Eintrag = ein Projekt. Bei mehr als einem Eintrag erscheint
-     automatisch eine Auswahl. Jede Phase:
-       zeit          Zeitraum für die Anzeige
-       titel         Name der Phase (kurz halten, in der Leiste sichtbar)
-       krise         true = Phase wird braun markiert (Problemphase)
-       was           Was ist passiert?
-       entscheidung  Welche Entscheidung wurde getroffen?
-       zahlen        Liste aus { label, wert, pruefen?, platzhalter? }
+     automatisch eine Auswahl. Die Zahl der Phasen ist frei (3–6 empfohlen).
+       name, titel   Kurzname (Auswahl) und Überschrift
+       phasen        Liste der Phasen:
+         zeit          Zeitraum für die Anzeige
+         titel         Name der Phase (kurz halten, in der Leiste sichtbar)
+         krise         true = Phase wird braun markiert (Problem-/Wendepunkt)
+         was           Was ist passiert?
+         entscheidung  Welche Entscheidung wurde getroffen?
+         zahlen        Liste aus { label, wert, pruefen?, platzhalter? }
+       alltag        Fragen für den Kasten „Was ich daraus für meinen Alltag mitnehme“
+       quelle        Quellenhinweis (Platzhalter bis Quellen geprüft)
      ----------------------------------------------------------------------- */
   const VERLAEUFE = [
     {
       id: 'ber',
       name: 'Flughafen BER',
-      titel: 'Flughafen Berlin Brandenburg (BER)',
+      titel: 'Flughafen Berlin Brandenburg (BER) – Branche: Infrastruktur',
       phasen: [
         {
           zeit: '1996 – 2005', titel: 'Planung', krise: false,
@@ -687,18 +1032,155 @@
             { label: 'Inbetriebnahme', wert: '31.10.2020' }
           ]
         }
-      ]
+      ],
+      alltag: [
+        'Woran messe ich den tatsächlichen Fertigstellungsgrad meines Projekts – und wer prüft ihn unabhängig von mir?',
+        'Welche Termine habe ich zugesagt, bevor ich den Stand belegen konnte?',
+        'Gibt es ein verbindliches Änderungsverfahren, oder fließen Änderungswünsche „nebenbei“ ein?',
+        'Welche sicherheits- oder genehmigungsrelevanten Teile teste und nehme ich zuerst ab, nicht zuletzt?'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Berichte der Untersuchungsausschüsse, Rechnungshöfe]. Die Fragen sind eine Auswertung der Projektgruppe.'
+    },
+    {
+      id: 'gotthard',
+      name: 'Gotthard-Basistunnel',
+      titel: 'Gotthard-Basistunnel (Schweiz) – Branche: Bahninfrastruktur, ein Gegenbeispiel',
+      phasen: [
+        {
+          zeit: '1992', titel: 'Ausgangslage', krise: false,
+          was: '1992 stimmte die Schweizer Bevölkerung dem Bau der Neuen Eisenbahn-Alpentransversale (NEAT) zu. Ziel war es, den Güterverkehr durch die Alpen stärker auf die Schiene zu verlagern. Herzstück sollte ein Basistunnel unter dem Gotthard werden.',
+          entscheidung: 'Gebaut werden sollte ein Basistunnel mit geringer Steigung statt weiterer Bergstrecken. Die Umsetzung übernahm später eine eigens dafür gegründete Bauherrengesellschaft (AlpTransit Gotthard AG, 1998).',
+          zahlen: [
+            { label: 'Volksabstimmung zur NEAT', wert: '1992' },
+            { label: 'Gründung der Bauherrengesellschaft', wert: '1998' },
+            { label: 'Länge des Tunnels', wert: 'ca. 57 km' }
+          ]
+        },
+        {
+          zeit: '1990er-Jahre', titel: 'Wendepunkt: Geologie', krise: true,
+          was: 'Das größte Risiko war die Geologie. Besonders die Piora-Mulde galt als unsicher, weil dort Wassereinbrüche in brüchigem Gestein befürchtet wurden. Vor der endgültigen Festlegung wurde dieser Bereich durch Sondierungen untersucht.',
+          entscheidung: 'Das Risiko wurde nicht umgangen oder ausgesessen, sondern vor der Bauentscheidung gezielt erkundet. Die Ergebnisse zeigten, dass die Zone am geplanten Tunnelniveau besser beherrschbar war als befürchtet.',
+          zahlen: [
+            { label: 'Geologisch kritische Zone', wert: 'Piora-Mulde' },
+            { label: 'Anzahl und Umfang der Sondierungen', wert: '[Platzhalter]', platzhalter: true }
+          ]
+        },
+        {
+          zeit: '1999 – 2011', titel: 'Bau und Entscheidungen', krise: false,
+          was: 'Ab 1999 wurde an mehreren Zugangspunkten gleichzeitig gebaut. In einer geologisch schwierigen Zone bei Sedrun drückte das Gebirge stark auf den Tunnelausbau.',
+          entscheidung: 'Dort wurde ein nachgiebiger Ausbau eingesetzt, der dem Gebirgsdruck begrenzt ausweichen kann, statt starr dagegen zu bauen.',
+          zahlen: [
+            { label: 'Beginn der Hauptarbeiten', wert: '1999' },
+            { label: 'Hauptdurchschlag Oströhre', wert: '15.10.2010' },
+            { label: 'Hauptdurchschlag Weströhre', wert: '23.3.2011' }
+          ]
+        },
+        {
+          zeit: '2011 – 2016', titel: 'Testen und Übergeben', krise: false,
+          was: 'Nach dem Durchschlag folgten der Einbau der Bahntechnik und umfangreiche Tests. Erst danach ging der Tunnel in den regulären Betrieb.',
+          entscheidung: 'Vor der Inbetriebnahme wurde ein ausgedehnter Testbetrieb eingeplant, statt den Betrieb direkt aufzunehmen.',
+          zahlen: [
+            { label: 'Dauer der Test- und Einbauphase', wert: '[Platzhalter]', platzhalter: true }
+          ]
+        },
+        {
+          zeit: '2016', titel: 'Ergebnis', krise: false,
+          was: 'Die offizielle Eröffnung fand am 1. Juni 2016 statt, der reguläre Fahrplanbetrieb begann am 11. Dezember 2016. Mit rund 57 km gilt der Tunnel als der längste Eisenbahntunnel der Welt.',
+          entscheidung: 'Der Betrieb startete nach Abschluss der Tests und Freigaben zum Fahrplanwechsel im Dezember 2016.',
+          zahlen: [
+            { label: 'Eröffnungsfeier', wert: '1.6.2016' },
+            { label: 'Beginn des Fahrplanbetriebs', wert: '11.12.2016' },
+            { label: 'Baukosten (Größenordnung)', wert: 'ca. 12 Mrd. CHF', pruefen: true },
+            { label: 'Einhaltung von Termin- und Kostenrahmen', wert: 'laut Berichten weitgehend', pruefen: true }
+          ]
+        }
+      ],
+      alltag: [
+        'Welche eine Unsicherheit könnte mein Projekt kippen – und wie erkunde ich sie, bevor ich mich festlege?',
+        'Gibt es für mein Projekt eine Stelle, die ausschließlich für das Gelingen zuständig ist?',
+        'Wo plane ich zu starr, und wo könnte ich dem Druck nachgeben, statt gegen ihn zu bauen?',
+        'Habe ich Zeit für Tests vor dem Start eingeplant, oder liegt sie nur im Wunschtermin?'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Veröffentlichungen der AlpTransit Gotthard AG, Berichte der Eidgenössischen Finanzkontrolle]. Die Fragen sind eine Auswertung der Projektgruppe.'
+    },
+    {
+      id: 'elphi',
+      name: 'Elbphilharmonie',
+      titel: 'Elbphilharmonie Hamburg – Branche: Hochbau',
+      phasen: [
+        {
+          zeit: '2001 – 2007', titel: 'Ausgangslage', krise: false,
+          was: 'Die Idee für ein Konzerthaus auf dem Kaiserspeicher A im Hamburger Hafen entstand Anfang der 2000er-Jahre. Die Stadt schätzte ihren Anteil zunächst auf 77 Mio. €. Baubeginn war 2007.',
+          entscheidung: 'Der Bau begann, bevor die Planung abgeschlossen war: Planung und Ausführung liefen parallel.',
+          zahlen: [
+            { label: 'Öffentlicher Anteil laut früher Schätzung', wert: '77 Mio. €' },
+            { label: 'Geplante Fertigstellung', wert: '2010' },
+            { label: 'Baubeginn', wert: '2007' }
+          ]
+        },
+        {
+          zeit: '2008 – 2011', titel: 'Kosten steigen', krise: true,
+          was: 'Die veranschlagten Kosten stiegen in mehreren Schritten deutlich. Stadt und Generalunternehmer stritten über Mehrkosten und die Verantwortung für Planungsänderungen.',
+          entscheidung: 'Die Beteiligten versuchten zunächst, den Konflikt über Nachträge und Vertragsanpassungen zu lösen.',
+          zahlen: [
+            { label: 'Zwischenstände der öffentlichen Kosten', wert: '[Platzhalter]', platzhalter: true }
+          ]
+        },
+        {
+          zeit: '2011 – 2013', titel: 'Stillstand und Neuordnung', krise: true,
+          was: 'Die Bauarbeiten kamen zeitweise weitgehend zum Erliegen. Ein parlamentarischer Untersuchungsausschuss der Hamburgischen Bürgerschaft arbeitete die Ursachen auf.',
+          entscheidung: 'Die Zusammenarbeit mit dem Generalunternehmer wurde neu geordnet: Festpreis, verbindlicher Fertigstellungstermin und Gesamtverantwortung für Planung und Bau beim Unternehmen.',
+          zahlen: [
+            { label: 'Zeitpunkt der Neuordnung', wert: 'Ende 2012 / 2013', pruefen: true }
+          ]
+        },
+        {
+          zeit: '2016 – 2017', titel: 'Ergebnis', krise: false,
+          was: 'Das Gebäude wurde Ende 2016 an die Stadt übergeben, das Eröffnungskonzert fand im Januar 2017 statt. Die öffentlichen Mittel lagen bei rund 789 Mio. €.',
+          entscheidung: 'Das Haus ging in Betrieb, nachdem die Neuordnung der Zusammenarbeit abgeschlossen war.',
+          zahlen: [
+            { label: 'Öffentliche Mittel', wert: '789 Mio. €' },
+            { label: 'Verzug gegenüber der ersten Planung', wert: 'ca. 7 Jahre' },
+            { label: 'Eröffnung', wert: 'Januar 2017' }
+          ]
+        }
+      ],
+      alltag: [
+        'Ist meine Planung reif genug, bevor ich Verträge abschließe und Termine nenne?',
+        'Habe ich Kosten als Zahl genannt – oder als Bandbreite mit dokumentierten Annahmen?',
+        'Wer entscheidet, wenn zwei Parteien sich über Verantwortung streiten, und wie schnell?',
+        'Welche Zwischenstände mache ich transparent, bevor sie zu Schlagzeilen werden?'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des Untersuchungsausschusses der Hamburgischen Bürgerschaft, Rechnungshof Hamburg]. Die Fragen sind eine Auswertung der Projektgruppe.'
     }
     /* Weiteren Verlauf ergänzen: Komma nach der schließenden Klammer } setzen und
-       einen neuen Block { id, name, titel, phasen: [ … ] } einfügen. */
+       einen neuen Block { id, name, titel, phasen: [ … ], alltag: [ … ], quelle } einfügen. */
   ];
 
   /* -----------------------------------------------------------------------
-     D) FEHLSCHLAG-LABOR (Fallkarten)
+     F) INTERVIEW (Platzhalter – kein erfundenes Gespräch!)
+     Sobald ein echtes, freigegebenes Interview vorliegt, hier ergänzen.
+     ----------------------------------------------------------------------- */
+  const INTERVIEW = {
+    titel: 'Im Gespräch: Projektleiter:in aus dem Konzern',
+    status: 'In Vorbereitung. Wir suchen noch Gesprächspartner:innen. Das Interview wird anonymisiert und erst nach Freigabe veröffentlicht.',
+    leitfragen: [
+      'Was war die Ausgangslage – und was hast du damals für machbar gehalten?',
+      'Wann ist das Projekt gekippt, und woran hast du es gemerkt?',
+      'Welche Entscheidung würdest du heute anders treffen?',
+      'Was hat dich im Beruf gehalten – oder fast zum Aufgeben gebracht?',
+      'Was würdest du einer Kollegin raten, die gerade im selben Frust steckt?'
+    ],
+    hinweis: 'Hier steht bewusst kein erfundenes Interview. Veröffentlicht werden nur Gespräche, die tatsächlich geführt und freigegeben wurden.'
+  };
+
+  /* -----------------------------------------------------------------------
+     G) SCHEITERN UND AUSWERTEN (Fallkarten)
+       id, kurz         Schlüssel und Kurzname (Spaltenkopf der Muster-Übersicht)
        titel, meta      Name und Kurzzeile (Branche · Ort · Zeitraum)
-       bild             Beschriftung der Platzhalterfläche
-       bildTon          "gruen" oder "beige"
+       bild, bildTon    Beschriftung der Platzhalterfläche; "gruen" oder "beige"
        teaser           ein bis zwei Sätze
+       note             { art: 'trost' | 'ernst', text }  – Hinweis in der Karte
        fakten           Liste aus { label, wert }
        ursachen         Liste aus { text, icb }   (icb = Schlüssel aus ICB)
        folgen           Liste von Sätzen
@@ -707,11 +1189,12 @@
      ----------------------------------------------------------------------- */
   const FAELLE = [
     {
-      id: 'ber',
+      id: 'ber', kurz: 'BER',
       titel: 'Flughafen BER',
       meta: 'Infrastruktur · Berlin/Brandenburg · 2006–2020',
       bild: 'Bild: BER Terminal', bildTon: 'gruen',
       teaser: 'Ein Großflughafen, der neun Jahre nach dem ursprünglich geplanten Termin eröffnet wurde – nach mehreren abgesagten Eröffnungsterminen.',
+      note: { art: 'trost', text: 'Auch erfahrene Fachleute mit riesigem Budget haben hier ihre Ziele verfehlt. Das sagt wenig über einzelne Personen und viel über wiederkehrende Muster.' },
       fakten: [
         { label: 'Geplante Eröffnung', wert: '30.10.2011' },
         { label: 'Tatsächliche Eröffnung', wert: '31.10.2020' },
@@ -738,11 +1221,110 @@
       quelle: '* Kostenangaben schwanken je nach Abgrenzung (z. B. mit/ohne Finanzierungskosten). Quellen: [Platzhalter – z. B. Berichte der Untersuchungsausschüsse, Rechnungshöfe]'
     },
     {
-      id: 'elphi',
+      id: 'max', kurz: '737 MAX',
+      titel: 'Boeing 737 MAX',
+      meta: 'Luftfahrt · USA · 2011–2020',
+      bild: 'Bild: Boeing 737 MAX (Platzhalter)', bildTon: 'beige',
+      teaser: 'Zwei Abstürze innerhalb von fünf Monaten führten zu einem weltweiten Flugverbot. Im Kern ging es um eine Entwicklungsentscheidung unter Wettbewerbsdruck und ihre unzureichend abgesicherten Folgen.',
+      note: { art: 'ernst', text: 'Dieser Fall hat Menschenleben gekostet. Er steht hier nicht zur Entlastung, sondern als Mahnung, wohin Termin- und Kostendruck führen kann, wenn Sicherheit zur Verhandlungsmasse wird.' },
+      fakten: [
+        { label: 'Abstürze', wert: 'Okt. 2018 und März 2019' },
+        { label: 'Todesopfer', wert: '346' },
+        { label: 'Flugverbot (USA)', wert: 'März 2019 – Nov. 2020' }
+      ],
+      ursachen: [
+        { text: 'Der Wettbewerbsdruck durch die Airbus A320neo führte zur Entscheidung, die bestehende 737-Baureihe weiterzuentwickeln, statt ein neues Flugzeug zu entwickeln. Termin- und Kostenziele hatten hohes Gewicht.', icb: 'strategie' },
+        { text: 'Die Flugsteuerungsfunktion MCAS stützte sich in der ursprünglichen Auslegung auf einen einzelnen Anstellwinkelsensor; Ausfallszenarien waren nicht ausreichend abgesichert.', icb: 'risiken' },
+        { text: 'Piloten und Fluggesellschaften wurden über MCAS nicht ausreichend informiert; zusätzliche Schulungen sollten möglichst vermieden werden.', icb: 'stakeholder' },
+        { text: 'Teile der Zulassungsprüfung waren an den Hersteller delegiert; die unabhängige Kontrolle war dadurch eingeschränkt.', icb: 'compliance' }
+      ],
+      folgen: [
+        'Zwei Abstürze mit insgesamt 346 Todesopfern (Lion Air 2018, Ethiopian Airlines 2019).',
+        'Weltweites Flugverbot ab März 2019; in den USA wurde es im November 2020 aufgehoben.',
+        'Auslieferungsstopp und hohe wirtschaftliche Schäden für den Hersteller (Höhe: [Platzhalter]).',
+        'Reformen bei Zulassungsverfahren und Aufsicht.'
+      ],
+      lessons: [
+        'Sicherheitsrelevante Entscheidungen dürfen nicht an Termin- und Kostenziele gekoppelt werden.',
+        'Wird eine Systemannahme geändert, muss die Gesamtauswirkung neu bewertet werden – nicht nur das Teilsystem.',
+        'Einzelne Ausfallstellen vermeiden: Was passiert, wenn dieses Bauteil falsche Werte liefert?',
+        'Nutzer und Betreiber transparent über Funktionen und Grenzen informieren.',
+        'Unabhängige Kontrolle sicherstellen, besonders bei delegierter Prüfung.'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des US-Repräsentantenhaus-Ausschusses für Verkehr und Infrastruktur (2020), Untersuchungsberichte der Flugunfallbehörden]'
+    },
+    {
+      id: 'toll', kurz: 'Toll Collect',
+      titel: 'Toll Collect (Lkw-Maut)',
+      meta: 'IT und Infrastruktur · Deutschland · 2002–2006',
+      bild: 'Bild: Mautbrücke (Platzhalter)', bildTon: 'gruen',
+      teaser: 'Ein technisch ehrgeiziges Mautsystem, das mit rund 16 Monaten Verspätung und zunächst eingeschränktem Funktionsumfang startete.',
+      note: { art: 'trost', text: 'Das System läuft heute im Regelbetrieb. Ein verspäteter, holpriger Start muss nicht das Ende sein, er hat aber einen Preis.' },
+      fakten: [
+        { label: 'Geplanter Start', wert: '31.8.2003' },
+        { label: 'Start (eingeschränkt)', wert: '1.1.2005' },
+        { label: 'Verzug', wert: 'ca. 16 Monate' }
+      ],
+      ursachen: [
+        { text: 'Das System setzte auf eine technisch ehrgeizige Lösung (Erfassung per GPS und Mobilfunk) in großem Maßstab; der Reifegrad wurde unterschätzt.', icb: 'risiken' },
+        { text: 'Der vertraglich fixierte Starttermin ließ kaum Zeitpuffer.', icb: 'ablauf' },
+        { text: 'Funktionen und Fahrzeugausrüstung (Bordgeräte) standen nicht rechtzeitig zuverlässig zur Verfügung; Test und Abnahme zogen sich hin.', icb: 'qualitaet' },
+        { text: 'Aufgabenverteilung und Haftung zwischen Bund und Betreiberkonsortium führten bei Verzug zu einem langen Rechtsstreit.', icb: 'beschaffung' }
+      ],
+      folgen: [
+        'Rund 16 Monate Verzug gegenüber dem geplanten Start; Vollbetrieb erst ab 2006.',
+        'Einnahmeausfälle für den Bund (Höhe: [Platzhalter]).',
+        'Jahrelange rechtliche Auseinandersetzung zwischen Bund und Betreibern.',
+        'Reputationsschaden für Auftraggeber und Auftragnehmer.'
+      ],
+      lessons: [
+        'Technische Reife nachweisen, bevor ein fester Starttermin zugesagt wird.',
+        'Einen Stufenplan nutzen: Start mit reduziertem Funktionsumfang statt „alles oder nichts“.',
+        'Abnahmekriterien und Verzugsfolgen im Vertrag vorab klar regeln.',
+        'Mit realen Nutzern und Fahrzeugen früh testen.'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Berichte des Bundesrechnungshofs und des Bundesverkehrsministeriums, Fachpresse]'
+    },
+    {
+      id: 'health', kurz: 'Healthcare.gov',
+      titel: 'Healthcare.gov',
+      meta: 'IT · USA · 2013',
+      bild: 'Bild: Online-Portal (Platzhalter)', bildTon: 'beige',
+      teaser: 'Ein Online-Portal für die Krankenversicherung startete am gesetzlich vorgegebenen Tag – und war für viele Nutzer zunächst nicht nutzbar.',
+      note: { art: 'trost', text: 'Ein zusammengestelltes Krisenteam mit klarer Priorisierung stabilisierte das System in rund zwei Monaten. Scheitern ist nicht immer das Ende, oft ist es der Anfang der Aufarbeitung.' },
+      fakten: [
+        { label: 'Start', wert: '1.10.2013' },
+        { label: 'Weitgehend stabil', wert: 'Ende Nov. 2013' },
+        { label: 'Kosten', wert: '[Platzhalter]' }
+      ],
+      ursachen: [
+        { text: 'Der Starttermin war durch den gesetzlichen Zeitplan fest vorgegeben, der Funktionsumfang dagegen nicht verhandelt.', icb: 'ablauf' },
+        { text: 'Anforderungen wurden spät geändert und waren lange nicht stabil.', icb: 'anforderungen' },
+        { text: 'Viele Auftragnehmer lieferten Teilsysteme; die zuständige Bundesbehörde übernahm die Integration selbst und war dafür nicht ausreichend aufgestellt.', icb: 'governance' },
+        { text: 'Integrations- und Lasttests fanden erst kurz vor dem Start statt.', icb: 'qualitaet' }
+      ],
+      folgen: [
+        'Der Start verlief für viele Nutzer fehlerhaft; in den ersten Tagen konnten nur sehr wenige Personen die Anmeldung abschließen.',
+        'Hohe politische und öffentliche Aufmerksamkeit.',
+        'Ein Krisenteam arbeitete mit klarer Priorisierung; bis Ende November 2013 war die Seite weitgehend stabil.',
+        'Zusatzkosten für die Behebung (Höhe: [Platzhalter]).'
+      ],
+      lessons: [
+        'Ist der Termin fix, muss der Umfang verhandelbar sein (z. B. Start mit Kernfunktionen).',
+        'Die Integrator-Rolle eindeutig zuweisen und mit Erfahrung besetzen.',
+        'Ende-zu-Ende- und Lasttests früh und regelmäßig durchführen, nicht erst vor dem Start.',
+        'Go/No-Go-Entscheidungen auf einer unabhängigen Bewertung des Ist-Stands aufbauen.',
+        'Krisenmuster nutzen: eine entscheidende Person, tägliche Lage, strikte Priorisierung.'
+      ],
+      quelle: 'Quellen: [Platzhalter – z. B. Berichte des US-Rechnungshofs (GAO) und der Aufsicht des Gesundheitsministeriums (OIG)]'
+    },
+    {
+      id: 'elphi', kurz: 'Elbphilharmonie',
       titel: 'Elbphilharmonie Hamburg',
       meta: 'Hochbau · Hamburg · 2007–2017',
       bild: 'Bild: Elbphilharmonie, Hamburg', bildTon: 'beige',
       teaser: 'Ein Konzerthaus auf dem Kaiserspeicher A im Hafen, bei dem der Anteil der öffentlichen Mittel von 77 auf 789 Millionen Euro stieg.',
+      note: { art: 'trost', text: 'Das Haus ist heute ein international beachtetes Konzerthaus. Ein schwieriger Projektverlauf und ein gutes Ergebnis schließen sich nicht aus.' },
       fakten: [
         { label: 'Geplante Fertigstellung', wert: '2010' },
         { label: 'Eröffnung', wert: 'Januar 2017' },
@@ -769,11 +1351,12 @@
       quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des Untersuchungsausschusses der Hamburgischen Bürgerschaft, Rechnungshof Hamburg]'
     },
     {
-      id: 'mco',
+      id: 'mco', kurz: 'Mars Climate Orbiter',
       titel: 'Mars Climate Orbiter',
       meta: 'Raumfahrt · NASA · 1998–1999',
       bild: 'Bild: Mars Climate Orbiter (Illustration)', bildTon: 'gruen',
       teaser: 'Eine Marssonde geht verloren, weil zwei Teams an einer Schnittstelle mit unterschiedlichen Maßeinheiten rechnen.',
+      note: { art: 'trost', text: 'Ein einzelner Einheitenfehler war nur der letzte Baustein. Die Untersuchung zeigte vor allem Lücken in Prüfung, Kommunikation und Eskalation.' },
       fakten: [
         { label: 'Start', wert: '11.12.1998' },
         { label: 'Verlust', wert: '23.9.1999' },
@@ -803,7 +1386,94 @@
   ];
 
   /* -----------------------------------------------------------------------
-     E) QUIZ „Was hättest du entschieden?“
+     H) MUSTER: Warum bleiben Lessons Learned oft folgenlos?
+     (Einschätzung der Projektgruppe, keine empirische Studie)
+     ----------------------------------------------------------------------- */
+  const WIEDERKEHR_AB = 3;   // ab so vielen Fällen wird ein Kompetenzelement als „wiederkehrend“ markiert
+  const GRUENDE_FOLGENLOS = [
+    { titel: 'Gesammelt, aber nicht verankert.', text: 'Lessons Learned entstehen oft am Projektende, wenn das Team schon auf das nächste Projekt wechselt.' },
+    { titel: 'Keine Zuständigkeit.', text: 'Es gibt eine Liste, aber niemanden, der für die Umsetzung verantwortlich ist.' },
+    { titel: 'Schuldkultur.', text: 'Wer Fehler offen benennt, riskiert seinen Ruf. Also werden sie weichgezeichnet.' },
+    { titel: 'Falsche Ablage.', text: 'Das Wissen liegt in Dokumenten, die später niemand findet oder liest.' },
+    { titel: '„Bei uns ist das anders.“', text: 'Erkenntnisse aus fremden Branchen werden schnell als nicht übertragbar abgetan.' }
+  ];
+  const WAS_HILFT = [
+    { titel: 'Während des Projekts auswerten.', text: 'Kurze Retrospektiven statt einer einzigen Runde am Ende.' },
+    { titel: 'Verantwortung vergeben.', text: 'Eine konkrete Person setzt eine konkrete Erkenntnis bis zu einem konkreten Datum um.' },
+    { titel: 'Vorher durchspielen.', text: 'Ein Pre-Mortem vor dem Start und die Ergebnisse ins Risikoregister übernehmen.' },
+    { titel: 'Über den Zaun schauen.', text: 'Fälle aus anderen Branchen als Spiegel nutzen. Dafür ist diese Seite da.' }
+  ];
+
+  /* -----------------------------------------------------------------------
+     I) WARUM PROJEKTMANAGER IM KONZERN?
+       pro, schatten, umgang   je ein kurzer Absatz
+     ----------------------------------------------------------------------- */
+  const ARGUMENTE = [
+    {
+      titel: 'Wirkung',
+      pro: 'Projekte verändern Produkte, Prozesse oder Infrastruktur. Als Projektmanager bist du dort, wo aus Plänen Ergebnisse werden.',
+      schatten: 'Die Wirkung bleibt oft unsichtbar. Erfolge werden dem Bereich zugeschrieben, Probleme dem Projekt.',
+      umgang: 'Wirkung selbst festhalten: Ziel, Ergebnis und Nutzen in einer kurzen Projektbilanz. Erfolge mit den Stakeholdern teilen, ohne sie zu übertreiben.'
+    },
+    {
+      titel: 'Vielfalt',
+      pro: 'Jedes Projekt bringt neue Themen, Menschen und Fachgebiete. Du lernst Bereiche kennen, die sonst verschlossen blieben.',
+      schatten: 'Hinter wechselnden Themen steckt oft dieselbe Mechanik: Vorlagen, Gremien, Berichte. Das fühlt sich nach Wiederholung an.',
+      umgang: 'Rolle oder Projektart bewusst wechseln, Fälle aus anderen Branchen studieren, eigene Routinen hinterfragen, etwa mit einem Pre-Mortem.'
+    },
+    {
+      titel: 'Karriere',
+      pro: 'Du sammelst Führungserfahrung, Gesamtsicht und Sichtbarkeit. Wege führen unter anderem ins Programm- und Portfoliomanagement, in die Linienführung oder in die Beratung.',
+      schatten: 'Verantwortung ohne Weisungsbefugnis, und der Karrierepfad ist nicht in jedem Konzern klar beschrieben.',
+      umgang: 'Das Entwicklungsziel mit der Führungskraft klären, Kompetenzen belegen (z. B. über eine Zertifizierung nach IPMA) und Sichtbarkeit aktiv herstellen.'
+    },
+    {
+      titel: 'Sicherheit',
+      pro: 'Die Kompetenzen sind branchenübergreifend übertragbar. Ein Konzern bietet Strukturen, Ressourcen und meist stabile Rahmenbedingungen.',
+      schatten: 'Umstrukturierungen und Sparprogramme treffen auch Projekte. Ein Projekt kann gestoppt werden, egal wie gut du arbeitest.',
+      umgang: 'Übertragbare Kompetenzen dokumentieren, ein Netzwerk außerhalb des eigenen Bereichs pflegen und das eigene Profil aktuell halten.'
+    },
+    {
+      titel: 'Netzwerk',
+      pro: 'Projekte verbinden dich mit Menschen aus allen Bereichen des Unternehmens und mit Fachleuten außerhalb.',
+      schatten: 'Im Konzern wird Netzwerken schnell zu Politik, und es kostet Zeit, die im Projektalltag fehlt.',
+      umgang: 'Wenige belastbare Beziehungen statt vieler loser Kontakte. Austausch mit Gleichgesinnten außerhalb der eigenen Firma, etwa in Lessons-Learned-Runden.'
+    }
+  ];
+
+  /* -----------------------------------------------------------------------
+     J) SELBSTTEST
+       PREMORTEM  mögliche Gründe fürs Scheitern; icb = passende Kompetenzelemente
+                  (daraus wird „Kam vor bei: …“ aus den Fällen berechnet)
+       SPASS      Tätigkeiten, die früher Spaß gemacht haben; icb = Kompetenzelemente dahinter
+     ----------------------------------------------------------------------- */
+  const PREMORTEM = [
+    { text: 'Der Termin war nicht zu halten, aber niemand hat es früh gesagt.', icb: ['ablauf', 'planung'] },
+    { text: 'Die Anforderungen haben sich laufend geändert.', icb: ['anforderungen'] },
+    { text: 'Wir haben zu spät getestet oder abgenommen.', icb: ['qualitaet'] },
+    { text: 'Zuständigkeiten und Entscheidungswege waren unklar.', icb: ['governance'] },
+    { text: 'Wichtige Stakeholder waren nicht (rechtzeitig) eingebunden.', icb: ['stakeholder'] },
+    { text: 'Das größte fachliche oder technische Risiko wurde nicht untersucht.', icb: ['risiken'] },
+    { text: 'Das Budget beruhte auf einer zu optimistischen Schätzung.', icb: ['kosten'] },
+    { text: 'Das Team war zu knapp besetzt oder zu wenig eingearbeitet.', icb: ['ressourcen'] },
+    { text: 'Konflikte mit Lieferanten oder Partnern sind eskaliert.', icb: ['konflikte', 'beschaffung'] },
+    { text: 'Schnittstellen zu anderen Teams waren nicht geklärt.', icb: ['organisation'] }
+  ];
+  const SPASS = [
+    { text: 'Ein unklares Problem in einen klaren Plan übersetzen', icb: ['projektdesign', 'planung'] },
+    { text: 'Menschen aus verschiedenen Bereichen zusammenbringen', icb: ['beziehungen', 'teamarbeit'] },
+    { text: 'Etwas Greifbares fertigstellen und übergeben', icb: ['ergebnis', 'leistungsumfang'] },
+    { text: 'Komplexe Zusammenhänge durchdringen', icb: ['strategie'] },
+    { text: 'In einer Krise ruhig bleiben und Lösungen finden', icb: ['konflikte'] },
+    { text: 'Verhandeln und tragfähige Kompromisse finden', icb: ['verhandlungen'] },
+    { text: 'Neue Fachgebiete und Branchen kennenlernen', icb: ['vielseitigkeit'] },
+    { text: 'Ein Team wachsen sehen', icb: ['fuehrung'] },
+    { text: 'Zahlen, Budgets und Termine im Griff haben', icb: ['kosten', 'ablauf'] },
+    { text: 'Mit Kunden oder Nutzern direkt Wirkung erzielen', icb: ['stakeholder'] }
+  ];
+
+  /* -----------------------------------------------------------------------
+     K) QUIZ „Was hättest du entschieden?“
      Jede Situation:
        fall, stand   Projekt und Zeitpunkt (Hinweis auf Vereinfachung)
        situation     Beschreibung der Lage
@@ -819,7 +1489,7 @@
       fall: 'Flughafen BER',
       stand: 'Mai 2012 · für das Quiz vereinfacht dargestellt',
       situation: 'In rund vier Wochen, am 3. Juni 2012, soll der Flughafen eröffnen. Einladungen sind verschickt, Fluggesellschaften und Dienstleister bereiten den Umzug vor. Die Brandschutz- und Entrauchungsanlage ist jedoch noch nicht abnahmefähig; die behördliche Freigabe fehlt.',
-      frage: 'Wie entscheiden Sie?',
+      frage: 'Wie entscheidest du?',
       optionen: [
         {
           text: 'Den Termin halten, eröffnen und die offenen Punkte im laufenden Betrieb abarbeiten.',
@@ -843,7 +1513,7 @@
       fall: 'Elbphilharmonie Hamburg',
       stand: 'Ende 2012 · für das Quiz vereinfacht dargestellt',
       situation: 'Der Bau ist faktisch zum Stillstand gekommen. Stadt und Generalunternehmer streiten über Planungsverantwortung und Mehrkosten. Ein Ende ist nicht absehbar, die öffentlichen Kosten sind bereits mehrfach gestiegen.',
-      frage: 'Wie entscheiden Sie?',
+      frage: 'Wie entscheidest du?',
       optionen: [
         {
           text: 'Den Vertrag kündigen und den Weiterbau neu ausschreiben.',
@@ -867,14 +1537,14 @@
   ];
 
   /* -----------------------------------------------------------------------
-     F) ANGEBOTE FÜR PROFIS UND UNTERNEHMEN
+     L) ANGEBOTE (Community)
        icon      Schlüssel aus ICONS (workshop, austausch, abend, buch, partner)
        hervor    true = breite, grüne Karte
      ----------------------------------------------------------------------- */
   const ANGEBOTE = [
     {
       icon: 'workshop', titel: 'Team-Workshops',
-      text: 'Ihr Projektteam analysiert gemeinsam einen dokumentierten Fall aus der Ausstellung und überträgt die erkannten Muster auf eigene Vorhaben.',
+      text: 'Dein Projektteam analysiert gemeinsam einen dokumentierten Fall und überträgt die erkannten Muster auf eigene Vorhaben.',
       format: 'Format: halbtägig bis ganztägig [Platzhalter]'
     },
     {
@@ -889,12 +1559,12 @@
     },
     {
       icon: 'buch', titel: 'Fachbibliothek',
-      text: 'Handapparat mit Fachliteratur, Fallstudien und öffentlichen Untersuchungsberichten zu den ausgestellten Projekten. Der Bestand befindet sich im Aufbau.',
-      format: 'Zugang: vor Ort [Platzhalter]'
+      text: 'Handapparat mit Fachliteratur, Fallstudien und öffentlichen Untersuchungsberichten zu den ausgewerteten Projekten. Der Bestand befindet sich im Aufbau.',
+      format: 'Zugang: [Platzhalter]'
     },
     {
       icon: 'partner', titel: 'Partnerschaft für Firmen', hervor: true,
-      text: 'Unternehmen können die Erlebniswelt als Kooperationspartner unterstützen, anonymisierte Lernfälle aus eigenen Projekten beisteuern und exklusive Termine für ihre Teams buchen. Ziel ist ein branchenübergreifender Lernraum, in dem auch Misserfolge offen besprochen werden können.',
+      text: 'Unternehmen können als Kooperationspartner unterstützen, anonymisierte Lernfälle aus eigenen Projekten beisteuern und exklusive Termine für ihre Teams buchen. Ziel ist ein branchenübergreifender Lernraum, in dem auch Misserfolge offen besprochen werden können.',
       format: 'Konditionen: auf Anfrage [Platzhalter]'
     }
   ];
@@ -921,12 +1591,37 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduzierteBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const formatZahl = (n, dez = 0) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: dez, maximumFractionDigits: dez }).format(n);
+  const verzoegerung = i => `--d:${(i * 0.1).toFixed(1)}s`;
 
   /* ICB-Label als kleines Pill */
   function icbLabel(schluessel) {
     const k = ICB[schluessel];
     if (!k) { console.warn('Unbekanntes ICB-Element:', schluessel); return `<span class="icb">${esc(schluessel)}</span>`; }
     return `<span class="icb" data-bereich="${esc(k.bereich)}" title="IPMA ICB 4 · Kompetenzbereich: ${esc(k.bereich)}">${esc(k.name)}</span>`;
+  }
+
+  /* Namen der Fälle, in denen eines der ICB-Elemente als Ursache vorkommt */
+  function faelleMitIcb(schluessel) {
+    return FAELLE.filter(f => f.ursachen.some(u => schluessel.includes(u.icb))).map(f => f.kurz || f.titel);
+  }
+
+  /* ---------- Startseite: Nutzenversprechen und „Kennst du das?“ ---------- */
+  function renderNutzen() {
+    $('#nutzen-liste').innerHTML = NUTZEN.map((n, i) => `
+      <li class="nutzen-karte reveal" style="${verzoegerung(i)}">
+        <span class="nutzen-nr" aria-hidden="true">0${i + 1}</span>
+        <h3>${esc(n.titel)}</h3>
+        <p>${esc(n.text)}</p>
+      </li>`).join('');
+  }
+
+  function renderPainpoints() {
+    $('#schmerz-liste').innerHTML = PAINPOINTS.map((p, i) => `
+      <li class="schmerz reveal" style="${verzoegerung(i)}">
+        <h3>${esc(p.titel)}</h3>
+        <p>${esc(p.text)}</p>
+        <a href="${esc(p.link)}">${esc(p.linkText)} →</a>
+      </li>`).join('');
   }
 
   /* ---------- Kennzahlen ---------- */
@@ -937,7 +1632,7 @@
       const endText = formatZahl(wert, dez);
       const start = reduzierteBewegung ? endText : formatZahl(0, dez);
       return `
-        <li class="kz reveal" style="--d:${(i * 0.1).toFixed(1)}s">
+        <li class="kz reveal" style="${verzoegerung(i)}">
           <p class="kz-zahl">
             <span aria-hidden="true">${esc(k.praefix || '')}<span class="zaehler" data-ziel="${wert}" data-dez="${dez}">${start}</span>${k.suffix ? `<span class="kz-einheit">${esc(k.suffix.trim())}</span>` : ''}</span>
             <span class="sr-only">${esc(k.praefix || '')}${endText}${esc(k.suffix || '')}</span>
@@ -961,7 +1656,7 @@
     requestAnimationFrame(schritt);
   }
 
-  /* ---------- Projektverläufe / Zeitleiste ---------- */
+  /* ---------- Blick ins Projekt: Zeitleiste + Alltags-Kasten ---------- */
   let verlaufIndex = 0;   // welches Projekt ist gewählt
   let phaseIndex = 0;     // welche Phase ist gewählt
 
@@ -975,7 +1670,7 @@
     $('#verlauf-bereich').innerHTML = `
       ${auswahl}
       <h3 style="margin-bottom:2rem">${esc(v.titel)}</h3>
-      <div class="timeline" role="tablist" aria-label="Phasen: ${esc(v.titel)}">
+      <div class="timeline" style="--n:${v.phasen.length}" role="tablist" aria-label="Phasen: ${esc(v.titel)}">
         ${v.phasen.map((p, i) => `
           <button type="button" class="tl-item" role="tab" id="tab-${i}" aria-controls="phase-panel"
                   aria-selected="false" tabindex="-1" data-index="${i}" data-krise="${p.krise ? 'true' : 'false'}">
@@ -984,7 +1679,13 @@
             <span class="tl-titel">${esc(p.titel)}</span>
           </button>`).join('')}
       </div>
-      <div class="phase-panel" id="phase-panel" role="tabpanel" tabindex="0"></div>`;
+      <div class="phase-panel" id="phase-panel" role="tabpanel" tabindex="0"></div>
+      <aside class="alltag-box" aria-labelledby="alltag-titel">
+        <h4 id="alltag-titel">Was ich daraus für meinen Alltag mitnehme</h4>
+        <p>Fragen an dein eigenes Projekt, abgeleitet aus diesem Fall:</p>
+        <ul>${(v.alltag || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+        ${v.quelle ? `<p class="hinweis">${esc(v.quelle)}</p>` : ''}
+      </aside>`;
 
     zeigePhase(Math.min(phaseIndex, v.phasen.length - 1), false);
   }
@@ -1064,10 +1765,26 @@
     });
   }
 
-  /* ---------- Fehlschlag-Labor ---------- */
+  /* ---------- Interview-Platzhalter ---------- */
+  function renderInterview() {
+    $('#interview-bereich').innerHTML = `
+      <div>
+        <p class="eyebrow">Interview</p>
+        <h3>${esc(INTERVIEW.titel)}</h3>
+        <p>${esc(INTERVIEW.status)}</p>
+        <p class="hinweis">${esc(INTERVIEW.hinweis)}</p>
+        <a class="btn btn-sekundaer btn-klein" href="#erfahrungsbericht">Gesprächspartner:in werden</a>
+      </div>
+      <div>
+        <h4>Geplante Leitfragen</h4>
+        <ul>${INTERVIEW.leitfragen.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      </div>`;
+  }
+
+  /* ---------- Scheitern und Auswerten: Fallkarten ---------- */
   function renderFaelle() {
     $('#faelle-liste').innerHTML = FAELLE.map((f, i) => `
-      <article class="fall reveal" style="--d:${(i * 0.1).toFixed(1)}s" id="fall-${esc(f.id)}">
+      <article class="fall reveal" style="${verzoegerung(i % 3)}" id="fall-${esc(f.id)}">
         <div class="fall-kopf">
           <div class="bild ${f.bildTon === 'beige' ? 'beige' : ''}" role="img" aria-label="${esc(f.bild)}">
             <span class="bild-label">${esc(f.bild)}</span>
@@ -1077,6 +1794,7 @@
           <p class="fall-meta">${esc(f.meta)}</p>
           <h3>${esc(f.titel)}</h3>
           <p class="fall-teaser">${esc(f.teaser)}</p>
+          ${f.note ? `<p class="fall-note ${f.note.art === 'ernst' ? 'ernst' : ''}"><strong>${f.note.art === 'ernst' ? 'Zur Einordnung' : 'Zum Mitnehmen'}</strong>${esc(f.note.text)}</p>` : ''}
           <ul class="fall-fakten">
             ${f.fakten.map(x => `<li><span>${esc(x.label)}</span><span>${esc(x.wert)}</span></li>`).join('')}
           </ul>
@@ -1112,6 +1830,45 @@
     });
   }
 
+  /* ---------- Muster-Übersicht: welche ICB-Elemente kehren wieder? ---------- */
+  function renderMuster() {
+    const anzahl = {};
+    FAELLE.forEach(f => new Set(f.ursachen.map(u => u.icb)).forEach(k => { anzahl[k] = (anzahl[k] || 0) + 1; }));
+    const zeilen = Object.keys(anzahl).sort((a, b) =>
+      anzahl[b] - anzahl[a] || (ICB[a]?.name || a).localeCompare(ICB[b]?.name || b, 'de'));
+
+    $('#muster-bereich').innerHTML = `
+      <table class="matrix">
+        <caption>Welche Kompetenzelemente tauchen als Ursache in welchen Fällen auf?</caption>
+        <thead><tr>
+          <th scope="col">Kompetenzelement (ICB 4)</th>
+          ${FAELLE.map(f => `<th scope="col">${esc(f.kurz || f.titel)}</th>`).join('')}
+          <th scope="col">Fälle</th>
+        </tr></thead>
+        <tbody>
+          ${zeilen.map(k => {
+            const f = anzahl[k];
+            return `<tr class="${f >= WIEDERKEHR_AB ? 'wiederkehrend' : ''}">
+              <th scope="row">${icbLabel(k)}</th>
+              ${FAELLE.map(fall => fall.ursachen.some(u => u.icb === k)
+                ? '<td><span class="punkt" role="img" aria-label="kommt vor"></span></td>'
+                : '<td><span class="sr-only">kommt nicht vor</span></td>').join('')}
+              <td><span class="anzahl">${f}</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`;
+
+    const top = zeilen[0];
+    $('#muster-fazit').innerHTML = top
+      ? `Am häufigsten taucht <strong>${esc(ICB[top]?.name || top)}</strong> auf, nämlich in ${anzahl[top]} von ${FAELLE.length} Fällen. Zeilen ab ${WIEDERKEHR_AB} Fällen sind farbig hinterlegt.`
+      : '';
+
+    const liste = arr => arr.map(g => `<li><b>${esc(g.titel)}</b> ${esc(g.text)}</li>`).join('');
+    $('#muster-gruende').innerHTML = liste(GRUENDE_FOLGENLOS);
+    $('#muster-hilft').innerHTML = liste(WAS_HILFT);
+  }
+
   /* ---------- Quiz ---------- */
   let quizIndex = 0;
   let quizAntwort = null;  // Index der gewählten Option oder null
@@ -1129,7 +1886,7 @@
           <span class="quiz-buchstabe" aria-hidden="true">${'ABC'[i]}</span>
           <span>
             ${beantwortet && o.tatsaechlich ? '<span class="quiz-marke">So wurde tatsächlich entschieden</span><br>' : ''}
-            ${beantwortet && i === quizAntwort ? '<span class="sr-only">Ihre Wahl: </span>' : ''}
+            ${beantwortet && i === quizAntwort ? '<span class="sr-only">Deine Wahl: </span>' : ''}
             ${esc(o.text)}
           </span>
           ${beantwortet ? `<p class="quiz-kommentar">${esc(o.kommentar)}</p>` : ''}
@@ -1183,16 +1940,166 @@
     });
   }
 
-  /* ---------- Angebote ---------- */
+  /* ---------- Warum Projektmanager im Konzern? ---------- */
+  function renderArgumente() {
+    $('#argumente-liste').innerHTML = ARGUMENTE.map((a, i) => `
+      <article class="argument reveal" style="${verzoegerung(i % 3)}">
+        <h3>${esc(a.titel)}</h3>
+        <div><h4>Das spricht dafür</h4><p>${esc(a.pro)}</p></div>
+        <div class="schatten"><h4>Die Schattenseite</h4><p>${esc(a.schatten)}</p></div>
+        <div><h4>Damit gehst du um</h4><p>${esc(a.umgang)}</p></div>
+      </article>`).join('');
+  }
+
+  /* ---------- Selbsttest: Pre-Mortem und Reflexion ---------- */
+  const ergebnisTexte = {};   // Klartext der angezeigten Ergebnisse (zum Kopieren)
+
+  function renderTest() {
+    $('#premortem-liste').innerHTML = PREMORTEM.map((p, i) => {
+      const faelle = faelleMitIcb(p.icb);
+      return `<label class="check"><input type="checkbox" name="grund" value="${i}">
+        <span class="check-text">${esc(p.text)}${faelle.length ? `<small>Kam vor bei: ${esc(faelle.join(', '))}</small>` : ''}</span></label>`;
+    }).join('');
+    $('#spass-liste').innerHTML = SPASS.map((s, i) =>
+      `<label class="check"><input type="checkbox" name="spass" value="${i}"><span class="check-text">${esc(s.text)}</span></label>`).join('');
+  }
+
+  /* Ergebnis anzeigen. bloecke: Liste aus { kopf, liste?, text?, icb? } */
+  function zeigeErgebnis(zielId, titel, bloecke) {
+    const klartext = [titel, ''].concat(bloecke.flatMap(b => [
+      b.kopf + ':',
+      ...(b.liste ? b.liste.map(x => '- ' + x) : []),
+      ...(b.text ? [b.text] : []),
+      ...(b.icb ? [b.icb.map(k => ICB[k].name).join(', ')] : []),
+      ''
+    ])).join('\n').trim();
+    ergebnisTexte[zielId] = klartext;
+
+    const html = bloecke.map(b => `
+      <h4>${esc(b.kopf)}</h4>
+      ${b.liste ? `<ul>${b.liste.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${b.text ? `<p>${esc(b.text)}</p>` : ''}
+      ${b.icb ? `<div class="icb-reihe">${b.icb.map(icbLabel).join('')}</div>` : ''}`).join('');
+
+    const ziel = $('#' + zielId);
+    ziel.innerHTML = `
+      <div class="ergebnis" id="${zielId}-box">
+        <h3>${esc(titel)}</h3>
+        ${html}
+        <div class="ergebnis-aktionen">
+          <button type="button" class="btn btn-sekundaer" data-aktion="kopieren" data-ziel="${zielId}">Kopieren</button>
+          <button type="button" class="btn btn-sekundaer" data-aktion="drucken" data-ziel="${zielId}">Drucken</button>
+        </div>
+        <p class="ergebnis-hinweis" data-status role="status">Nichts davon wurde gespeichert oder gesendet.</p>
+      </div>`;
+    ziel.scrollIntoView({ behavior: reduzierteBewegung ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  function textKopieren(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((ok, fehler) => {   // Rückfall für Dateien/ältere Browser
+      const t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? ok() : fehler(); } catch (err) { fehler(err); } finally { t.remove(); }
+    });
+  }
+
+  function initTest() {
+    /* Pre-Mortem auswerten */
+    $('#premortem-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, status = $('#premortem-status');
+      const gewaehlt = $$('input[name="grund"]:checked', f).map(c => PREMORTEM[Number(c.value)]);
+      const grund = $('#pm-grund').value.trim(), signal = $('#pm-signal').value.trim(), schritt = $('#pm-schritt').value.trim();
+      if (!gewaehlt.length && !grund) { status.textContent = 'Wähle mindestens einen Grund oder beschreibe ihn in eigenen Worten.'; return; }
+      status.textContent = '';
+      const icbs = [...new Set(gewaehlt.flatMap(g => g.icb))];
+      const bloecke = [];
+      if (gewaehlt.length) bloecke.push({ kopf: 'Mögliche Gründe für ein Scheitern', liste: gewaehlt.map(g => g.text) });
+      if (grund) bloecke.push({ kopf: 'Wahrscheinlichster Grund', text: grund });
+      if (signal) bloecke.push({ kopf: 'Frühes Warnsignal', text: signal });
+      if (schritt) bloecke.push({ kopf: 'Mein Schritt in den nächsten sieben Tagen', text: schritt });
+      if (icbs.length) bloecke.push({ kopf: 'Betroffene Kompetenzelemente (ICB 4)', icb: icbs });
+      const nennungen = [...new Set(gewaehlt.flatMap(g => faelleMitIcb(g.icb)))];
+      if (nennungen.length) bloecke.push({ kopf: 'Diese Muster gab es auch bei', text: nennungen.join(', ') });
+      zeigeErgebnis('premortem-ergebnis', 'Dein Pre-Mortem', bloecke);
+    });
+
+    /* Reflexion auswerten */
+    $('#spass-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, status = $('#spass-status');
+      const gewaehlt = $$('input[name="spass"]:checked', f).map(c => SPASS[Number(c.value)]);
+      if (!gewaehlt.length) { status.textContent = 'Wähle mindestens eine Tätigkeit aus.'; return; }
+      status.textContent = '';
+      const heute = $('#sp-heute').value.trim(), schritt = $('#sp-schritt').value.trim();
+      const bloecke = [
+        { kopf: 'Das hat mir Spaß gemacht', liste: gewaehlt.map(g => g.text) },
+        { kopf: 'Diese Kompetenzelemente stecken dahinter', icb: [...new Set(gewaehlt.flatMap(g => g.icb))] }
+      ];
+      if (heute) bloecke.push({ kopf: 'Davon steckt heute in meinem Alltag', text: heute });
+      if (schritt) bloecke.push({ kopf: 'Mein kleiner Schritt', text: schritt });
+      zeigeErgebnis('spass-ergebnis', 'Deine Reflexion', bloecke);
+    });
+
+    /* Kopieren und Drucken (Event-Delegation) */
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-aktion]');
+      if (!btn) return;
+      const zielId = btn.dataset.ziel;
+      const box = $('#' + zielId + '-box');
+      const status = $('[data-status]', box);
+      if (btn.dataset.aktion === 'kopieren') {
+        textKopieren(ergebnisTexte[zielId])
+          .then(() => { status.textContent = 'In die Zwischenablage kopiert.'; })
+          .catch(() => { status.textContent = 'Kopieren nicht möglich. Bitte den Text markieren und manuell kopieren.'; });
+      } else if (btn.dataset.aktion === 'drucken') {
+        $$('.ergebnis.druckziel').forEach(x => x.classList.remove('druckziel'));
+        box.classList.add('druckziel');
+        document.body.classList.add('drucke-ergebnis');
+        window.addEventListener('afterprint', () => document.body.classList.remove('drucke-ergebnis'), { once: true });
+        window.print();
+      }
+    });
+
+    /* Reiter (Tabs) wechseln */
+    const tabs = [$('#test-tab-0'), $('#test-tab-1')];
+    const panels = [$('#test-panel-0'), $('#test-panel-1')];
+    const waehle = (i, fokus) => {
+      tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panels[n].hidden = n !== i; });
+      if (fokus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => waehle(i, false));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); waehle((i + 1) % tabs.length, true); }
+      });
+    });
+  }
+
+  /* ---------- Community: Angebote ---------- */
   function renderAngebote() {
     $('#angebote-liste').innerHTML = ANGEBOTE.map((a, i) => `
-      <article class="angebot reveal ${a.hervor ? 'hervor' : ''}" style="--d:${((i % 3) * 0.1).toFixed(1)}s">
+      <article class="angebot reveal ${a.hervor ? 'hervor' : ''}" style="${verzoegerung(i % 3)}">
         <svg class="angebot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.icon] || ''}</svg>
         <h3>${esc(a.titel)}</h3>
         <p>${esc(a.text)}</p>
         <p class="angebot-format">${esc(a.format)}</p>
-        <a class="angebot-link" href="#newsletter-titel">Interesse melden</a>
+        <a class="angebot-link" href="#kontakt">Interesse melden</a>
       </article>`).join('');
+  }
+
+  /* ---------- Formulare ohne Funktion (Mockups) ---------- */
+  function initMockFormulare() {
+    document.addEventListener('submit', e => {
+      const form = e.target.closest('.mock-form');
+      if (!form) return;
+      e.preventDefault();   // es wird bewusst nichts gesendet oder gespeichert
+      const status = $('.form-status', form);
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      status.textContent = 'Prototyp: Das Formular ist ohne Funktion, es wurden keine Daten gesendet oder gespeichert.';
+    });
   }
 
   /* ---------- Einblend-Animationen & Zähler (IntersectionObserver) ---------- */
@@ -1252,29 +2159,25 @@
     links.forEach(l => { const s = $(l.getAttribute('href')); if (s) beobachter.observe(s); });
   }
 
-  /* ---------- Newsletter (ohne Funktion) ---------- */
-  function initNewsletter() {
-    $('#newsletter').addEventListener('submit', e => {
-      e.preventDefault();   // es wird bewusst nichts gesendet oder gespeichert
-      const status = $('#newsletter-status');
-      const mail = $('#newsletter-mail');
-      status.textContent = mail.validity.valid && mail.value
-        ? 'Prototyp: Die Anmeldung ist ohne Funktion, es wurden keine Daten gespeichert.'
-        : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
-    });
-  }
-
   /* ---------- Start ---------- */
+  renderNutzen();
+  renderPainpoints();
   renderKennzahlen();
   renderVerlauf();
   initVerlaufEvents();
+  renderInterview();
   renderFaelle();
+  renderMuster();
   renderQuiz();
   initQuizEvents();
+  renderArgumente();
+  renderTest();
+  initTest();
   renderAngebote();
+  initMockFormulare();
   initNavigation();
-  initNewsletter();
   initScrollEffekte();   // zuletzt: erst nach dem Rendern können alle Elemente beobachtet werden
+
   </script>
 </body>
 </html>
