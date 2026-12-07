@@ -354,9 +354,9 @@
     @media (max-width: 640px) { .angebote { grid-template-columns: 1fr; } .angebot.hervor { grid-column: auto; } }
 
     /* =====================================================================
-       10. BESUCH UND SHOP
+       10. BESUCH
        ===================================================================== */
-    .besuch-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+    .besuch-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
     .info-karte { background: #fff; border-radius: var(--radius); padding: 2rem 1.8rem; box-shadow: var(--schatten); }
     .info-karte h3 { font-size: 1.4rem; margin-bottom: 1.2rem; }
     .info-tabelle { width: 100%; border-collapse: collapse; font-size: .98rem; }
@@ -366,15 +366,7 @@
     .info-tabelle tr:last-child th, .info-tabelle tr:last-child td { border-bottom: 0; }
     .info-karte .hinweis { margin: 1rem 0 0; }
 
-    .shop-titel { font-size: 1.7rem; margin-bottom: .6rem; }
-    .shop-text { color: var(--text-leise); margin-bottom: 1.8rem; max-width: 40em; }
-    .shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-    .artikel { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--schatten); }
-    .artikel-text { padding: 1.4rem 1.5rem 1.6rem; }
-    .artikel h4 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin-bottom: .4rem; }
-    .artikel p { font-size: .95rem; color: var(--text-leise); margin-bottom: .8rem; }
-    .artikel-preis { font-weight: 600; color: var(--gruen-dunkel); }
-    @media (max-width: 900px) { .besuch-raster { grid-template-columns: 1fr; } .shop { grid-template-columns: 1fr; max-width: 520px; } }
+    @media (max-width: 900px) { .besuch-raster { grid-template-columns: 1fr; } }
 
     /* =====================================================================
        11. FOOTER
@@ -426,7 +418,7 @@
         <li><a href="#labor">Fehlschlag-Labor</a></li>
         <li><a href="#quiz">Quiz</a></li>
         <li><a href="#profis">Für Profis</a></li>
-        <li><a href="#besuch">Besuch &amp; Shop</a></li>
+        <li><a href="#besuch">Besuch</a></li>
         <li><a class="btn btn-primaer btn-klein" href="#besuch">Besuch planen</a></li>
       </ul>
     </div>
@@ -524,14 +516,14 @@
       </div>
     </section>
 
-    <!-- ===================== 7. BESUCH UND SHOP ===================== -->
+    <!-- ===================== 7. BESUCH ===================== -->
     <!-- Platzhalter (gestrichelt unterlegt) durch echte Angaben ersetzen. -->
     <section class="bg-beige" id="besuch">
       <div class="wrap">
         <div class="abschnitt-kopf reveal">
-          <p class="eyebrow">Besuch &amp; Shop</p>
+          <p class="eyebrow">Besuch</p>
           <h2>Ihr Besuch in der Erlebniswelt</h2>
-          <p>Eröffnung ist für 2027 geplant. Öffnungszeiten, Preise und Standort stehen noch nicht fest; die Angaben unten sind Platzhalter.</p>
+          <p>Eröffnung ist für 2027 geplant. Öffnungszeiten und Standort stehen noch nicht fest; die Angaben unten sind Platzhalter.</p>
         </div>
 
         <div class="besuch-raster">
@@ -542,31 +534,23 @@
                 <tr><th scope="row">Dienstag – Freitag</th><td><span class="platzhalter">[00:00 – 00:00 Uhr]</span></td></tr>
                 <tr><th scope="row">Samstag, Sonntag</th><td><span class="platzhalter">[00:00 – 00:00 Uhr]</span></td></tr>
                 <tr><th scope="row">Montag</th><td><span class="platzhalter">[Ruhetag?]</span></td></tr>
-                <tr><th scope="row">Fachgruppen und Firmenführungen</th><td><span class="platzhalter">[nach Vereinbarung]</span></td></tr>
               </tbody>
             </table>
             <p class="hinweis">Standort: <span class="platzhalter">[Straße, Ort]</span></p>
           </div>
           <div class="info-karte reveal" style="--d:.1s">
-            <h3>Ticketpreise</h3>
+            <h3>Führungen und Gruppen</h3>
             <table class="info-tabelle">
               <tbody>
-                <tr><th scope="row">Einzelticket</th><td><span class="platzhalter">[xx,xx €]</span></td></tr>
-                <tr><th scope="row">Ermäßigt (Studierende, Auszubildende)</th><td><span class="platzhalter">[xx,xx €]</span></td></tr>
-                <tr><th scope="row">Teamticket (ab <span class="platzhalter">[x]</span> Personen)</th><td><span class="platzhalter">[xx,xx € p. P.]</span></td></tr>
+                <tr><th scope="row">Fachgruppen und Teams</th><td><span class="platzhalter">[nach Vereinbarung]</span></td></tr>
                 <tr><th scope="row">Firmenführung inkl. Workshop</th><td><span class="platzhalter">[auf Anfrage]</span></td></tr>
               </tbody>
             </table>
-            <p class="hinweis">Vorverkauf: <span class="platzhalter">[Start offen]</span></p>
+            <p class="hinweis">Anfragen: <span class="platzhalter">[Kontakt folgt]</span></p>
           </div>
         </div>
 
-        <!-- Shop: Inhalte im Skript-Array SHOP -->
-        <div class="reveal">
-          <h3 class="shop-titel">Aus dem Shop</h3>
-          <p class="shop-text">Drei Give-aways, die das Gelernte in den Arbeitsalltag mitnehmen. Gestaltung und Preise sind noch offen.</p>
-        </div>
-        <div class="shop" id="shop-liste"></div>
+        
       </div>
     </section>
 
@@ -605,7 +589,7 @@
       </div>
       <div class="footer-unten">
         <span>Studentisches Projekt der Hochschule Offenburg</span>
-        <span>Prototyp – alle Angaben zu Terminen, Preisen und Angeboten sind Planungsstand.</span>
+        <span>Prototyp – alle Angaben zu Terminen und Angeboten sind Planungsstand.</span>
       </div>
     </div>
   </footer>
@@ -960,33 +944,12 @@
     {
       icon: 'buch', titel: 'Fachbibliothek',
       text: 'Handapparat mit Fachliteratur, Fallstudien und öffentlichen Untersuchungsberichten zu den ausgestellten Projekten. Der Bestand befindet sich im Aufbau.',
-      format: 'Zugang: im Ticket enthalten [Platzhalter]'
+      format: 'Zugang: vor Ort [Platzhalter]'
     },
     {
       icon: 'partner', titel: 'Partnerschaft für Firmen', hervor: true,
       text: 'Unternehmen können die Erlebniswelt als Kooperationspartner unterstützen, anonymisierte Lernfälle aus eigenen Projekten beisteuern und exklusive Termine für ihre Teams buchen. Ziel ist ein branchenübergreifender Lernraum, in dem auch Misserfolge offen besprochen werden können.',
       format: 'Konditionen: auf Anfrage [Platzhalter]'
-    }
-  ];
-
-  /* -----------------------------------------------------------------------
-     G) SHOP (Give-aways)
-     ----------------------------------------------------------------------- */
-  const SHOP = [
-    {
-      titel: 'Kartenset „Projektfehler“', bild: 'Bild: Kartenset', bildTon: 'gruen',
-      text: 'Kartenset mit Fallbeispielen und Reflexionsfragen für Teamrunden und Retrospektiven.',
-      preis: '[xx,xx €]'
-    },
-    {
-      titel: 'Notizbuch „Lessons Learned“', bild: 'Bild: Notizbuch', bildTon: 'beige',
-      text: 'Notizbuch mit vorstrukturierten Seiten für Entscheidungen, Annahmen und Erkenntnisse im Projekt.',
-      preis: '[xx,xx €]'
-    },
-    {
-      titel: 'Poster „ICB-4-Kompetenzen“', bild: 'Bild: Poster', bildTon: 'gruen',
-      text: 'Die 29 Kompetenzelemente der IPMA ICB 4 auf einen Blick – für das Büro oder den Projektraum.',
-      preis: '[xx,xx €]'
     }
   ];
 
@@ -1286,21 +1249,6 @@
       </article>`).join('');
   }
 
-  /* ---------- Shop ---------- */
-  function renderShop() {
-    $('#shop-liste').innerHTML = SHOP.map((s, i) => `
-      <article class="artikel reveal" style="--d:${(i * 0.1).toFixed(1)}s">
-        <div class="bild ${s.bildTon === 'beige' ? 'beige' : ''}" style="border-radius:0" role="img" aria-label="${esc(s.bild)}">
-          <span class="bild-label">${esc(s.bild)}</span>
-        </div>
-        <div class="artikel-text">
-          <h4>${esc(s.titel)}</h4>
-          <p>${esc(s.text)}</p>
-          <span class="artikel-preis"><span class="platzhalter">${esc(s.preis)}</span></span>
-        </div>
-      </article>`).join('');
-  }
-
   /* ---------- Einblend-Animationen & Zähler (IntersectionObserver) ---------- */
   function initScrollEffekte() {
     const elemente = $$('.reveal');
@@ -1378,7 +1326,6 @@
   renderQuiz();
   initQuizEvents();
   renderAngebote();
-  renderShop();
   initNavigation();
   initNewsletter();
   initScrollEffekte();   // zuletzt: erst nach dem Rendern können alle Elemente beobachtet werden
