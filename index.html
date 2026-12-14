@@ -517,6 +517,22 @@
       body.drucke-ergebnis .ergebnis-aktionen, body.drucke-ergebnis .ergebnis-hinweis { display: none !important; }
     }
 
+    /* ---- Quellen-Links, Status-Badge, Übersichtstabelle ---- */
+    .quellen { margin: .6rem 0 0; font-size: .8rem; line-height: 1.6; color: var(--text-leise); }
+    .quellen span { font-weight: 600; }
+    .quellen a { color: var(--gruen-dunkel); text-decoration: underline; text-underline-offset: 2px; }
+    .quellen.hell { color: rgba(243,237,226,.75); margin-top: 1.4rem; }
+    .quellen.hell a { color: #fff; }
+    .alltag-box .quellen.hell + .hinweis { margin-top: .4rem; }
+    .fall-quelle p { margin: 0 0 .3rem; }
+    .status-badge { display: inline-block; margin: -.3rem 0 .8rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 999px; background: var(--braun); color: #fff; }
+    .status-badge.klein { margin: .3rem 0 0; font-size: .64rem; }
+    .matrix.ueberblick { min-width: 620px; font-size: .95rem; }
+    .matrix.ueberblick th[scope="row"] { text-align: left; font-weight: 600; }
+    .matrix.ueberblick th[scope="row"] a { color: var(--gruen-dunkel); }
+    .matrix.ueberblick td:last-child, .matrix.ueberblick thead th:last-child, .matrix.ueberblick thead th:nth-child(2) { text-align: left; }
+    .schwerpunkt { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; font-weight: 700; color: #fff; background: var(--gruen); }
+    .schwerpunkt.s-D { background: var(--braun); }
   </style>
 </head>
 
@@ -535,6 +551,7 @@
       </button>
       <!-- Neue Menüpunkte: einfach <li> ergänzen; href muss zur id des Abschnitts passen. -->
       <ul class="nav-links" id="nav-links">
+        <li><a href="#ueberblick">Auf einen Blick</a></li>
         <li><a href="#verlaeufe">Blick ins Projekt</a></li>
         <li><a href="#labor">Scheitern &amp; Auswerten</a></li>
         <li><a href="#quiz">Quiz</a></li>
@@ -588,7 +605,20 @@
     <section class="kennzahlen" aria-label="Kennzahlen">
       <div class="wrap">
         <ul class="kz-liste" id="kennzahlen-liste"></ul>
-        <p class="hinweis">Zahlen aus öffentlich dokumentierten Fällen; Quellenangaben werden vor der Veröffentlichung ergänzt.</p>
+        <p class="hinweis">Zahlen aus öffentlich dokumentierten Fällen. Die Quellen stehen jeweils bei der Fallstudie.</p>
+      </div>
+    </section>
+
+    <!-- ===================== AUF EINEN BLICK: Übersicht aller Fallstudien ===================== -->
+    <!-- Inhalte: Skript-Array UEBERBLICK. -->
+    <section id="ueberblick">
+      <div class="wrap">
+        <div class="abschnitt-kopf reveal">
+          <p class="eyebrow">Auf einen Blick</p>
+          <h2>Sechs Projekte, sechs Kernbotschaften</h2>
+          <p>Drei Projekte, die gelungen sind (Schwerpunkt B: reale Projektverläufe), und drei, die gescheitert sind, sich verzögert haben oder gerade unter Druck stehen (Schwerpunkt D: Fehlschläge und Auswertung). Alle stammen aus Baden-Württemberg und der Region am Oberrhein.</p>
+        </div>
+        <div class="matrix-wrap reveal" id="ueberblick-bereich"></div>
       </div>
     </section>
 
@@ -599,7 +629,7 @@
         <div class="abschnitt-kopf reveal">
           <p class="eyebrow">Blick ins Projekt</p>
           <h2>Fallstudien: Wie Projekte wirklich verlaufen</h2>
-          <p>Drei Projekte aus verschiedenen Branchen als Zeitstrahl – mit Ausgangslage, Wendepunkten, Entscheidungen und Ergebnis. Klick dich durch die Phasen. Unter jedem Fall steht, was du für deinen Alltag mitnehmen kannst.</p>
+          <p>Drei gelungene Projekte aus verschiedenen Branchen als Zeitstrahl: eine Autofabrik, eine Wasserwelt und eine grenzüberschreitende Straßenbahn. Klick dich durch die Phasen. Unter jedem Fall steht, was du für deinen Alltag mitnehmen kannst.</p>
         </div>
         <div class="reveal" id="verlauf-bereich"></div>
         <div class="interview reveal" id="interview-bereich"></div>
@@ -613,7 +643,7 @@
         <div class="abschnitt-kopf reveal">
           <p class="eyebrow">Scheitern und Auswerten</p>
           <h2>Auch Profis scheitern – und genau deshalb kannst du daraus lernen</h2>
-          <p>Große Budgets, erfahrene Teams, trotzdem verfehlte Ziele. Das entlastet, denn es liegt selten an einer einzelnen Person. Und es lehrt, weil dieselben Muster wiederkehren. Jede Ursache ist einem Kompetenzelement der IPMA Individual Competence Baseline (ICB 4) zugeordnet.</p>
+          <p>Große Budgets, erfahrene Teams, trotzdem verfehlte Ziele. Das entlastet, denn es liegt selten an einer einzelnen Person. Und es lehrt, weil dieselben Muster wiederkehren. Zwei Fälle sind gescheitert bzw. haben sich stark verzögert, einer ist ein laufendes Projekt im Wandel. Jede Ursache ist einem Kompetenzelement der IPMA Individual Competence Baseline (ICB 4) zugeordnet.</p>
         </div>
         <div class="faelle" id="faelle-liste"></div>
         <div class="icb-legende reveal">
@@ -928,7 +958,7 @@
      B) STARTSEITE: drei Nutzenversprechen
      ----------------------------------------------------------------------- */
   const NUTZEN = [
-    { titel: 'Erkenne die Muster', text: 'Ob Flughafen, Konzerthaus oder Software: Dieselben Ursachen tauchen in ganz verschiedenen Projekten auf. Du lernst sie zu erkennen, bevor sie dein Projekt treffen.' },
+    { titel: 'Erkenne die Muster', text: 'Ob Autofabrik, Freizeitbad, Straßenbahn oder Software: Dieselben Erfolgs- und Fehlermuster tauchen in ganz verschiedenen Projekten auf. Du lernst sie zu erkennen, bevor sie dein Projekt treffen.' },
     { titel: 'Lerne ohne eigenen Schaden', text: 'Fremde Fehler sind die günstigste Weiterbildung. Jeder Fall endet mit einer Frage an deinen eigenen Alltag.' },
     { titel: 'Definiere deine Rolle neu', text: 'Ehrliche Argumente für und gegen den Beruf – und Übungen, mit denen du herausfindest, was dir daran (wieder) wichtig ist.' }
   ];
@@ -938,11 +968,11 @@
        link / linkText   Sprung zu dem Abschnitt, der das Thema aufgreift
      ----------------------------------------------------------------------- */
   const PAINPOINTS = [
-    { titel: 'Reporting-Frust', text: 'Statusberichte, die niemand liest oder die den Stand schönen. Beim BER war der tatsächliche Fertigstellungsgrad lange nicht belastbar sichtbar.', link: '#labor', linkText: 'Fall BER ansehen' },
-    { titel: 'Konzernpolitik', text: 'Entscheidungen fallen nicht immer nach Faktenlage. Die Fälle zeigen, wie unklare Zuständigkeiten und Interessen Projekte belasten.', link: '#muster', linkText: 'Muster ansehen' },
-    { titel: 'Termindruck', text: 'Ein Starttermin, an dem nicht gerüttelt werden darf. Healthcare.gov und Toll Collect zeigen, was dann mit Tests und Qualität passiert.', link: '#labor', linkText: 'Fälle ansehen' },
+    { titel: 'Reporting-Frust', text: 'Statusberichte, die den Stand schönen. Bei Lidl wurde SAP noch im April 2017 für die Zusammenarbeit ausgezeichnet, im Mai trat der IT-Chef zurück.', link: '#fall-lidl', linkText: 'Fall Lidl ansehen' },
+    { titel: 'Konzernpolitik', text: 'Entscheidungen fallen nicht immer nach Faktenlage. Bei der Klinikreform im Ortenaukreis geraten Standortinteressen und Wirtschaftlichkeit aneinander.', link: '#fall-agenda2030', linkText: 'Fall Agenda 2030 ansehen' },
+    { titel: 'Widerstand von außen', text: 'Betroffene, die zu spät gefragt werden, melden sich trotzdem. Bei der Rheintalbahn waren es mehr als 172.000 Einwendungen.', link: '#fall-rheintalbahn', linkText: 'Fall Rheintalbahn ansehen' },
     { titel: 'Wiederholung', text: 'Immer dieselben Abläufe, immer dieselben Fehler. Das ist ein Befund: Lessons Learned bleiben oft folgenlos.', link: '#muster', linkText: 'Warum das so ist' },
-    { titel: 'Nichts zu bewirken', text: 'Das Ergebnis geht im Konzern unter. Der Gotthard-Basistunnel zeigt, wie sichtbar Wirkung sein kann, wenn Rahmen und Verantwortung stimmen.', link: '#verlaeufe', linkText: 'Fall Gotthard ansehen' }
+    { titel: 'Nichts zu bewirken', text: 'Das Ergebnis geht im Konzern unter. Die Factory 56 zeigt, wie Beschäftigte von Anfang an eingebunden werden und das Ergebnis zur Vorlage für alle Werke wird.', link: '#verlaeufe', linkText: 'Fall Factory 56 ansehen' }
   ];
 
   /* -----------------------------------------------------------------------
@@ -953,13 +983,29 @@
        suffix   Einheit nach der Zahl, z. B. " Mio. €" (optional)
        label    Erklärung unter der Zahl
        hinweis  kleine Zusatzzeile (optional)
-       auto     "anzahlFaelle" = Wert wird automatisch aus FAELLE berechnet
+       auto     "anzahlFaelle" = Wert wird automatisch aus VERLAEUFE + FAELLE berechnet
      ----------------------------------------------------------------------- */
   const KENNZAHLEN = [
-    { auto: 'anzahlFaelle', wert: 0, label: 'ausgewertete Fälle im Bereich „Scheitern und Auswerten“' },
-    { wert: 9, suffix: ' Jahre', label: 'Verzug des Flughafens BER gegenüber dem Eröffnungstermin Oktober 2011', hinweis: 'Eröffnung 31.10.2020' },
-    { wert: 712, praefix: '+', suffix: ' Mio. €', label: 'Anstieg der öffentlichen Mittel bei der Elbphilharmonie', hinweis: 'von 77 auf 789 Mio. €' },
-    { wert: 327.6, dezimal: 1, suffix: ' Mio. USD', label: 'Missionskosten des verlorenen Mars Climate Orbiter' }
+    { auto: 'anzahlFaelle', wert: 0, label: 'Fallstudien: drei gelungene Projektverläufe, drei Fehlschläge bzw. Projekte unter Druck' },
+    { wert: 26, suffix: ' Monate', label: 'Bauzeit für Rulantica, die größte Einzelinvestition der Europa-Park-Geschichte', hinweis: '180 Mio. € Baukosten, planmäßig eröffnet' },
+    { wert: 500, suffix: ' Mio. €', label: 'sollen bei Lidl in das gestoppte Warenwirtschaftssystem „eLWIS“ geflossen sein', hinweis: 'nach sieben Jahren 2018 gestoppt' },
+    { wert: 172000, praefix: '> ', label: 'Einwendungen gegen die Ausbaupläne der Rheintalbahn, davon 46.000 aus Offenburg', hinweis: 'Stand Januar 2011' }
+  ];
+
+  /* -----------------------------------------------------------------------
+     D2) AUF EINEN BLICK: Übersichtstabelle aller Fallstudien
+       nr, projekt, schwerpunkt ('B' oder 'D'), kern (Kernbotschaft)
+       link     Sprungziel: "verlauf:<id>" öffnet den Fall im Zeitstrahl,
+                "#fall-<id>" springt zur Fallkarte
+       status   optionaler Zusatz (z. B. "Projekt im Wandel")
+     ----------------------------------------------------------------------- */
+  const UEBERBLICK = [
+    { nr: 1, projekt: 'Factory 56', schwerpunkt: 'B', kern: 'Beschäftigte früh einbinden, Konzept als Blaupause', link: 'verlauf:factory56' },
+    { nr: 2, projekt: 'Rulantica', schwerpunkt: 'B', kern: 'Lange Planung, gutes Teamwork', link: 'verlauf:rulantica' },
+    { nr: 3, projekt: 'Tram Kehl–Straßburg', schwerpunkt: 'B', kern: 'Zusammenarbeit über Grenzen, gründliche Studien', link: 'verlauf:tram' },
+    { nr: 4, projekt: 'Lidl eLWIS', schwerpunkt: 'D', kern: 'Prozess ändern statt Software verbiegen, ehrliches Reporting', link: '#fall-lidl' },
+    { nr: 5, projekt: 'Agenda 2030', schwerpunkt: 'D', kern: 'Plan eingehalten, Annahmen veraltet', link: '#fall-agenda2030', status: 'Projekt im Wandel' },
+    { nr: 6, projekt: 'Rheintalbahn Offenburg', schwerpunkt: 'D', kern: 'Betroffene früh beteiligen, Antragsqualität', link: '#fall-rheintalbahn' }
   ];
 
   /* -----------------------------------------------------------------------
@@ -975,186 +1021,177 @@
          entscheidung  Welche Entscheidung wurde getroffen?
          zahlen        Liste aus { label, wert, pruefen?, platzhalter? }
        alltag        Fragen für den Kasten „Was ich daraus für meinen Alltag mitnehme“
-       quelle        Quellenhinweis (Platzhalter bis Quellen geprüft)
+       quelle        Hinweis unter dem Alltags-Kasten (optional)
+       quellen       Liste aus { name, url } – wird als Quellen-Links angezeigt
      ----------------------------------------------------------------------- */
   const VERLAEUFE = [
     {
-      id: 'ber',
-      name: 'Flughafen BER',
-      titel: 'Flughafen Berlin Brandenburg (BER) – Branche: Infrastruktur',
+      id: 'factory56',
+      name: 'Factory 56',
+      titel: 'Mercedes-Benz „Factory 56“, Sindelfingen – Branche: Automobilproduktion',
       phasen: [
         {
-          zeit: '1996 – 2005', titel: 'Planung', krise: false,
-          was: '1996 einigten sich Bund, Berlin und Brandenburg auf Schönefeld als Standort eines gemeinsamen Hauptstadtflughafens. Der Versuch, Bau und Betrieb an private Investoren zu vergeben, scheiterte in den Jahren 2003 bis 2005. 2004 lag der Planfeststellungsbeschluss vor.',
-          entscheidung: 'Nach dem Scheitern der Privatisierung übernahmen die öffentlichen Gesellschafter (Bund, Berlin, Brandenburg) Bau und Betrieb selbst. Der Bau wurde überwiegend in Einzelvergaben organisiert statt über einen Generalunternehmer.',
+          zeit: '20. Feb. 2018', titel: 'Grundsteinlegung', krise: false,
+          was: 'Mercedes-Benz legte in Sindelfingen den Grundstein für eine neue Fahrzeugfabrik, die Factory 56. Sie ist Teil eines großen Investitionsprogramms am Standort.',
+          entscheidung: 'Rund 730 Mio. € flossen in die neue Fabrik, als Teil von insgesamt rund 2,1 Mrd. €, die Mercedes am Standort Sindelfingen investierte.',
           zahlen: [
-            { label: 'Standortbeschluss Schönefeld', wert: '1996' },
-            { label: 'Planfeststellungsbeschluss', wert: '2004' },
-            { label: 'Frühe Kostenplanung (Größenordnung)', wert: 'ca. 2 Mrd. €', pruefen: true }
+            { label: 'Grundsteinlegung', wert: '20.2.2018' },
+            { label: 'Investition Factory 56', wert: 'ca. 730 Mio. €' },
+            { label: 'Investition am Standort insgesamt', wert: 'ca. 2,1 Mrd. €' }
           ]
         },
         {
-          zeit: '2006', titel: 'Baubeginn', krise: false,
-          was: 'Das Bundesverwaltungsgericht bestätigte den Planfeststellungsbeschluss 2006 weitgehend. Am 5. September 2006 fand der erste Spatenstich statt. Während der Bauzeit kamen zahlreiche Änderungswünsche und Anpassungen hinzu.',
-          entscheidung: 'Planung und Ausführung liefen teilweise parallel; Änderungen wurden laufend in die bestehende Planung eingearbeitet.',
+          zeit: '2018 – 2020', titel: 'Bau und Beteiligung', krise: false,
+          was: 'Während der Bauzeit von rund 2,5 Jahren wurden die künftigen Beschäftigten von Anfang an eingebunden, unter anderem über eine Online-Umfrage zu ihren Wünschen an den neuen Arbeitsplatz.',
+          entscheidung: 'Die Beschäftigten wurden beteiligt, statt ihnen eine fertige Fabrik vorzusetzen. Das schafft Rückhalt bei denen, die dort später arbeiten.',
           zahlen: [
-            { label: 'Spatenstich', wert: '5. Sept. 2006' },
-            { label: 'Anzahl der Planänderungen während der Bauzeit', wert: '[Platzhalter]', platzhalter: true }
+            { label: 'Bauzeit', wert: 'ca. 2,5 Jahre' },
+            { label: 'Beteiligung der Beschäftigten', wert: 'u. a. Online-Umfrage' }
           ]
         },
         {
-          zeit: '2010 – 2011', titel: 'Geplante Eröffnung 2011', krise: false,
-          was: 'Als Eröffnungstermin war der 30. Oktober 2011 vorgesehen. 2010 wurde der Termin auf den 3. Juni 2012 verschoben. Fluggesellschaften, Dienstleister und Behörden richteten ihre Planungen auf den neuen Termin aus.',
-          entscheidung: 'Die Gesellschafter hielten am Eröffnungsziel fest und verschoben ausschließlich den Termin – um rund sieben Monate.',
+          zeit: 'Sept. 2020', titel: 'Eröffnung', krise: false,
+          was: 'Im September 2020 wurde die Factory 56 eröffnet.',
+          entscheidung: 'Die Fabrik ging nach rund zweieinhalb Jahren Bauzeit in Betrieb; die Produktion der neuen S-Klasse lief dort an.',
           zahlen: [
-            { label: 'Ursprünglicher Termin', wert: '30.10.2011' },
-            { label: 'Verschobener Termin', wert: '3.6.2012' },
-            { label: 'Verschiebung', wert: 'ca. 7 Monate' }
+            { label: 'Eröffnung', wert: 'September 2020' }
           ]
         },
         {
-          zeit: '2012 – 2017', titel: 'Absagen', krise: true,
-          was: 'Am 8. Mai 2012 wurde die Eröffnung rund vier Wochen vor dem Termin abgesagt, weil die Brandschutz- bzw. Entrauchungsanlage nicht abnahmefähig war. Es folgten weitere Terminverschiebungen sowie Wechsel in Geschäftsführung und Aufsichtsgremium. Eine umfassende Bestandsaufnahme machte weitere Defizite in Planung und Ausführung sichtbar.',
-          entscheidung: 'Der Termin wurde abgesagt, weil ohne Abnahme der Brandschutzanlage keine Betriebsfreigabe möglich war. Anschließend wurden Projektsteuerung, Planung und Verantwortlichkeiten neu aufgestellt.',
+          zeit: 'ab 2020', titel: 'Blaupause für alle Werke', krise: false,
+          was: 'Das Konzept der Factory 56 war von vornherein als Vorlage für andere Werke gedacht.',
+          entscheidung: 'Es soll schrittweise auf alle Mercedes-Benz-Pkw-Werke weltweit übertragen werden. Das erhöht Zielklarheit und Rückhalt im Konzern.',
           zahlen: [
-            { label: 'Absage des Termins', wert: '8. Mai 2012' },
-            { label: 'Vorlauf der Absage', wert: 'ca. 4 Wochen' },
-            { label: 'Laufende Zusatzkosten pro Monat', wert: '[Platzhalter]', platzhalter: true }
-          ]
-        },
-        {
-          zeit: '2020', titel: 'Eröffnung 2020', krise: false,
-          was: 'Am 31. Oktober 2020 ging der Flughafen Berlin Brandenburg „Willy Brandt“ in Betrieb; der Flughafen Tegel stellte Anfang November 2020 seinen Betrieb ein. Die Eröffnung fiel in die Corona-Pandemie, das Passagieraufkommen lag deutlich unter früheren Prognosen.',
-          entscheidung: 'Nachdem die erforderlichen Freigaben vorlagen, wurde der Betrieb aufgenommen – ohne die ursprünglich geplante große Eröffnungsfeier.',
-          zahlen: [
-            { label: 'Verzug gegenüber dem Termin Oktober 2011', wert: 'ca. 9 Jahre' },
-            { label: 'Gesamtkosten (je nach Abgrenzung unterschiedlich angegeben)', wert: 'ca. 6–7 Mrd. €', pruefen: true },
-            { label: 'Inbetriebnahme', wert: '31.10.2020' }
+            { label: 'Geplante Übertragung', wert: 'alle Pkw-Werke weltweit' }
           ]
         }
       ],
       alltag: [
-        'Woran messe ich den tatsächlichen Fertigstellungsgrad meines Projekts – und wer prüft ihn unabhängig von mir?',
-        'Welche Termine habe ich zugesagt, bevor ich den Stand belegen konnte?',
-        'Gibt es ein verbindliches Änderungsverfahren, oder fließen Änderungswünsche „nebenbei“ ein?',
-        'Welche sicherheits- oder genehmigungsrelevanten Teile teste und nehme ich zuerst ab, nicht zuletzt?'
+        'Wen betrifft das Ergebnis meines Projekts im Alltag – und habe ich diese Menschen schon gefragt?',
+        'Wofür soll mein Projekt später als Vorlage dienen, und weiß das Team das?',
+        'Wie zeige ich dem Management, dass das Projekt über den Einzelfall hinaus Nutzen stiftet?',
+        'Welche Rückmeldungen aus der Beteiligung habe ich sichtbar umgesetzt?'
       ],
-      quelle: 'Quellen: [Platzhalter – z. B. Berichte der Untersuchungsausschüsse, Rechnungshöfe]. Die Fragen sind eine Auswertung der Projektgruppe.'
+      quelle: 'Die Fragen sind eine Auswertung der Projektgruppe.',
+      quellen: [
+        { name: 'issuu', url: 'https://issuu.com/forsesimsr/docs/k_-_ops/s/19675318' },
+        { name: 'mbpassion', url: 'https://mbpassion.de/2018/02/weltpremiere-der-factory-56-die-modernste-automobilproduktion-der-welt/' },
+        { name: 'auto motor und sport', url: 'https://www.auto-motor-und-sport.de/tech-zukunft/mercedes-factory-56/' },
+        { name: 'just-auto', url: 'https://www.just-auto.com/?p=77881' },
+        { name: 'vision mobility', url: 'https://vision-mobility.de/en/news/daimler-opens-factory-56-and-begins-digitized-production-of-the-s-class-62563.html' },
+        { name: 'Mercedes-Benz Group', url: 'https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/eroeffnung-factory-56.html' }
+      ]
     },
     {
-      id: 'gotthard',
-      name: 'Gotthard-Basistunnel',
-      titel: 'Gotthard-Basistunnel (Schweiz) – Branche: Bahninfrastruktur, ein Gegenbeispiel',
+      id: 'rulantica',
+      name: 'Rulantica',
+      titel: 'Rulantica, Europa-Park Rust – Branche: Freizeit und Tourismus',
       phasen: [
         {
-          zeit: '1992', titel: 'Ausgangslage', krise: false,
-          was: '1992 stimmte die Schweizer Bevölkerung dem Bau der Neuen Eisenbahn-Alpentransversale (NEAT) zu. Ziel war es, den Güterverkehr durch die Alpen stärker auf die Schiene zu verlagern. Herzstück sollte ein Basistunnel unter dem Gotthard werden.',
-          entscheidung: 'Gebaut werden sollte ein Basistunnel mit geringer Steigung statt weiterer Bergstrecken. Die Umsetzung übernahm später eine eigens dafür gegründete Bauherrengesellschaft (AlpTransit Gotthard AG, 1998).',
+          zeit: '1996', titel: 'Erste Idee', krise: false,
+          was: 'Die ersten Ideen für eine eigene Wasserwelt des Europa-Parks reichen bis ins Jahr 1996 zurück.',
+          entscheidung: 'Die Idee wurde über viele Jahre weiterverfolgt, ohne überstürzt in die Umsetzung zu gehen.',
           zahlen: [
-            { label: 'Volksabstimmung zur NEAT', wert: '1992' },
-            { label: 'Gründung der Bauherrengesellschaft', wert: '1998' },
-            { label: 'Länge des Tunnels', wert: 'ca. 57 km' }
+            { label: 'Erste Ideen', wert: '1996' }
           ]
         },
         {
-          zeit: '1990er-Jahre', titel: 'Wendepunkt: Geologie', krise: true,
-          was: 'Das größte Risiko war die Geologie. Besonders die Piora-Mulde galt als unsicher, weil dort Wassereinbrüche in brüchigem Gestein befürchtet wurden. Vor der endgültigen Festlegung wurde dieser Bereich durch Sondierungen untersucht.',
-          entscheidung: 'Das Risiko wurde nicht umgangen oder ausgesessen, sondern vor der Bauentscheidung gezielt erkundet. Die Ergebnisse zeigten, dass die Zone am geplanten Tunnelniveau besser beherrschbar war als befürchtet.',
+          zeit: 'ab 2012', titel: 'Planung', krise: false,
+          was: '2012 begann die eigentliche Planungsphase. Bis zur Eröffnung vergingen rund sieben Jahre Planung, nach vielen Jahren Vorlauf davor.',
+          entscheidung: 'Vor dem Bau wurde lange und gründlich geplant.',
           zahlen: [
-            { label: 'Geologisch kritische Zone', wert: 'Piora-Mulde' },
-            { label: 'Anzahl und Umfang der Sondierungen', wert: '[Platzhalter]', platzhalter: true }
+            { label: 'Beginn der Planungsphase', wert: '2012' },
+            { label: 'Planung bis zur Eröffnung', wert: 'ca. 7 Jahre' }
           ]
         },
         {
-          zeit: '1999 – 2011', titel: 'Bau und Entscheidungen', krise: false,
-          was: 'Ab 1999 wurde an mehreren Zugangspunkten gleichzeitig gebaut. In einer geologisch schwierigen Zone bei Sedrun drückte das Gebirge stark auf den Tunnelausbau.',
-          entscheidung: 'Dort wurde ein nachgiebiger Ausbau eingesetzt, der dem Gebirgsdruck begrenzt ausweichen kann, statt starr dagegen zu bauen.',
+          zeit: '26 Monate', titel: 'Bau', krise: false,
+          was: 'In 26 Monaten Bauzeit entstand die größte Einzelinvestition in der Geschichte des Europa-Parks. Viele Fachingenieure arbeiteten dabei zusammen.',
+          entscheidung: 'Das Projekt wurde als Teamwork vieler Fachplaner umgesetzt, deren Arbeit eng miteinander verzahnt war.',
           zahlen: [
-            { label: 'Beginn der Hauptarbeiten', wert: '1999' },
-            { label: 'Hauptdurchschlag Oströhre', wert: '15.10.2010' },
-            { label: 'Hauptdurchschlag Weströhre', wert: '23.3.2011' }
+            { label: 'Bauzeit', wert: '26 Monate' },
+            { label: 'Baukosten', wert: '180 Mio. €' }
           ]
         },
         {
-          zeit: '2011 – 2016', titel: 'Testen und Übergeben', krise: false,
-          was: 'Nach dem Durchschlag folgten der Einbau der Bahntechnik und umfangreiche Tests. Erst danach ging der Tunnel in den regulären Betrieb.',
-          entscheidung: 'Vor der Inbetriebnahme wurde ein ausgedehnter Testbetrieb eingeplant, statt den Betrieb direkt aufzunehmen.',
+          zeit: '28. Nov. 2019', titel: 'Eröffnung', krise: false,
+          was: 'Am 28. November 2019 wurde Rulantica eröffnet, planmäßig.',
+          entscheidung: 'Der Eröffnungstermin wurde gehalten.',
           zahlen: [
-            { label: 'Dauer der Test- und Einbauphase', wert: '[Platzhalter]', platzhalter: true }
-          ]
-        },
-        {
-          zeit: '2016', titel: 'Ergebnis', krise: false,
-          was: 'Die offizielle Eröffnung fand am 1. Juni 2016 statt, der reguläre Fahrplanbetrieb begann am 11. Dezember 2016. Mit rund 57 km gilt der Tunnel als der längste Eisenbahntunnel der Welt.',
-          entscheidung: 'Der Betrieb startete nach Abschluss der Tests und Freigaben zum Fahrplanwechsel im Dezember 2016.',
-          zahlen: [
-            { label: 'Eröffnungsfeier', wert: '1.6.2016' },
-            { label: 'Beginn des Fahrplanbetriebs', wert: '11.12.2016' },
-            { label: 'Baukosten (Größenordnung)', wert: 'ca. 12 Mrd. CHF', pruefen: true },
-            { label: 'Einhaltung von Termin- und Kostenrahmen', wert: 'laut Berichten weitgehend', pruefen: true }
+            { label: 'Eröffnung', wert: '28.11.2019' },
+            { label: 'Terminplan', wert: 'eingehalten' }
           ]
         }
       ],
       alltag: [
-        'Welche eine Unsicherheit könnte mein Projekt kippen – und wie erkunde ich sie, bevor ich mich festlege?',
-        'Gibt es für mein Projekt eine Stelle, die ausschließlich für das Gelingen zuständig ist?',
-        'Wo plane ich zu starr, und wo könnte ich dem Druck nachgeben, statt gegen ihn zu bauen?',
-        'Habe ich Zeit für Tests vor dem Start eingeplant, oder liegt sie nur im Wunschtermin?'
+        'Habe ich mir genug Zeit für die Planung genommen, oder fange ich an zu bauen, bevor klar ist, was?',
+        'Wie arbeiten die Fachleute in meinem Projekt zusammen: nebeneinander oder miteinander?',
+        'Welche Schnittstellen zwischen Gewerken oder Teams sind noch nicht abgestimmt?',
+        'Was würde ich tun, wenn ich nicht unter Zeitdruck stünde – und wie viel davon kann ich trotzdem tun?'
       ],
-      quelle: 'Quellen: [Platzhalter – z. B. Veröffentlichungen der AlpTransit Gotthard AG, Berichte der Eidgenössischen Finanzkontrolle]. Die Fragen sind eine Auswertung der Projektgruppe.'
+      quelle: 'Die Fragen sind eine Auswertung der Projektgruppe.',
+      quellen: [
+        { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Rulantica' },
+        { name: 'kuk', url: 'https://www.kuk.de/en/news/article/opening-of-waterpark-rulantica-in-europapark-rust' },
+        { name: 'aquarena (EAP 1/2020)', url: 'https://www.aquarena.com/wp-content/uploads/2020/02/EAP-1-2020_PP32-41-Rulantica.pdf' },
+        { name: 'tga-praxis', url: 'https://tga-praxis.de/sites/default/files/public/data-fachartikel/MGT_2020__Elektroplanung-im-XXL-Format_60-62.pdf' }
+      ]
     },
     {
-      id: 'elphi',
-      name: 'Elbphilharmonie',
-      titel: 'Elbphilharmonie Hamburg – Branche: Hochbau',
+      id: 'tram',
+      name: 'Tram Kehl–Straßburg',
+      titel: 'Straßenbahn Kehl–Straßburg – Branche: Nahverkehr, grenzüberschreitend',
       phasen: [
         {
-          zeit: '2001 – 2007', titel: 'Ausgangslage', krise: false,
-          was: 'Die Idee für ein Konzerthaus auf dem Kaiserspeicher A im Hamburger Hafen entstand Anfang der 2000er-Jahre. Die Stadt schätzte ihren Anteil zunächst auf 77 Mio. €. Baubeginn war 2007.',
-          entscheidung: 'Der Bau begann, bevor die Planung abgeschlossen war: Planung und Ausführung liefen parallel.',
+          zeit: 'Feb. 2010 – Juli 2014', titel: 'Studien', krise: false,
+          was: 'Für die Verlängerung der Straßburger Tramlinie D über den Rhein nach Kehl liefen von Februar 2010 bis Juli 2014 Studien zur Planung des grenzüberschreitenden Abschnitts.',
+          entscheidung: 'Vor der Umsetzung wurde die Machbarkeit gründlich untersucht, gemeinsam von Straßburg und Kehl.',
           zahlen: [
-            { label: 'Öffentlicher Anteil laut früher Schätzung', wert: '77 Mio. €' },
-            { label: 'Geplante Fertigstellung', wert: '2010' },
-            { label: 'Baubeginn', wert: '2007' }
+            { label: 'Studien', wert: '2/2010 – 7/2014' }
           ]
         },
         {
-          zeit: '2008 – 2011', titel: 'Kosten steigen', krise: true,
-          was: 'Die veranschlagten Kosten stiegen in mehreren Schritten deutlich. Stadt und Generalunternehmer stritten über Mehrkosten und die Verantwortung für Planungsänderungen.',
-          entscheidung: 'Die Beteiligten versuchten zunächst, den Konflikt über Nachträge und Vertragsanpassungen zu lösen.',
+          zeit: 'bis 2017', titel: 'Zusammenarbeit und Bau', krise: false,
+          was: 'Zwei Städte aus zwei Ländern zogen an einem Strang. Die Linie D wurde über eine neue Rheinbrücke bis zum Kehler Bahnhof und zum Rathaus verlängert.',
+          entscheidung: 'Jede Stadt trug die Kosten auf ihrer Seite der Grenze. Der Nutzen war für beide Seiten klar: Pendler, Studierende und Einkaufsverkehr.',
           zahlen: [
-            { label: 'Zwischenstände der öffentlichen Kosten', wert: '[Platzhalter]', platzhalter: true }
+            { label: 'Projektkosten', wert: '93 Mio. €' },
+            { label: 'Kostenteilung', wert: 'jede Stadt trägt ihre Seite' }
           ]
         },
         {
-          zeit: '2011 – 2013', titel: 'Stillstand und Neuordnung', krise: true,
-          was: 'Die Bauarbeiten kamen zeitweise weitgehend zum Erliegen. Ein parlamentarischer Untersuchungsausschuss der Hamburgischen Bürgerschaft arbeitete die Ursachen auf.',
-          entscheidung: 'Die Zusammenarbeit mit dem Generalunternehmer wurde neu geordnet: Festpreis, verbindlicher Fertigstellungstermin und Gesamtverantwortung für Planung und Bau beim Unternehmen.',
+          zeit: '28. April 2017', titel: 'Einweihung', krise: false,
+          was: 'Am 28. April 2017 wurde die grenzüberschreitende Verbindung eingeweiht.',
+          entscheidung: 'Die Linie ging in Betrieb und verbindet seitdem die Straßburger Innenstadt direkt mit Kehl.',
           zahlen: [
-            { label: 'Zeitpunkt der Neuordnung', wert: 'Ende 2012 / 2013', pruefen: true }
+            { label: 'Einweihung', wert: '28.4.2017' }
           ]
         },
         {
-          zeit: '2016 – 2017', titel: 'Ergebnis', krise: false,
-          was: 'Das Gebäude wurde Ende 2016 an die Stadt übergeben, das Eröffnungskonzert fand im Januar 2017 statt. Die öffentlichen Mittel lagen bei rund 789 Mio. €.',
-          entscheidung: 'Das Haus ging in Betrieb, nachdem die Neuordnung der Zusammenarbeit abgeschlossen war.',
+          zeit: '2017/18', titel: 'Erstes Betriebsjahr', krise: false,
+          was: 'Im ersten Betriebsjahr zählte die Linie drei Millionen Fahrgäste.',
+          entscheidung: 'Die Nachfrage bestätigte den Nutzen, der in den Studien angenommen worden war.',
           zahlen: [
-            { label: 'Öffentliche Mittel', wert: '789 Mio. €' },
-            { label: 'Verzug gegenüber der ersten Planung', wert: 'ca. 7 Jahre' },
-            { label: 'Eröffnung', wert: 'Januar 2017' }
+            { label: 'Fahrgäste im ersten Betriebsjahr', wert: '3 Mio.' }
           ]
         }
       ],
       alltag: [
-        'Ist meine Planung reif genug, bevor ich Verträge abschließe und Termine nenne?',
-        'Habe ich Kosten als Zahl genannt – oder als Bandbreite mit dokumentierten Annahmen?',
-        'Wer entscheidet, wenn zwei Parteien sich über Verantwortung streiten, und wie schnell?',
-        'Welche Zwischenstände mache ich transparent, bevor sie zu Schlagzeilen werden?'
+        'Wer sind die Partner in meinem Projekt, und ist für jeden klar, welchen Nutzen er davon hat?',
+        'Ist geregelt, wer welche Kosten trägt, bevor es teuer wird?',
+        'Habe ich die Machbarkeit gründlich genug geprüft, bevor ich mich festlege?',
+        'Wie gehe ich mit unterschiedlichen Arbeitsweisen, Regeln oder Kulturen im Team um?'
       ],
-      quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des Untersuchungsausschusses der Hamburgischen Bürgerschaft, Rechnungshof Hamburg]. Die Fragen sind eine Auswertung der Projektgruppe.'
+      quelle: 'Die Fragen sind eine Auswertung der Projektgruppe.',
+      quellen: [
+        { name: 'railjournal', url: 'https://www.railjournal.com/index.php/light-rail/strasbourgs-cross-border-tram-line-inaugurated.html' },
+        { name: 'keep.eu', url: 'https://www.keep.eu/projects/6289' },
+        { name: 'baden-wuerttemberg.de', url: 'https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/tram-von-kehl-nach-strassburg-ist-ein-voller-erfolg' },
+        { name: 'oevts.uni-wuppertal.de (Exkursionsbericht 2014)', url: 'https://oevm.uni-wuppertal.de/fileadmin/bauing/oevts/Exkursionsbericht_2014.pdf' }
+      ]
     }
     /* Weiteren Verlauf ergänzen: Komma nach der schließenden Klammer } setzen und
-       einen neuen Block { id, name, titel, phasen: [ … ], alltag: [ … ], quelle } einfügen. */
+       einen neuen Block { id, name, titel, phasen: [ … ], alltag: [ … ], quelle, quellen } einfügen. */
   ];
 
   /* -----------------------------------------------------------------------
@@ -1185,202 +1222,120 @@
        ursachen         Liste aus { text, icb }   (icb = Schlüssel aus ICB)
        folgen           Liste von Sätzen
        lessons          Liste von Sätzen (Lessons Learned)
-       quelle           Quellenhinweis (Platzhalter bis Quellen geprüft)
+       status           optionaler Zusatz, z. B. 'Projekt im Wandel' (Badge an der Karte)
+       note.art         'trost' | 'ernst' | 'wandel' | 'hinweis'
+       quelle           Hinweis über den Quellen (optional)
+       quellen          Liste aus { name, url } – wird als Quellen-Links angezeigt
      ----------------------------------------------------------------------- */
   const FAELLE = [
     {
-      id: 'ber', kurz: 'BER',
-      titel: 'Flughafen BER',
-      meta: 'Infrastruktur · Berlin/Brandenburg · 2006–2020',
-      bild: 'Bild: BER Terminal', bildTon: 'gruen',
-      teaser: 'Ein Großflughafen, der neun Jahre nach dem ursprünglich geplanten Termin eröffnet wurde – nach mehreren abgesagten Eröffnungsterminen.',
-      note: { art: 'trost', text: 'Auch erfahrene Fachleute mit riesigem Budget haben hier ihre Ziele verfehlt. Das sagt wenig über einzelne Personen und viel über wiederkehrende Muster.' },
+      id: 'lidl', kurz: 'Lidl eLWIS',
+      titel: 'Lidl „eLWIS“',
+      meta: 'Handel und IT · Neckarsulm · 2011–2018',
+      bild: 'Bild: Lidl-Zentrale Neckarsulm (Platzhalter)', bildTon: 'gruen',
+      teaser: 'Sieben Jahre und rund 500 Mio. € sollen in ein neues Warenwirtschaftssystem auf SAP-Basis geflossen sein, bevor Lidl das Projekt 2018 stoppte.',
+      note: { art: 'hinweis', text: 'Die Ursachen stammen aus der Fachpresse, Lidl hat sich dazu kaum geäußert.' },
       fakten: [
-        { label: 'Geplante Eröffnung', wert: '30.10.2011' },
-        { label: 'Tatsächliche Eröffnung', wert: '31.10.2020' },
-        { label: 'Gesamtkosten', wert: 'ca. 6–7 Mrd. € *' }
+        { label: 'Laufzeit', wert: 'ca. 7 Jahre' },
+        { label: 'Investiert (laut Fachpresse)', wert: 'ca. 500 Mio. €' },
+        { label: 'Gestoppt', wert: '2018' }
       ],
       ursachen: [
-        { text: 'Die Gebäudetechnik, insbesondere Brandschutz und Entrauchung, war komplexer als geplant; ihre Abnahmefähigkeit wurde zu spät überprüft.', icb: 'qualitaet' },
-        { text: 'Zahlreiche Änderungen während der Bauphase trafen auf eine nicht ausreichend stabilisierte Planung.', icb: 'anforderungen' },
-        { text: 'Steuerung und Kontrolle durch Gesellschafter, Aufsichtsgremium und Geschäftsführung waren nicht ausreichend wirksam; Zuständigkeiten waren unklar.', icb: 'governance' },
-        { text: 'Eröffnungstermine wurden öffentlich zugesagt, ohne den tatsächlichen Fertigstellungsgrad belastbar nachzuweisen.', icb: 'planung' }
+        { text: 'Lidl führte seine Bestände zu Einkaufspreisen, SAP-Standardlösungen für den Handel sind auf Verkaufspreise ausgelegt. Man passte offenbar die Software an, statt den eigenen Prozess zu ändern.', icb: 'change' },
+        { text: 'Die Anforderungen des eigenen Geschäftsmodells passten nicht zum Standard der gewählten Lösung; die SAP-Version erwies sich für umsatzstarke Länder als ungeeignet.', icb: 'anforderungen' },
+        { text: 'Im April 2017 zeichnete SAP Lidl noch als einen der besten Kunden aus, im Mai trat der IT-Chef zurück. Die Außendarstellung passte nicht zur Lage im Projekt.', icb: 'integritaet' }
       ],
       folgen: [
-        'Eröffnung rund neun Jahre nach dem ursprünglichen Termin.',
-        'Deutlich höhere Gesamtkosten als in der frühen Planung (Größenordnung siehe Hinweis).',
-        'Kurzfristige Absage 2012 mit Folgen für Fluggesellschaften, Dienstleister und Beschäftigte, die sich auf den Umzug vorbereitet hatten.',
-        'Wechsel in der Führung und politische Aufarbeitung; erheblicher Vertrauensverlust in der Öffentlichkeit.'
+        'Das System lief nur in kleinen Filialen in Österreich, Nordirland und den USA.',
+        'Nach rund sieben Jahren stoppte Lidl das Projekt 2018.',
+        'Rund 500 Mio. € sollen bis dahin in das Projekt geflossen sein.'
       ],
       lessons: [
-        'Fertigstellungsgrad über unabhängige Reifegradprüfungen belegen, bevor Termine kommuniziert werden.',
-        'Änderungen nur über ein verbindliches Änderungsverfahren mit klaren Freigaben zulassen.',
-        'Genehmigungs- und sicherheitsrelevante Gewerke früh integrieren und abnehmen.',
-        'Entscheidungsrechte und unabhängige Kontrolle eindeutig regeln.'
+        'Vor der Einführung einer Standardsoftware klären: Ändern wir den Prozess oder die Software? Und was kostet es, die Software zu verbiegen?',
+        'Früh in einem umsatzstarken, repräsentativen Bereich testen, nicht nur in kleinen Einheiten.',
+        'Ehrlich berichten: Außendarstellung und tatsächlicher Projektstand müssen zusammenpassen.',
+        'Einen Abbruch rechtzeitig als Option prüfen, statt weiter Geld nachzuschießen.'
       ],
-      quelle: '* Kostenangaben schwanken je nach Abgrenzung (z. B. mit/ohne Finanzierungskosten). Quellen: [Platzhalter – z. B. Berichte der Untersuchungsausschüsse, Rechnungshöfe]'
+      quelle: 'Hinweis: Die Ursachen stammen aus der Fachpresse, Lidl hat sich dazu kaum geäußert.',
+      quellen: [
+        { name: 'ohn.haendlerbund.de', url: 'https://ohn.haendlerbund.de/themen/unternehmen-maerkte/32052-lidl-beendet-millionen-projekt-sap' },
+        { name: 'netzwoche', url: 'https://www.netzwoche.ch/news/2018-07-17/lidl-setzt-mit-sap-einfuehrung-500-millionen-in-den-sand' },
+        { name: 'consultancy', url: 'https://www.consultancy.uk/news/18243/lidl-cancels-sap-introduction-having-sunk-500-million-into-it' }
+      ]
     },
     {
-      id: 'max', kurz: '737 MAX',
-      titel: 'Boeing 737 MAX',
-      meta: 'Luftfahrt · USA · 2011–2020',
-      bild: 'Bild: Boeing 737 MAX (Platzhalter)', bildTon: 'beige',
-      teaser: 'Zwei Abstürze innerhalb von fünf Monaten führten zu einem weltweiten Flugverbot. Im Kern ging es um eine Entwicklungsentscheidung unter Wettbewerbsdruck und ihre unzureichend abgesicherten Folgen.',
-      note: { art: 'ernst', text: 'Dieser Fall hat Menschenleben gekostet. Er steht hier nicht zur Entlastung, sondern als Mahnung, wohin Termin- und Kostendruck führen kann, wenn Sicherheit zur Verhandlungsmasse wird.' },
+      id: 'agenda2030', kurz: 'Agenda 2030',
+      titel: 'Klinikreform „Agenda 2030“, Ortenau Klinikum',
+      meta: 'Gesundheitswesen · Ortenaukreis · seit 2018 · laufend',
+      status: 'Projekt im Wandel',
+      bild: 'Bild: Klinikcampus Offenburg (Platzhalter)', bildTon: 'beige',
+      teaser: 'Der Ortenaukreis bündelt seine Klinikstandorte. Der Bau des neuen Offenburger Klinikums liegt im Plan, doch wegen eines hohen Defizits wird die Reform selbst schon wieder diskutiert.',
+      note: { art: 'wandel', text: 'Das Projekt ist noch nicht abgeschlossen und kein Fehlschlag. Es ist technisch im Plan und strategisch in Bewegung.' },
       fakten: [
-        { label: 'Abstürze', wert: 'Okt. 2018 und März 2019' },
-        { label: 'Todesopfer', wert: '346' },
-        { label: 'Flugverbot (USA)', wert: 'März 2019 – Nov. 2020' }
+        { label: 'Kreistagsbeschluss', wert: '24.7.2018' },
+        { label: 'Standorte', wert: '8 → 4' },
+        { label: 'Grundstein Klinikum Offenburg', wert: 'Sept. 2026' }
       ],
       ursachen: [
-        { text: 'Der Wettbewerbsdruck durch die Airbus A320neo führte zur Entscheidung, die bestehende 737-Baureihe weiterzuentwickeln, statt ein neues Flugzeug zu entwickeln. Termin- und Kostenziele hatten hohes Gewicht.', icb: 'strategie' },
-        { text: 'Die Flugsteuerungsfunktion MCAS stützte sich in der ursprünglichen Auslegung auf einen einzelnen Anstellwinkelsensor; Ausfallszenarien waren nicht ausreichend abgesichert.', icb: 'risiken' },
-        { text: 'Piloten und Fluggesellschaften wurden über MCAS nicht ausreichend informiert; zusätzliche Schulungen sollten möglichst vermieden werden.', icb: 'stakeholder' },
-        { text: 'Teile der Zulassungsprüfung waren an den Hersteller delegiert; die unabhängige Kontrolle war dadurch eingeschränkt.', icb: 'compliance' }
+        { text: 'Die wirtschaftlichen Annahmen, auf denen die Reform beruht, tragen nicht mehr: Das Klinikum schreibt ein hohes Defizit.', icb: 'strategie' },
+        { text: 'Wegen des Defizits wird über eine noch stärkere Konzentration auf Offenburg gesprochen.', icb: 'kosten' },
+        { text: 'Vor allem der Standort Lahr müsste bei einer Änderung Federn lassen. Die Interessen der Standorte geraten dadurch neu in Konflikt.', icb: 'stakeholder' }
       ],
       folgen: [
-        'Zwei Abstürze mit insgesamt 346 Todesopfern (Lion Air 2018, Ethiopian Airlines 2019).',
-        'Weltweites Flugverbot ab März 2019; in den USA wurde es im November 2020 aufgehoben.',
-        'Auslieferungsstopp und hohe wirtschaftliche Schäden für den Hersteller (Höhe: [Platzhalter]).',
-        'Reformen bei Zulassungsverfahren und Aufsicht.'
+        'Der Kreistag beschloss am 24. Juli 2018, die zuvor acht Klinikstandorte auf vier zu reduzieren und diese stark auszubauen.',
+        'Bei der Grundsteinlegung des neuen Offenburger Klinikums im September 2026 hieß es, das teuerste Bauprojekt der Ortenau liege im Zeit- und Kostenplan.',
+        'Zugleich wird über Änderungen der Agenda 2030 gesprochen, mit noch stärkerer Konzentration auf Offenburg.'
       ],
       lessons: [
-        'Sicherheitsrelevante Entscheidungen dürfen nicht an Termin- und Kostenziele gekoppelt werden.',
-        'Wird eine Systemannahme geändert, muss die Gesamtauswirkung neu bewertet werden – nicht nur das Teilsystem.',
-        'Einzelne Ausfallstellen vermeiden: Was passiert, wenn dieses Bauteil falsche Werte liefert?',
-        'Nutzer und Betreiber transparent über Funktionen und Grenzen informieren.',
-        'Unabhängige Kontrolle sicherstellen, besonders bei delegierter Prüfung.'
+        'Einen eingehaltenen Plan nicht mit einem erreichten Ziel verwechseln: Termine und Kosten können stimmen, während die Annahmen dahinter veralten.',
+        'Die Annahmen des Business Case regelmäßig überprüfen, nicht nur Zeit- und Kostenplan.',
+        'Bei langen Laufzeiten Anpassungen von Anfang an einplanen und offen kommunizieren.',
+        'Betroffene Standorte und Gruppen bei Kursänderungen früh einbinden.'
       ],
-      quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des US-Repräsentantenhaus-Ausschusses für Verkehr und Infrastruktur (2020), Untersuchungsberichte der Flugunfallbehörden]'
+      quelle: 'Laufendes Projekt, Stand Dezember 2026.',
+      quellen: [
+        { name: 'lahr.de', url: 'https://www.lahr.de/begruendung.283927.htm' },
+        { name: 'jura.cc (zum Kreistagsbeschluss vom 24.7.2018)', url: 'https://www.jura.cc/rechtstipps/klinikschliessung-im-ortenaukreis-klage-gegen-kreistagsbeschluss-vom-24-07-2018-gescheitert/' },
+        { name: 'bo.de', url: 'https://bo.de/grundsteinlegung-fur-das-grosste-krankenhaus-der-ortenau/' },
+        { name: 'schwarzwaelder-bote', url: 'https://www.schwarzwaelder-bote.de/lokales/ortenau/sparzwang-am-ortenau-klinikum-bisherige-doppelstrukturen-sollen-in-offenburg-gebuendelt-werden-79600215.html' }
+      ]
     },
     {
-      id: 'toll', kurz: 'Toll Collect',
-      titel: 'Toll Collect (Lkw-Maut)',
-      meta: 'IT und Infrastruktur · Deutschland · 2002–2006',
-      bild: 'Bild: Mautbrücke (Platzhalter)', bildTon: 'gruen',
-      teaser: 'Ein technisch ehrgeiziges Mautsystem, das mit rund 16 Monaten Verspätung und zunächst eingeschränktem Funktionsumfang startete.',
-      note: { art: 'trost', text: 'Das System läuft heute im Regelbetrieb. Ein verspäteter, holpriger Start muss nicht das Ende sein, er hat aber einen Preis.' },
+      id: 'rheintalbahn', kurz: 'Rheintalbahn',
+      titel: 'Rheintalbahn-Ausbau bei Offenburg',
+      meta: 'Bahninfrastruktur · Offenburg · seit 1996',
+      bild: 'Bild: Rheintalbahn bei Offenburg (Platzhalter)', bildTon: 'gruen',
+      teaser: 'Die Pläne der Bahn für den viergleisigen Ausbau bei Offenburg wurden 2011 für nicht genehmigungsfähig erklärt. Nach massivem Widerstand wird nun ein Tunnel gebaut; fertig soll alles erst 2041 sein.',
       fakten: [
-        { label: 'Geplanter Start', wert: '31.8.2003' },
-        { label: 'Start (eingeschränkt)', wert: '1.1.2005' },
-        { label: 'Verzug', wert: 'ca. 16 Monate' }
+        { label: 'Staatsvertrag von Lugano', wert: '1996' },
+        { label: 'Pläne nicht genehmigungsfähig', wert: 'Januar 2011' },
+        { label: 'Einwendungen', wert: 'mehr als 172.000' },
+        { label: 'Vollständiger Ausbau', wert: 'voraussichtlich 2041' }
       ],
       ursachen: [
-        { text: 'Das System setzte auf eine technisch ehrgeizige Lösung (Erfassung per GPS und Mobilfunk) in großem Maßstab; der Reifegrad wurde unterschätzt.', icb: 'risiken' },
-        { text: 'Der vertraglich fixierte Starttermin ließ kaum Zeitpuffer.', icb: 'ablauf' },
-        { text: 'Funktionen und Fahrzeugausrüstung (Bordgeräte) standen nicht rechtzeitig zuverlässig zur Verfügung; Test und Abnahme zogen sich hin.', icb: 'qualitaet' },
-        { text: 'Aufgabenverteilung und Haftung zwischen Bund und Betreiberkonsortium führten bei Verzug zu einem langen Rechtsstreit.', icb: 'beschaffung' }
+        { text: 'Die Pläne waren unvollständig und enthielten zahlreiche Fehler.', icb: 'qualitaet' },
+        { text: 'Die Interessen der Anwohner wurden zu wenig berücksichtigt; die Betroffenen wurden zu spät und zu wenig beteiligt.', icb: 'stakeholder' },
+        { text: 'Das Regierungspräsidium erklärte die Pläne der Bahn für Offenburg für nicht genehmigungsfähig.', icb: 'compliance' },
+        { text: 'Die Forderungen aus der Region hätten 800 Mio. bis 1 Mrd. € Mehrkosten bedeutet.', icb: 'kosten' }
       ],
       folgen: [
-        'Rund 16 Monate Verzug gegenüber dem geplanten Start; Vollbetrieb erst ab 2006.',
-        'Einnahmeausfälle für den Bund (Höhe: [Platzhalter]).',
-        'Jahrelange rechtliche Auseinandersetzung zwischen Bund und Betreibern.',
-        'Reputationsschaden für Auftraggeber und Auftragnehmer.'
+        'Mehr als 172.000 Einwendungen gingen ein, davon 46.000 aus Offenburg.',
+        'Massiver Widerstand, Umplanungen und höhere Kosten.',
+        'Später wurden ein sieben Kilometer langer Tunnel in Offenburg und eine Güterzugtrasse parallel zur A5 beschlossen.',
+        'Der vollständige Ausbau soll erst 2041 abgeschlossen sein, 45 Jahre nach dem Staatsvertrag.'
       ],
       lessons: [
-        'Technische Reife nachweisen, bevor ein fester Starttermin zugesagt wird.',
-        'Einen Stufenplan nutzen: Start mit reduziertem Funktionsumfang statt „alles oder nichts“.',
-        'Abnahmekriterien und Verzugsfolgen im Vertrag vorab klar regeln.',
-        'Mit realen Nutzern und Fahrzeugen früh testen.'
+        'Betroffene früh beteiligen, nicht erst im Genehmigungsverfahren.',
+        'Antragsqualität sichern: Unterlagen vollständig und fehlerfrei einreichen.',
+        'Kosten für Akzeptanz (z. B. Lärmschutz) von Anfang an einplanen, statt sie später teuer nachzurüsten.',
+        'Widerstand als Frühwarnsignal ernst nehmen.'
       ],
-      quelle: 'Quellen: [Platzhalter – z. B. Berichte des Bundesrechnungshofs und des Bundesverkehrsministeriums, Fachpresse]'
-    },
-    {
-      id: 'health', kurz: 'Healthcare.gov',
-      titel: 'Healthcare.gov',
-      meta: 'IT · USA · 2013',
-      bild: 'Bild: Online-Portal (Platzhalter)', bildTon: 'beige',
-      teaser: 'Ein Online-Portal für die Krankenversicherung startete am gesetzlich vorgegebenen Tag – und war für viele Nutzer zunächst nicht nutzbar.',
-      note: { art: 'trost', text: 'Ein zusammengestelltes Krisenteam mit klarer Priorisierung stabilisierte das System in rund zwei Monaten. Scheitern ist nicht immer das Ende, oft ist es der Anfang der Aufarbeitung.' },
-      fakten: [
-        { label: 'Start', wert: '1.10.2013' },
-        { label: 'Weitgehend stabil', wert: 'Ende Nov. 2013' },
-        { label: 'Kosten', wert: '[Platzhalter]' }
-      ],
-      ursachen: [
-        { text: 'Der Starttermin war durch den gesetzlichen Zeitplan fest vorgegeben, der Funktionsumfang dagegen nicht verhandelt.', icb: 'ablauf' },
-        { text: 'Anforderungen wurden spät geändert und waren lange nicht stabil.', icb: 'anforderungen' },
-        { text: 'Viele Auftragnehmer lieferten Teilsysteme; die zuständige Bundesbehörde übernahm die Integration selbst und war dafür nicht ausreichend aufgestellt.', icb: 'governance' },
-        { text: 'Integrations- und Lasttests fanden erst kurz vor dem Start statt.', icb: 'qualitaet' }
-      ],
-      folgen: [
-        'Der Start verlief für viele Nutzer fehlerhaft; in den ersten Tagen konnten nur sehr wenige Personen die Anmeldung abschließen.',
-        'Hohe politische und öffentliche Aufmerksamkeit.',
-        'Ein Krisenteam arbeitete mit klarer Priorisierung; bis Ende November 2013 war die Seite weitgehend stabil.',
-        'Zusatzkosten für die Behebung (Höhe: [Platzhalter]).'
-      ],
-      lessons: [
-        'Ist der Termin fix, muss der Umfang verhandelbar sein (z. B. Start mit Kernfunktionen).',
-        'Die Integrator-Rolle eindeutig zuweisen und mit Erfahrung besetzen.',
-        'Ende-zu-Ende- und Lasttests früh und regelmäßig durchführen, nicht erst vor dem Start.',
-        'Go/No-Go-Entscheidungen auf einer unabhängigen Bewertung des Ist-Stands aufbauen.',
-        'Krisenmuster nutzen: eine entscheidende Person, tägliche Lage, strikte Priorisierung.'
-      ],
-      quelle: 'Quellen: [Platzhalter – z. B. Berichte des US-Rechnungshofs (GAO) und der Aufsicht des Gesundheitsministeriums (OIG)]'
-    },
-    {
-      id: 'elphi', kurz: 'Elbphilharmonie',
-      titel: 'Elbphilharmonie Hamburg',
-      meta: 'Hochbau · Hamburg · 2007–2017',
-      bild: 'Bild: Elbphilharmonie, Hamburg', bildTon: 'beige',
-      teaser: 'Ein Konzerthaus auf dem Kaiserspeicher A im Hafen, bei dem der Anteil der öffentlichen Mittel von 77 auf 789 Millionen Euro stieg.',
-      note: { art: 'trost', text: 'Das Haus ist heute ein international beachtetes Konzerthaus. Ein schwieriger Projektverlauf und ein gutes Ergebnis schließen sich nicht aus.' },
-      fakten: [
-        { label: 'Geplante Fertigstellung', wert: '2010' },
-        { label: 'Eröffnung', wert: 'Januar 2017' },
-        { label: 'Öffentliche Mittel', wert: '77 → 789 Mio. €' }
-      ],
-      ursachen: [
-        { text: 'Planung und Bau liefen parallel; bei Baubeginn war die Planung nicht ausreichend ausgereift.', icb: 'projektdesign' },
-        { text: 'Die frühe Kostenschätzung der Stadt (77 Mio. € öffentlicher Anteil) war nicht belastbar und enthielt keine ausreichenden Puffer.', icb: 'kosten' },
-        { text: 'Verträge und Schnittstellen zwischen Stadt, Projektgesellschaft, Generalunternehmer und Architekten regelten Verantwortung und Risiken nicht eindeutig.', icb: 'beschaffung' },
-        { text: 'Der Streit über Mehrkosten und Planungsverantwortung eskalierte; die Bauarbeiten kamen zeitweise weitgehend zum Erliegen.', icb: 'konflikte' }
-      ],
-      folgen: [
-        'Eröffnung rund sieben Jahre nach dem ursprünglich geplanten Termin.',
-        'Der Beitrag der öffentlichen Hand stieg auf rund das Zehnfache der ersten Schätzung.',
-        'Parlamentarische Aufarbeitung durch einen Untersuchungsausschuss der Hamburgischen Bürgerschaft.',
-        'Das Gebäude ist heute ein viel besuchtes Konzerthaus – der Projektverlauf bleibt ein Lehrbeispiel.'
-      ],
-      lessons: [
-        'Verträge erst abschließen, wenn Planungsreife und Leistungsumfang belastbar definiert sind.',
-        'Kostenschätzungen als Bandbreite mit dokumentierten Annahmen und Risikopuffern ausweisen.',
-        'Schnittstellen und Risikoverteilung zwischen allen Beteiligten vertraglich eindeutig regeln.',
-        'Eskalationswege vorab festlegen, bevor Konflikte den Baufortschritt blockieren.'
-      ],
-      quelle: 'Quellen: [Platzhalter – z. B. Abschlussbericht des Untersuchungsausschusses der Hamburgischen Bürgerschaft, Rechnungshof Hamburg]'
-    },
-    {
-      id: 'mco', kurz: 'Mars Climate Orbiter',
-      titel: 'Mars Climate Orbiter',
-      meta: 'Raumfahrt · NASA · 1998–1999',
-      bild: 'Bild: Mars Climate Orbiter (Illustration)', bildTon: 'gruen',
-      teaser: 'Eine Marssonde geht verloren, weil zwei Teams an einer Schnittstelle mit unterschiedlichen Maßeinheiten rechnen.',
-      note: { art: 'trost', text: 'Ein einzelner Einheitenfehler war nur der letzte Baustein. Die Untersuchung zeigte vor allem Lücken in Prüfung, Kommunikation und Eskalation.' },
-      fakten: [
-        { label: 'Start', wert: '11.12.1998' },
-        { label: 'Verlust', wert: '23.9.1999' },
-        { label: 'Missionskosten', wert: '327,6 Mio. USD' }
-      ],
-      ursachen: [
-        { text: 'Bodensoftware lieferte Triebwerksdaten in Pfund-Kraft-Sekunden, während die Navigation Newton-Sekunden erwartete. Die Schnittstellenspezifikation wurde nicht eingehalten und nicht durchgängig geprüft.', icb: 'qualitaet' },
-        { text: 'Hinweise auf Abweichungen der Flugbahn wurden nicht konsequent als Risiko verfolgt und eskaliert.', icb: 'risiken' },
-        { text: 'Information und Abstimmung zwischen den beteiligten Organisationen und Teams waren unzureichend.', icb: 'organisation' },
-        { text: 'Das Navigationsteam war knapp besetzt und mit der Mission nur begrenzt vertraut.', icb: 'ressourcen' }
-      ],
-      folgen: [
-        'Verlust der Sonde beim Eintritt in die Marsumlaufbahn nach rund neun Monaten Flugzeit.',
-        'Die Sonde näherte sich dem Mars bis auf etwa 57 km – deutlich unter der tragbaren Mindesthöhe von rund 80 km.',
-        'Verlust der geplanten Beobachtungen; die Sonde sollte zudem als Funkrelais für eine weitere Marsmission dienen.',
-        'Eine Untersuchungskommission veröffentlichte Ursachen und Empfehlungen für künftige Missionen.'
-      ],
-      lessons: [
-        'Schnittstellen eindeutig spezifizieren – einschließlich Maßeinheiten – und Ende-zu-Ende testen.',
-        'Auffälligkeiten formal erfassen, bewerten und eskalieren, statt sie informell zu klären.',
-        'Kommunikation über Organisationsgrenzen hinweg planen und regelmäßig überprüfen.',
-        'Teams ausreichend besetzen und in die Mission einarbeiten.'
-      ],
-      quelle: 'Quellen: [Platzhalter – z. B. Phase-I-Bericht der NASA Mishap Investigation Board, 1999]'
+      quelle: '',
+      quellen: [
+        { name: 'verkehrsrundschau', url: 'https://www.verkehrsrundschau.de/nachrichten/transport-logistik/deutsche-bahn-scheitert-mit-ausbauplaenen-fuer-rheintalbahn-3011816' },
+        { name: 'bundestag', url: 'https://www.bundestag.de/dokumente/textarchiv/2016/kw04-de-rheintalbahn/404344' },
+        { name: 'ingenieur', url: 'https://www.ingenieur.de/28-jahre-fur-43-km-die-bahn-eroffnet-den-rastatter-tunnel-1d5cc761-5a70-4774-9cde-c4cc4a734876/' }
+      ]
     }
     /* Neuen Fall ergänzen: Komma setzen, Block kopieren, Texte ändern. */
   ];
@@ -1389,7 +1344,7 @@
      H) MUSTER: Warum bleiben Lessons Learned oft folgenlos?
      (Einschätzung der Projektgruppe, keine empirische Studie)
      ----------------------------------------------------------------------- */
-  const WIEDERKEHR_AB = 3;   // ab so vielen Fällen wird ein Kompetenzelement als „wiederkehrend“ markiert
+  const WIEDERKEHR_AB = 2;   // ab so vielen Fällen wird ein Kompetenzelement als „wiederkehrend“ markiert
   const GRUENDE_FOLGENLOS = [
     { titel: 'Gesammelt, aber nicht verankert.', text: 'Lessons Learned entstehen oft am Projektende, wenn das Team schon auf das nächste Projekt wechselt.' },
     { titel: 'Keine Zuständigkeit.', text: 'Es gibt eine Liste, aber niemanden, der für die Umsetzung verantwortlich ist.' },
@@ -1486,52 +1441,52 @@
      ----------------------------------------------------------------------- */
   const QUIZ = [
     {
-      fall: 'Flughafen BER',
-      stand: 'Mai 2012 · für das Quiz vereinfacht dargestellt',
-      situation: 'In rund vier Wochen, am 3. Juni 2012, soll der Flughafen eröffnen. Einladungen sind verschickt, Fluggesellschaften und Dienstleister bereiten den Umzug vor. Die Brandschutz- und Entrauchungsanlage ist jedoch noch nicht abnahmefähig; die behördliche Freigabe fehlt.',
+      fall: 'Lidl „eLWIS“',
+      stand: '2018 · für das Quiz vereinfacht dargestellt',
+      situation: 'Seit rund sieben Jahren läuft die Einführung eines neuen Warenwirtschaftssystems auf SAP-Basis. Laut Fachpresse sind bereits rund 500 Mio. € geflossen. Das System läuft aber nur in kleinen Filialen in Österreich, Nordirland und den USA. Für die umsatzstarken Länder erweist sich die Lösung als ungeeignet, unter anderem weil Lidl seine Bestände zu Einkaufspreisen führt, die Standardsoftware aber auf Verkaufspreise ausgelegt ist.',
       frage: 'Wie entscheidest du?',
       optionen: [
         {
-          text: 'Den Termin halten, eröffnen und die offenen Punkte im laufenden Betrieb abarbeiten.',
-          kommentar: 'Sicherheitsrelevante Anlagen lassen sich nicht nachträglich „nachreichen“: Ohne Freigabe der Bauaufsicht darf ein Gebäude dieser Art nicht in Betrieb gehen. Die Option stand faktisch nicht zur Verfügung.'
+          text: 'Weitermachen und die Software noch stärker an die eigenen Abläufe anpassen.',
+          kommentar: 'Das schützt die bisherige Investition scheinbar, vergrößert aber genau das Problem, das den Fall belastet: eine Standardsoftware, die immer weiter verbogen wird.'
         },
         {
-          text: 'Die Eröffnung absagen und einen neuen Termin nennen, der wenige Monate später liegt.',
-          kommentar: 'Der Verschiebung folgte rasch ein neuer Termin. Er beruhte nicht auf einem belastbar nachgewiesenen Ist-Stand und wurde in den Folgemonaten mehrfach verfehlt.',
+          text: 'Weitermachen, aber den eigenen Prozess auf den Standard umstellen (Bestände zu Verkaufspreisen führen).',
+          kommentar: 'Fachlich der Weg, den viele Beobachter empfehlen. Nach sieben Jahren hätte das aber einen weiteren tiefen Umbau im Unternehmen bedeutet, mit offenem Ausgang.'
+        },
+        {
+          text: 'Das Projekt stoppen und zum bisherigen System zurückkehren.',
+          kommentar: 'Ein teurer, aber klarer Schnitt. Das bereits investierte Geld ist verloren, weitere Verluste werden aber begrenzt.',
           tatsaechlich: true
-        },
-        {
-          text: 'Die Eröffnung absagen, zunächst keinen neuen Termin nennen und den Ist-Stand unabhängig prüfen lassen.',
-          kommentar: 'Aufwendiger und politisch unbequem, aber es hätte die Grundlage für belastbare Zusagen geschaffen. Ob dies den Verlauf verkürzt hätte, lässt sich im Nachhinein nicht belegen.'
         }
       ],
-      aufloesung: 'Die Eröffnung wurde am 8. Mai 2012 abgesagt und auf einen neuen Termin verlegt. Es folgten weitere Verschiebungen; belastbare Termine gab es erst Jahre später. Eröffnet wurde der Flughafen am 31. Oktober 2020.',
-      lehre: 'Nicht die Absage war der Kernfehler, sondern dass der tatsächliche Projektstand erst so spät sichtbar wurde. Ein neuer Termin ist nur so belastbar wie der Nachweis des Ist-Stands. Freigaben sind harte Kriterien, kein Verhandlungsgegenstand.',
-      icb: ['risiken', 'planung', 'qualitaet']
+      aufloesung: 'Lidl stoppte das Projekt 2018 und kündigte an, zum bisherigen Warenwirtschaftssystem zurückzukehren. Rund 500 Mio. € sollen bis dahin in das Projekt geflossen sein.',
+      lehre: 'Bereits ausgegebenes Geld ist kein Grund, weiterzumachen. Die Kernfrage hätte am Anfang stehen müssen: Ändern wir unseren Prozess oder die Software? Und ehrliches Reporting hätte die Lage früher sichtbar gemacht. Die Ursachen stammen aus der Fachpresse, Lidl hat sich dazu kaum geäußert.',
+      icb: ['change', 'anforderungen', 'integritaet']
     },
     {
-      fall: 'Elbphilharmonie Hamburg',
-      stand: 'Ende 2012 · für das Quiz vereinfacht dargestellt',
-      situation: 'Der Bau ist faktisch zum Stillstand gekommen. Stadt und Generalunternehmer streiten über Planungsverantwortung und Mehrkosten. Ein Ende ist nicht absehbar, die öffentlichen Kosten sind bereits mehrfach gestiegen.',
+      fall: 'Rheintalbahn-Ausbau bei Offenburg',
+      stand: 'Januar 2011 · für das Quiz vereinfacht dargestellt',
+      situation: 'Deutschland hat sich 1996 im Staatsvertrag von Lugano zum viergleisigen Ausbau der Rheintalbahn verpflichtet. Das Regierungspräsidium erklärt die Pläne der Bahn für Offenburg für nicht genehmigungsfähig: Sie seien unvollständig und fehlerhaft, die Interessen der Anwohner zu wenig berücksichtigt. Mehr als 172.000 Einwendungen liegen vor, davon 46.000 aus Offenburg. Die Forderungen der Region würden 800 Mio. bis 1 Mrd. € Mehrkosten bedeuten.',
       frage: 'Wie entscheidest du?',
       optionen: [
         {
-          text: 'Den Vertrag kündigen und den Weiterbau neu ausschreiben.',
-          kommentar: 'Schafft Klarheit in der Zuständigkeit, riskiert aber Rechtsstreit, Einarbeitungszeit eines neuen Unternehmens und weitere Verzögerungen bei einem teilweise fertigen Gebäude.'
+          text: 'Die Pläne nur formal nachbessern und das Verfahren möglichst schnell weiterführen.',
+          kommentar: 'Spart kurzfristig Geld, lässt aber den Widerstand ungelöst. Weitere Einwendungen und Klagen wären wahrscheinlich.'
         },
         {
-          text: 'Den Streit gerichtlich klären lassen und bis zum Urteil abwarten.',
-          kommentar: 'Würde die Schuldfrage klären, aber kaum das Projekt voranbringen. Der Stillstand würde andauern.'
-        },
-        {
-          text: 'Den Vertrag neu verhandeln: Festpreis, verbindlicher Fertigstellungstermin und Gesamtverantwortung beim Generalunternehmer.',
-          kommentar: 'Verlagert Planungs- und Ausführungsrisiko an einen Partner, kostet aber zusätzliches Geld und setzt Vertrauen in die Zusage voraus.',
+          text: 'Mit Region und Betroffenen eine neue Lösung erarbeiten und die Mehrkosten in Kauf nehmen.',
+          kommentar: 'Teurer und langsamer, schafft aber Akzeptanz und damit eine genehmigungsfähige Grundlage.',
           tatsaechlich: true
+        },
+        {
+          text: 'Den Ausbau bei Offenburg vorerst zurückstellen.',
+          kommentar: 'Wäre mit der vertraglichen Verpflichtung aus dem Staatsvertrag kaum vereinbar gewesen und hätte das Problem nur verschoben.'
         }
       ],
-      aufloesung: 'Hamburg entschied sich im Kern für die Neuordnung der Zusammenarbeit mit dem bisherigen Generalunternehmer. Der Bau wurde fortgesetzt, das Konzerthaus im Januar 2017 eröffnet. Der Beitrag der öffentlichen Hand stieg dabei nochmals.',
-      lehre: 'Ob Kündigung oder Gerichtsverfahren günstiger gewesen wären, lässt sich nicht belegen. Entscheidend war die Abwägung von Zeit, Rechtsrisiko und Kosten – und dass die Ausgangslage, nämlich Bau ohne ausgereifte Planung und unklare Risikoverteilung, bereits Jahre früher angelegt wurde.',
-      icb: ['beschaffung', 'konflikte', 'kosten']
+      aufloesung: 'Nach Beratungen mit der Region beschloss der Bundestag im Januar 2016 einen sieben Kilometer langen Tunnel in Offenburg und eine Güterzugtrasse parallel zur A5. Für den Bund bedeutet das Mehrkosten in Milliardenhöhe. Der vollständige Ausbau soll erst 2041 abgeschlossen sein.',
+      lehre: 'Die teuerste Beteiligung ist die, die zu spät kommt. Hätte die Planung die Betroffenen früh eingebunden und vollständige Unterlagen vorgelegt, wären Widerstand, Umplanung und Mehrkosten wohl geringer ausgefallen. Belegen lässt sich das im Nachhinein nicht.',
+      icb: ['stakeholder', 'qualitaet', 'kosten']
     }
     /* Weitere Situation: Komma setzen und Block kopieren. */
   ];
@@ -1588,6 +1543,10 @@
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   /* HTML-Zeichen escapen, damit Inhalte aus den Arrays nie Markup einschleusen */
+  /* Quellen als Linkliste: [{ name, url }] */
+  const quellenHtml = (liste, klasse = '') => (liste && liste.length)
+    ? `<p class="quellen ${klasse}"><span>Quellen:</span> ${liste.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>`).join(', ')}</p>`
+    : '';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduzierteBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const formatZahl = (n, dez = 0) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: dez, maximumFractionDigits: dez }).format(n);
@@ -1627,7 +1586,7 @@
   /* ---------- Kennzahlen ---------- */
   function renderKennzahlen() {
     $('#kennzahlen-liste').innerHTML = KENNZAHLEN.map((k, i) => {
-      const wert = k.auto === 'anzahlFaelle' ? FAELLE.length : k.wert;
+      const wert = k.auto === 'anzahlFaelle' ? VERLAEUFE.length + FAELLE.length : k.wert;
       const dez = k.dezimal || 0;
       const endText = formatZahl(wert, dez);
       const start = reduzierteBewegung ? endText : formatZahl(0, dez);
@@ -1684,6 +1643,7 @@
         <h4 id="alltag-titel">Was ich daraus für meinen Alltag mitnehme</h4>
         <p>Fragen an dein eigenes Projekt, abgeleitet aus diesem Fall:</p>
         <ul>${(v.alltag || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+        ${quellenHtml(v.quellen, 'hell')}
         ${v.quelle ? `<p class="hinweis">${esc(v.quelle)}</p>` : ''}
       </aside>`;
 
@@ -1781,7 +1741,34 @@
       </div>`;
   }
 
+  /* ---------- Auf einen Blick: Übersichtstabelle ---------- */
+  function renderUeberblick() {
+    $('#ueberblick-bereich').innerHTML = `
+      <table class="matrix ueberblick">
+        <caption>Alle Fallstudien im Überblick. B = reale Projektverläufe, D = Fehlschläge und Auswertung.</caption>
+        <thead><tr>
+          <th scope="col">Nr.</th><th scope="col">Projekt</th><th scope="col">Schwerpunkt</th><th scope="col">Kernbotschaft</th>
+        </tr></thead>
+        <tbody>
+          ${UEBERBLICK.map(u => `<tr>
+            <td>${esc(u.nr)}</td>
+            <th scope="row"><a href="${u.link.startsWith('verlauf:') ? '#verlaeufe' : esc(u.link)}" ${u.link.startsWith('verlauf:') ? `data-zeige-verlauf="${esc(u.link.slice(8))}"` : ''}>${esc(u.projekt)}</a>${u.status ? `<br><span class="status-badge klein">${esc(u.status)}</span>` : ''}</th>
+            <td><span class="schwerpunkt s-${esc(u.schwerpunkt)}" title="${u.schwerpunkt === 'B' ? 'Reale Projektverläufe' : 'Fehlschläge und Auswertung'}">${esc(u.schwerpunkt)}</span></td>
+            <td>${esc(u.kern)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+    // Klick auf einen B-Fall: passenden Zeitstrahl öffnen
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-zeige-verlauf]');
+      if (!a) return;
+      const i = VERLAEUFE.findIndex(v => v.id === a.dataset.zeigeVerlauf);
+      if (i >= 0) { verlaufIndex = i; phaseIndex = 0; renderVerlauf(); }
+    });
+  }
+
   /* ---------- Scheitern und Auswerten: Fallkarten ---------- */
+  const NOTE_TITEL = { trost: 'Zum Mitnehmen', ernst: 'Zur Einordnung', wandel: 'Projekt im Wandel', hinweis: 'Hinweis zu den Quellen' };
   function renderFaelle() {
     $('#faelle-liste').innerHTML = FAELLE.map((f, i) => `
       <article class="fall reveal" style="${verzoegerung(i % 3)}" id="fall-${esc(f.id)}">
@@ -1793,8 +1780,9 @@
         <div class="fall-koerper">
           <p class="fall-meta">${esc(f.meta)}</p>
           <h3>${esc(f.titel)}</h3>
+          ${f.status ? `<p class="status-badge">${esc(f.status)}</p>` : ''}
           <p class="fall-teaser">${esc(f.teaser)}</p>
-          ${f.note ? `<p class="fall-note ${f.note.art === 'ernst' ? 'ernst' : ''}"><strong>${f.note.art === 'ernst' ? 'Zur Einordnung' : 'Zum Mitnehmen'}</strong>${esc(f.note.text)}</p>` : ''}
+          ${f.note ? `<p class="fall-note ${f.note.art === 'ernst' ? 'ernst' : ''}"><strong>${esc(NOTE_TITEL[f.note.art] || 'Zum Mitnehmen')}</strong>${esc(f.note.text)}</p>` : ''}
           <ul class="fall-fakten">
             ${f.fakten.map(x => `<li><span>${esc(x.label)}</span><span>${esc(x.wert)}</span></li>`).join('')}
           </ul>
@@ -1813,7 +1801,10 @@
                 <ul class="liste-punkte">${f.folgen.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
                 <h4>Lessons Learned</h4>
                 <ol class="lessons">${f.lessons.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-                <p class="fall-quelle">${esc(f.quelle)}</p>
+                <div class="fall-quelle">
+                  ${f.quelle ? `<p>${esc(f.quelle)}</p>` : ''}
+                  ${quellenHtml(f.quellen)}
+                </div>
               </div>
             </div>
           </div>
@@ -2163,6 +2154,7 @@
   renderNutzen();
   renderPainpoints();
   renderKennzahlen();
+  renderUeberblick();
   renderVerlauf();
   initVerlaufEvents();
   renderInterview();
